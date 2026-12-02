@@ -6,6 +6,8 @@ import { useReducedMotion } from "motion/react";
 import { Pause, Play } from "lucide-react";
 
 import { HERO_ASPECT, heroSlides, type HeroSlide } from "@/lib/hero-slides";
+import { Marquee } from "@/components/ui/cinematic-logo-cloud-utils/marquee";
+import { servicios } from "@/lib/servicios";
 import { contacto } from "@/lib/site";
 
 /** Cartas en la onda a la vez. */
@@ -71,6 +73,10 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
   const [pausado, setPausado] = React.useState(false);
   const escenario = React.useRef<HTMLDivElement>(null);
   const cartas = React.useRef<(HTMLDivElement | null)[]>([]);
+  const raiz = React.useRef<HTMLDivElement>(null);
+  const logo = React.useRef<HTMLDivElement>(null);
+  const onda = React.useRef<HTMLDivElement>(null);
+  const foco = React.useRef<HTMLDivElement>(null);
   const medidas = React.useRef({ ancho: 0, alto: 0 });
   const estado = React.useRef({
     fase: 0,
@@ -83,6 +89,8 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
     realces: Array.from({ length: CARTAS }, () => 0),
     arrastre: null as null | { x: number; t: number; v: number },
     inicio: 0,
+    scroll: 0,
+    luz: { x: 0, y: 0 },
   });
   const pausadoRef = React.useRef(pausado);
   React.useEffect(() => {
@@ -137,6 +145,28 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
       e.giro.x = lerp(e.giro.x, objetivoGiro.x, suave(3, dt));
       e.giro.y = lerp(e.giro.y, objetivoGiro.y, suave(3, dt));
 
+      // Scroll: el logotipo sube y se desvanece, la onda crece hacia el lector.
+      const r = raiz.current;
+      if (r && !reduceMotion) {
+        const alto0 = r.offsetHeight || 1;
+        const avanceObjetivo = Math.min(1, Math.max(0, window.scrollY / alto0));
+        e.scroll = lerp(e.scroll, avanceObjetivo, suave(10, dt));
+        if (logo.current) {
+          logo.current.style.transform = `translate3d(0, ${(-e.scroll * 120).toFixed(2)}px, 0) scale(${(1 - e.scroll * 0.12).toFixed(4)})`;
+          logo.current.style.opacity = String(1 - e.scroll * 0.9);
+        }
+        if (onda.current) {
+          onda.current.style.transform = `translate3d(0, ${(-e.scroll * 60).toFixed(2)}px, 0) scale(${(1 + e.scroll * 0.18).toFixed(4)})`;
+        }
+      }
+      // Luz que sigue al cursor.
+      e.luz.x = lerp(e.luz.x, e.puntero.x, suave(4, dt));
+      e.luz.y = lerp(e.luz.y, e.puntero.y, suave(4, dt));
+      if (foco.current) {
+        foco.current.style.transform = `translate3d(${(e.luz.x * 50).toFixed(2)}vw, ${(e.luz.y * 30).toFixed(2)}vh, 0)`;
+        foco.current.style.opacity = e.sobreEscenario ? "1" : "0";
+      }
+
       const transcurrido = reduceMotion ? ENTRADA * 2 : (ahora - e.inicio) / 1000;
       if (ancho) {
         cartas.current.forEach((carta, i) => {
@@ -189,9 +219,28 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
   };
 
   return (
-    <div className="relative isolate flex min-h-[calc(100svh-var(--header-height)-1.5rem)] w-full flex-col overflow-hidden text-tinta md:min-h-[min(calc(100svh-var(--header-height)-1.5rem),60rem)]">
+    <div ref={raiz} className="relative isolate flex min-h-[calc(100svh-var(--header-height)-1.5rem)] w-full flex-col overflow-hidden text-tinta md:min-h-[min(calc(100svh-var(--header-height)-1.5rem),60rem)]">
+      {/* Guias finas de la reticula y cruces en las esquinas del sitio. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 mx-auto max-w-site px-5 md:px-10">
+        <div className="relative h-full border-x border-tinta/[0.07]">
+          {["top-6 -left-[5px]", "top-6 -right-[5px]", "bottom-6 -left-[5px]", "bottom-6 -right-[5px]"].map((pos) => (
+            <span key={pos} className={`absolute ${pos} size-[9px] text-tinta/40`}>
+              <span className="absolute top-1/2 left-0 h-px w-full bg-current" />
+              <span className="absolute top-0 left-1/2 h-full w-px bg-current" />
+            </span>
+          ))}
+        </div>
+      </div>
+      {/* Luz de color que sigue al cursor. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 flex items-center justify-center">
+        <div
+          ref={foco}
+          className="size-[32rem] rounded-[50%] bg-[radial-gradient(closest-side,rgb(220_1_91/0.16),rgb(110_30_170/0.08)_55%,transparent)] opacity-0 transition-opacity duration-700"
+        />
+      </div>
+
       {/* Logotipo al centro, arriba de la onda. */}
-      <div className="hero-onda-logo relative z-[150] flex flex-col items-center px-6 pt-[10vh] md:pt-[11vh]">
+      <div ref={logo} className="hero-onda-logo relative z-[150] flex flex-col items-center px-6 pt-[10vh] will-change-transform md:pt-[11vh]">
         <span className="flex h-[7.5vw] max-h-24 items-center gap-[0.35em] md:h-[6vw]">
           <Image
             src="/logos/Logo_human_marketing_B.webp"
@@ -231,7 +280,9 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
       >
         {/* Sombra de piso bajo la onda. */}
         <div className="pointer-events-none absolute inset-x-[12%] bottom-[6%] h-[22%] rounded-[50%] bg-tinta/15 blur-3xl dark:bg-black/60" />
-        <div className="absolute top-1/2 left-1/2">
+        {/* Halo de las franjas detras de la onda, girando muy lento. */}
+        <div className="hero-onda-halo pointer-events-none absolute top-1/2 left-1/2 aspect-square w-[46vw] max-w-[40rem] -translate-x-1/2 -translate-y-1/2 rounded-[50%] opacity-25 blur-[100px] dark:opacity-20" />
+        <div ref={onda} className="absolute top-1/2 left-1/2 will-change-transform">
           {piezas.map((slide, i) => (
             <div
               key={i}
@@ -245,7 +296,7 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
               className="absolute top-0 left-0 w-[52vw] -translate-x-1/2 -translate-y-1/2 will-change-transform [backface-visibility:hidden] md:w-[22vw] xl:w-[20rem]"
               style={{ aspectRatio: HERO_ASPECT, opacity: 0 }}
             >
-              <div className="hero-onda-carta relative h-full w-full overflow-hidden rounded-[4px]">
+              <div className="hero-onda-carta relative h-full w-full overflow-hidden rounded-none">
                 <Image
                   src={slide.src}
                   alt=""
@@ -267,7 +318,19 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
         </div>
       </div>
 
-      {/* Esquinas: hora y correo. */}
+      {/* Cinta con los servicios, corriendo bajo la onda. */}
+      <div aria-hidden className="relative z-[150] overflow-hidden border-y border-tinta/10 py-3 [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+        <Marquee speed={45} pauseOnHover={false}>
+          {servicios.map((sv) => (
+            <span key={sv.href} className="flex shrink-0 items-center gap-10 text-xs tracking-[0.25em] text-tinta/60 uppercase md:gap-14 md:text-sm">
+              {sv.titulo}
+              <span className="franjas inline-block h-2.5 w-4" />
+            </span>
+          ))}
+        </Marquee>
+      </div>
+
+      {/* Esquinas: correo y pausa. */}
       <div className="relative z-[150] mx-auto flex w-full max-w-site items-end justify-between gap-4 px-5 pt-4 pb-6 text-[0.7rem] tracking-[0.2em] text-tinta/55 uppercase md:px-10 md:pb-10 md:text-xs">
         <span />
         <span className="flex items-center gap-4">
@@ -279,7 +342,7 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
               type="button"
               onClick={() => setPausado((p) => !p)}
               aria-label={pausado ? "Reanudar animación" : "Pausar animación"}
-              className="flex size-9 items-center justify-center rounded-sm bg-tinta/5 text-tinta ring-1 ring-tinta/15 transition-colors hover:bg-tinta hover:text-papel"
+              className="flex size-9 items-center justify-center rounded-none bg-tinta/5 text-tinta ring-1 ring-tinta/15 transition-colors hover:bg-tinta hover:text-papel"
             >
               {pausado ? <Play className="size-3.5 fill-current" /> : <Pause className="size-3.5 fill-current" />}
             </button>

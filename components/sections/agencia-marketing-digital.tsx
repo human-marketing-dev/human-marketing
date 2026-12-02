@@ -110,14 +110,14 @@ export function AgenciaMarketingDigital({
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/servicios"
-                className="group/cta inline-flex h-14 items-center justify-center gap-3 rounded-sm bg-tinta px-8 text-sm tracking-[0.15em] text-papel uppercase transition-colors hover:bg-[#fffa00] hover:text-black"
+                className="group/cta inline-flex h-14 items-center justify-center gap-3 rounded-none bg-tinta px-8 text-sm tracking-[0.15em] text-papel uppercase transition-colors hover:bg-[#fffa00] hover:text-black"
               >
                 CONOCER M&Aacute;S
                 <ArrowUpRight className="size-4 transition-transform group-hover/cta:rotate-45" />
               </Link>
               <Link
                 href="/#contacto"
-                className="group/cta inline-flex h-14 items-center justify-center gap-3 rounded-sm border border-tinta/25 px-8 text-sm tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel"
+                className="group/cta inline-flex h-14 items-center justify-center gap-3 rounded-none border border-tinta/25 px-8 text-sm tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel"
               >
                 COTIZAR UN SERVICIO
                 <ArrowUpRight className="size-4 transition-transform group-hover/cta:rotate-45" />

@@ -73,7 +73,7 @@ export default function ServiciosPage() {
       <header className="relative isolate overflow-hidden pt-8 pb-12 lg:pt-14 lg:pb-16">
         <span
           aria-hidden
-          className="pointer-events-none absolute -top-48 left-1/2 -z-10 size-[44rem] -translate-x-1/2 rounded-full opacity-20 blur-3xl"
+          className="pointer-events-none absolute -top-48 left-1/2 -z-10 size-[44rem] -translate-x-1/2 rounded-none opacity-20 blur-3xl"
           style={{
             backgroundImage:
               "conic-gradient(from 90deg, #1e28c8, #6e1eaa, #dc015b, #fa505b, #ffd93c, #1e28c8)",
@@ -127,10 +127,10 @@ export default function ServiciosPage() {
             {servicios.map((s, i) => (
               <li key={s.href}>
                 <Revelar>
-                  <article className="group relative isolate overflow-hidden rounded-md bg-surface-dark p-8 text-white md:p-12 lg:p-14">
+                  <article className="group relative isolate overflow-hidden rounded-none bg-surface-dark p-8 text-white md:p-12 lg:p-14">
                     <span
                       aria-hidden
-                      className="pointer-events-none absolute -top-32 -left-32 -z-10 size-96 rounded-full opacity-40 blur-3xl transition-all duration-500 group-hover:scale-125 group-hover:opacity-70"
+                      className="pointer-events-none absolute -top-32 -left-32 -z-10 size-96 rounded-none opacity-40 blur-3xl transition-all duration-500 group-hover:scale-125 group-hover:opacity-70"
                       style={{ backgroundColor: s.color }}
                     />
                     <Image

@@ -33,7 +33,7 @@ function Card({ proyecto }: { proyecto: Proyecto }) {
   return (
     <article className="group relative">
       <div
-        className="relative overflow-hidden rounded-md"
+        className="relative overflow-hidden rounded-none"
         style={{ aspectRatio: PORTAFOLIO_ASPECT }}
       >
         <Image
@@ -47,7 +47,7 @@ function Card({ proyecto }: { proyecto: Proyecto }) {
         {/* Circulo con flecha que entra al hover, en el color del caso. */}
         <span
           aria-hidden
-          className="absolute right-4 bottom-4 flex size-14 scale-0 items-center justify-center rounded-full text-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100 md:size-20"
+          className="absolute right-4 bottom-4 flex size-14 scale-0 items-center justify-center rounded-none text-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100 md:size-20"
           style={{ backgroundColor: proyecto.color }}
         >
           <ArrowUpRight className="size-6 md:size-8" />
@@ -115,7 +115,7 @@ export function Portafolio({ numero }: { numero?: string } = {}) {
           </h2>
           <Link
             href="/portafolio"
-            className="group/cta inline-flex h-14 shrink-0 items-center gap-3 self-start rounded-sm border border-tinta/25 px-8 text-sm tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel xl:mb-6 xl:self-auto"
+            className="group/cta inline-flex h-14 shrink-0 items-center gap-3 self-start rounded-none border border-tinta/25 px-8 text-sm tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel xl:mb-6 xl:self-auto"
           >
             Explorar Portafolio
             <ArrowRight className="size-4 transition-transform group-hover/cta:translate-x-1" />

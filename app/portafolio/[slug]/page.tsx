@@ -80,7 +80,7 @@ export default async function CasoPage({ params }: PageProps<"/portafolio/[slug]
         {/* Orbe del color del proyecto detras del titulo. */}
         <span
           aria-hidden
-          className="pointer-events-none absolute -top-40 left-1/2 -z-10 size-[36rem] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
+          className="pointer-events-none absolute -top-40 left-1/2 -z-10 size-[36rem] -translate-x-1/2 rounded-none opacity-25 blur-3xl"
           style={{ backgroundColor: p.color }}
         />
         <Container>
@@ -117,7 +117,7 @@ export default async function CasoPage({ params }: PageProps<"/portafolio/[slug]
                     {p.etiquetas.map((e) => (
                       <li
                         key={e}
-                        className="rounded-sm border border-tinta/15 bg-papel/60 px-4 py-2 text-sm backdrop-blur"
+                        className="rounded-none border border-tinta/15 bg-papel/60 px-4 py-2 text-sm backdrop-blur"
                       >
                         {e}
                       </li>
@@ -189,7 +189,7 @@ export default async function CasoPage({ params }: PageProps<"/portafolio/[slug]
                   <li key={img.src} className={ancha ? "md:col-span-2" : undefined}>
                     <Revelar delay={ancha ? 0 : (i % 2) * 0.1}>
                       <div
-                        className="relative overflow-hidden rounded-md bg-tinta/5"
+                        className="relative overflow-hidden rounded-none bg-tinta/5"
                         style={{ aspectRatio: PORTAFOLIO_ASPECT }}
                       >
                         <Image

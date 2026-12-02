@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useInView, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useInView, useReducedMotion } from "motion/react";
+import { useEffect, useRef } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -27,39 +27,90 @@ const PIEZAS: [number, number][] = [
  */
 const TINTA = [0.734, 0.746, 0.734, 0.747, 0.734, 0.734, 0.747, 0.734, 0.746, 0.734, 1];
 
+/** Fisica, en px y segundos. */
+const GRAVEDAD = 3200;
+const REBOTE = 0.32;
+const FRICCION_PISO = 6;
+const AIRE = 0.6;
+
 /** Pseudoaleatorio fijo por indice: igual en servidor y cliente. */
 function azar(i: number, semilla: number) {
   const x = Math.sin((i + 2) * 12.9898 + semilla * 78.233) * 43758.5453;
   return x - Math.floor(x);
 }
 
-type Medidas = { caida: number; anchoC: number; anchoB: number };
+type Cuerpo = {
+  el: HTMLDivElement;
+  /** Desplazamiento desde su lugar original en el logotipo. */
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  rot: number;
+  vrot: number;
+  /** Caja original relativa a la caja contenedora. */
+  izq: number;
+  arriba: number;
+  ancho: number;
+  alto: number;
+  /** Alto de tinta real: hasta donde puede bajar sin cruzar el piso. */
+  tinta: number;
+  /** Ladeo con el que se queda en el piso. */
+  ladeo: number;
+  soltarEn: number;
+  agarrado: boolean;
+};
 
 /**
- * El logotipo del footer esta completo arriba de su caja; al llegar a la
- * seccion, las piezas se sueltan y caen al piso con gravedad: aceleran,
- * rebotan dos veces y quedan ladeadas en el piso.
+ * El logotipo del footer esta completo dentro de su caja. Al llegar a la
+ * seccion las piezas se sueltan y caen al piso con gravedad; luego se pueden
+ * agarrar, arrastrar y aventar, y vuelven a caer. Fisica propia en un solo
+ * requestAnimationFrame: gravedad, rebote, friccion con el piso y paredes.
  * Decorativo: va en aria-hidden.
  */
 export function LetrasQueCaen({ className }: { className?: string }) {
   const caja = useRef<HTMLDivElement>(null);
-  const fila = useRef<HTMLDivElement>(null);
-  const filaC = useRef<HTMLDivElement>(null);
+  const piezas = useRef<(HTMLDivElement | null)[]>([]);
+  const cuerpos = useRef<Cuerpo[]>([]);
+  const arrastre = useRef<{ c: Cuerpo; dx: number; dy: number; px: number; py: number; t: number } | null>(null);
   const visible = useInView(caja, { once: true, amount: 0.85 });
   const reduce = useReducedMotion();
-  const [m, setM] = useState<Medidas | null>(null);
+  const activo = useRef(false);
 
+  // Medir: posicion original de cada pieza dentro de la caja.
   useEffect(() => {
     const c = caja.current;
-    const f = fila.current;
-    const fc = filaC.current;
-    if (!c || !f || !fc) return;
+    if (!c) return;
     const medir = () => {
-      const piso = c.clientHeight - parseFloat(getComputedStyle(c).paddingBottom);
-      setM({
-        caida: Math.max(0, piso - (f.offsetTop + f.offsetHeight)),
-        anchoC: fc.offsetWidth,
-        anchoB: f.offsetWidth - fc.offsetWidth,
+      const base = c.getBoundingClientRect();
+      const previos = cuerpos.current;
+      cuerpos.current = piezas.current.flatMap((el, i) => {
+        if (!el) return [];
+        // Se mide sin la transformacion actual.
+        const t = el.style.transform;
+        el.style.transform = "none";
+        const r = el.getBoundingClientRect();
+        el.style.transform = t;
+        const tinta = i === 0 ? r.height : r.height * TINTA[i - 1];
+        const ladeoMax = Math.min(20, (55 / Math.max(r.width, 1)) * 20);
+        const prev = previos[i];
+        return [{
+          el,
+          x: prev?.x ?? 0,
+          y: prev?.y ?? 0,
+          vx: 0,
+          vy: 0,
+          rot: prev?.rot ?? 0,
+          vrot: 0,
+          izq: r.left - base.left,
+          arriba: r.top - base.top,
+          ancho: r.width,
+          alto: r.height,
+          tinta,
+          ladeo: (azar(i, 5) - 0.5) * 2 * ladeoMax,
+          soltarEn: azar(i, 3) * 0.35 + i * 0.03,
+          agarrado: false,
+        }];
       });
     };
     medir();
@@ -68,48 +119,118 @@ export function LetrasQueCaen({ className }: { className?: string }) {
     return () => ro.disconnect();
   }, []);
 
-  const soltar = visible && !reduce && m !== null;
-
-  /** Animacion de caida para una pieza de `anchoPx` de ancho. */
-  const caida = (i: number, anchoPx: number, hueco = 0) => {
-    if (!m) return {};
-    const d = m.caida + hueco;
-    // Ladeo final: las piezas angostas se ladean mas que las anchas, y se
-    // compensa la altura para que la esquina no cruce el piso.
-    const maxGiro = Math.min(22, (60 / Math.max(anchoPx, 1)) * 22);
-    const giro = (azar(i, 5) - 0.5) * 2 * maxGiro;
-    const alza = (anchoPx / 2) * Math.sin((Math.abs(giro) * Math.PI) / 180);
-    const reposo = d - alza;
-    const rebote1 = Math.min(d * 0.22, 70);
-    const rebote2 = rebote1 * 0.3;
-    const deriva = (azar(i, 7) - 0.5) * 16;
-    const retraso = azar(i, 3) * 0.35 + (i + 1) * 0.025;
-    return {
-      y: [0, reposo, reposo - rebote1, reposo, reposo - rebote2, reposo],
-      x: [0, deriva * 0.6, deriva * 0.85, deriva, deriva, deriva],
-      rotate: [0, giro * 0.4, giro * 0.8, giro, giro, giro],
-      transition: {
-        duration: 1.25,
-        delay: retraso,
-        times: [0, 0.42, 0.62, 0.78, 0.89, 1],
-        ease: ["easeIn", "easeOut", "easeIn", "easeOut", "easeIn"],
-      },
+  // Simulacion.
+  useEffect(() => {
+    if (!visible || reduce) return;
+    activo.current = true;
+    let raf = 0;
+    let previo = performance.now();
+    const inicio = previo;
+    const paso = (ahora: number) => {
+      const dt = Math.min(1 / 30, (ahora - previo) / 1000);
+      previo = ahora;
+      const c = caja.current;
+      if (!c) return;
+      const anchoCaja = c.clientWidth;
+      const piso = c.clientHeight;
+      const t = (ahora - inicio) / 1000;
+      for (const b of cuerpos.current) {
+        if (t < b.soltarEn) continue;
+        if (!b.agarrado) {
+          b.vy += GRAVEDAD * dt;
+          b.vx *= Math.exp(-AIRE * dt);
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          b.rot += b.vrot * dt;
+          b.vrot *= Math.exp(-1.5 * dt);
+          // Piso: la tinta toca el borde inferior de la caja.
+          const sobra = (b.ancho / 2) * Math.abs(Math.sin((b.rot * Math.PI) / 180));
+          const limite = piso - (b.arriba + b.tinta) - sobra - 2;
+          if (b.y > limite) {
+            b.y = limite;
+            if (Math.abs(b.vy) > 120) {
+              b.vy = -b.vy * REBOTE;
+              b.vrot += (b.ladeo - b.rot) * 2 + b.vx * 0.05;
+            } else {
+              b.vy = 0;
+            }
+            b.vx *= Math.exp(-FRICCION_PISO * dt);
+            // En el piso se acomoda hacia su ladeo de reposo.
+            b.rot += (b.ladeo - b.rot) * (1 - Math.exp(-5 * dt));
+            b.vrot *= Math.exp(-8 * dt);
+          }
+          // Paredes y techo.
+          const minX = -b.izq;
+          const maxX = anchoCaja - b.izq - b.ancho;
+          if (b.x < minX) { b.x = minX; b.vx = Math.abs(b.vx) * 0.5; b.vrot *= -0.5; }
+          if (b.x > maxX) { b.x = maxX; b.vx = -Math.abs(b.vx) * 0.5; b.vrot *= -0.5; }
+          const minY = -b.arriba;
+          if (b.y < minY) { b.y = minY; b.vy = Math.abs(b.vy) * 0.3; }
+        }
+        b.el.style.transform = `translate3d(${b.x.toFixed(2)}px, ${b.y.toFixed(2)}px, 0) rotate(${b.rot.toFixed(2)}deg)`;
+      }
+      raf = requestAnimationFrame(paso);
     };
+    raf = requestAnimationFrame(paso);
+    return () => cancelAnimationFrame(raf);
+  }, [visible, reduce]);
+
+  // Eventos delegados en la caja: cada pieza lleva data-pieza con su indice.
+  const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    const objetivo = (e.target as HTMLElement).closest<HTMLElement>("[data-pieza]");
+    if (!objetivo || !activo.current) return;
+    const b = cuerpos.current[Number(objetivo.dataset.pieza)];
+    if (!b) return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    b.agarrado = true;
+    b.vx = 0;
+    b.vy = 0;
+    arrastre.current = { c: b, dx: e.clientX - b.x, dy: e.clientY - b.y, px: e.clientX, py: e.clientY, t: e.timeStamp };
+  };
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const a = arrastre.current;
+    if (!a) return;
+    const dt = Math.max(1, e.timeStamp - a.t) / 1000;
+    // Velocidad suavizada para poder aventar la pieza al soltarla.
+    a.c.vx = a.c.vx * 0.6 + ((e.clientX - a.px) / dt) * 0.4;
+    a.c.vy = a.c.vy * 0.6 + ((e.clientY - a.py) / dt) * 0.4;
+    a.c.x = e.clientX - a.dx;
+    a.c.y = e.clientY - a.dy;
+    a.c.rot += a.c.vx * 0.004 - a.c.rot * 0.05;
+    a.px = e.clientX;
+    a.py = e.clientY;
+    a.t = e.timeStamp;
+  };
+  const soltar = () => {
+    const a = arrastre.current;
+    if (!a) return;
+    a.c.agarrado = false;
+    a.c.vx = Math.max(-2500, Math.min(2500, a.c.vx));
+    a.c.vy = Math.max(-2500, Math.min(2500, a.c.vy));
+    a.c.vrot = a.c.vx * 0.15;
+    arrastre.current = null;
   };
 
   return (
     <div
       ref={caja}
       aria-hidden
+      onPointerDown={onPointerDown}
+      onPointerMove={onPointerMove}
+      onPointerUp={soltar}
+      onPointerCancel={soltar}
       className={cn(
-        "relative overflow-hidden rounded-sm border border-white/10 bg-white/[0.02] px-[3%] pt-[3%] pb-[3%]",
+        "relative touch-pan-y overflow-hidden border border-white/10 bg-white/[0.02] px-[3%] pt-[3%] select-none",
         className,
       )}
     >
-      <div ref={fila} className="flex items-end gap-[1.5%]">
-        <motion.div
-          className="w-[15.3%] shrink-0 origin-bottom"
-          animate={soltar ? caida(-1, m!.anchoB) : undefined}
+      <div className="flex items-end gap-[1.5%]">
+        <div
+          ref={(el) => {
+            piezas.current[0] = el;
+          }}
+          data-pieza={0}
+          className="w-[15.3%] shrink-0 cursor-grab touch-none will-change-transform active:cursor-grabbing"
         >
           <Image
             src="/logos/Logo_human_marketing_B.webp"
@@ -120,20 +241,19 @@ export function LetrasQueCaen({ className }: { className?: string }) {
             draggable={false}
             className="pointer-events-none h-auto w-full"
           />
-        </motion.div>
+        </div>
 
-        <div ref={filaC} className="relative min-w-0 flex-1" style={{ aspectRatio: `${ANCHO} / ${ALTO}` }}>
+        <div className="relative min-w-0 flex-1" style={{ aspectRatio: `${ANCHO} / ${ALTO}` }}>
           {PIEZAS.map(([a, b], i) => (
-            <motion.div
+            <div
               key={a}
-              className="absolute top-0 h-full origin-bottom"
+              ref={(el) => {
+                piezas.current[i + 1] = el;
+              }}
+              data-pieza={i + 1}
+              className="absolute top-0 h-full cursor-grab touch-none will-change-transform active:cursor-grabbing"
               style={{ left: `${(a / ANCHO) * 100}%`, width: `${((b - a) / ANCHO) * 100}%` }}
-              animate={
-                soltar
-                  ? caida(i, ((b - a) / ANCHO) * m!.anchoC, (1 - TINTA[i]) * (m!.anchoC * ALTO) / ANCHO)
-                  : undefined
-              }
-                >
+            >
               <Image
                 src={`/logos/letras/hm-${String(i).padStart(2, "0")}.webp`}
                 alt=""
@@ -143,12 +263,12 @@ export function LetrasQueCaen({ className }: { className?: string }) {
                 draggable={false}
                 className="pointer-events-none h-full w-full invert"
               />
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
       {/* Hueco bajo el logotipo: es el espacio por donde cae. */}
-      <div className="h-[clamp(7rem,18vw,17rem)]" />
+      <div className="h-[clamp(8rem,20vw,19rem)]" />
     </div>
   );
 }

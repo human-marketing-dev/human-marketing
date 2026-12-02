@@ -2,7 +2,7 @@ import { ArrowUpRight, Star } from "lucide-react";
 
 import { Container } from "@/components/layout/Container";
 import { Etiqueta } from "@/components/marca/Etiqueta";
-import { SliderResenas } from "@/components/home/SliderResenas";
+import { Marquee } from "@/components/ui/cinematic-logo-cloud-utils/marquee";
 import { GoogleGIcon } from "@/components/ui/social-icons";
 import { resenas, type Resena } from "@/lib/resenas";
 import { contacto } from "@/lib/site";
@@ -43,31 +43,29 @@ function Estrellas({ valor }: { valor: number }) {
   );
 }
 
+/** Tarjeta compacta: el texto se corta a 4 lineas (completo para lectores). */
 function Card({ resena, acento }: { resena: Resena; acento: string }) {
   const fecha = new Date(`${resena.fecha}-01T00:00:00Z`);
   return (
-    <figure className="group flex h-full flex-col rounded-md border border-tinta/10 bg-tinta/[0.03] p-6 transition-colors hover:border-tinta/30 md:rounded-md lg:p-8">
+    <figure className="flex h-full w-[19rem] shrink-0 flex-col border border-tinta/10 bg-tinta/[0.03] p-5 transition-colors hover:border-tinta/35 md:w-[23rem] md:p-6">
       <div className="flex items-center justify-between gap-4">
         <Estrellas valor={resena.estrellas} />
-        <GoogleGIcon className="size-5 shrink-0" />
+        <GoogleGIcon className="size-4 shrink-0" />
       </div>
-      <span aria-hidden className="text-human display mt-6 block h-12 text-8xl leading-none">
-        “
-      </span>
-      <blockquote className="mt-2 text-lg leading-snug">
+      <blockquote className="mt-4 line-clamp-4 text-[0.95rem] leading-snug md:text-base">
         <p>“{resena.texto}”</p>
       </blockquote>
-      <figcaption className="mt-auto flex items-center gap-3 pt-6">
+      <figcaption className="mt-auto flex items-center gap-3 pt-5">
         <span
           aria-hidden
-          className="flex size-10 shrink-0 items-center justify-center rounded-full text-sm text-white"
+          className="flex size-8 shrink-0 items-center justify-center text-xs text-white"
           style={{ backgroundColor: acento }}
         >
           {iniciales(resena.autor)}
         </span>
-        <span className="flex flex-col">
-          <span>{resena.autor}</span>
-          <span className="text-sm text-tinta/55">
+        <span className="flex min-w-0 flex-col text-sm">
+          <span className="truncate">{resena.autor}</span>
+          <span className="text-xs text-tinta/55">
             Reseña en Google ·{" "}
             <time dateTime={resena.fecha}>{formatoFecha.format(fecha)}</time>
           </span>
@@ -80,44 +78,54 @@ function Card({ resena, acento }: { resena: Resena; acento: string }) {
 /**
  * Home / Reseñas
  * Testimonios copiados del perfil de Google Business (ver lib/resenas.ts).
+ * Compacto: titulo a la izquierda y dos filas de tarjetas que corren en
+ * sentidos opuestos (se pausan con el cursor).
  */
-export function Reviews({ numero }: { numero?: string } = {}) {
+export function Reviews() {
+  const mitad = Math.ceil(resenas.length / 2);
+  const filas = [resenas.slice(0, mitad), resenas.slice(mitad)];
   return (
     <section
       id="resenas"
       aria-labelledby="resenas-titulo"
-      className="mx-auto w-full max-w-site py-20 lg:py-32"
+      className="mx-auto w-full max-w-site py-16 lg:py-24"
     >
       <Container>
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl">
-            <Etiqueta numero={numero}>Reseñas</Etiqueta>
-            <h2 id="resenas-titulo" className="display mt-6 text-[12vw] lg:text-[6.5rem]">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-4">
+            <Etiqueta>Reseñas</Etiqueta>
+            <h2 id="resenas-titulo" className="display mt-5 text-[11vw] sm:text-6xl lg:text-[4.2rem]">
               Lo que dicen nuestros clientes
             </h2>
+            <a
+              href={contacto.google}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/cta mt-8 inline-flex h-12 items-center gap-3 border border-tinta/25 px-5 text-xs tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel"
+            >
+              <GoogleGIcon className="size-4" />
+              Ver todas en Google
+              <ArrowUpRight className="size-4 transition-transform group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
+            </a>
           </div>
-          <a
-            href={contacto.google}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group/cta inline-flex h-14 shrink-0 items-center gap-3 self-start rounded-sm border border-tinta/25 px-6 text-sm tracking-[0.1em] uppercase transition-colors hover:border-tinta lg:self-auto"
-          >
-            <GoogleGIcon className="size-5" />
-            Ver todas en Google
-            <ArrowUpRight className="size-4 transition-transform group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
-          </a>
-        </div>
 
-        <div className="mt-12">
-          <SliderResenas>
-            {resenas.map((resena, i) => (
-              <Card
-                key={resena.autor}
-                resena={resena}
-                acento={ACENTOS[i % ACENTOS.length]}
-              />
+          <div
+            role="region"
+            aria-label="Reseñas de clientes"
+            className="flex flex-col gap-3 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] lg:col-span-8"
+          >
+            {filas.map((fila, f) => (
+              <Marquee key={f} speed={60 + f * 12} reverse={f === 1} className="[&>div]:gap-x-3 [&>div]:pr-3 md:[&>div]:gap-x-3 md:[&>div]:pr-3">
+                {fila.map((resena, i) => (
+                  <Card
+                    key={resena.autor}
+                    resena={resena}
+                    acento={ACENTOS[(i + f * 2) % ACENTOS.length]}
+                  />
+                ))}
+              </Marquee>
             ))}
-          </SliderResenas>
+          </div>
         </div>
       </Container>
     </section>

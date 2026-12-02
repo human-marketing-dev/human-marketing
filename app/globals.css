@@ -120,7 +120,7 @@ html {
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.375rem;
+  --radius: 0rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -390,4 +390,13 @@ html.cambiando-tema *::after {
 }
 .hero-onda-logo {
   animation: hero-onda-logo 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+/* Halo con las franjas detras de la onda del hero. */
+.hero-onda-halo {
+  background: conic-gradient(from 0deg, #1e28c8, #6e1eaa, #dc015b, #fa505b, #ffd93c, #1e28c8);
+  animation: giro 40s linear infinite;
+}
+/* Reflejo de las cartas en el piso (Chromium y Safari; en Firefox no se pinta). */
+.hero-onda-carta {
+  -webkit-box-reflect: below 10px linear-gradient(transparent 62%, rgb(0 0 0 / 0.22));
 }

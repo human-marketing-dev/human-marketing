@@ -71,7 +71,7 @@ function Fila({ servicio }: { servicio: Servicio }) {
           {servicio.titulo}
         </h3>
 
-        <span className="row-start-1 col-start-3 flex size-12 shrink-0 items-center justify-center rounded-sm border border-current/30 transition-all duration-500 lg:col-start-4 lg:size-16 [@media(hover:hover)]:group-hover:-rotate-45 [@media(hover:hover)]:group-hover:border-current">
+        <span className="row-start-1 col-start-3 flex size-12 shrink-0 items-center justify-center rounded-none border border-current/30 transition-all duration-500 lg:col-start-4 lg:size-16 [@media(hover:hover)]:group-hover:-rotate-45 [@media(hover:hover)]:group-hover:border-current">
           <ArrowRight aria-hidden className="size-5 lg:size-6" />
         </span>
 
@@ -138,7 +138,7 @@ export function Servicios({ numero }: { numero?: string } = {}) {
             {/* TODO(cta): el enlace original apuntaba a `#`. Confirmar destino. */}
             <Link
               href="/servicios"
-              className="group/cta mt-8 inline-flex h-14 items-center gap-3 rounded-sm border border-tinta/25 px-8 text-sm tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel"
+              className="group/cta mt-8 inline-flex h-14 items-center gap-3 rounded-none border border-tinta/25 px-8 text-sm tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel"
             >
               Explorar Servicios
               <ArrowRight className="size-4 transition-transform group-hover/cta:translate-x-1" />

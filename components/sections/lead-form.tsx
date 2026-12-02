@@ -127,7 +127,7 @@ export function LeadForm({
     <section
       id="contacto"
       aria-labelledby={`${uid}-titulo`}
-      className="relative overflow-hidden rounded-t-md bg-surface-dark md:rounded-t-md"
+      className="relative overflow-hidden rounded-t-none bg-surface-dark md:rounded-t-none"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0">
         {conShader ? (
@@ -197,7 +197,7 @@ export function LeadForm({
                 className={cn(inputClass, "mt-2")}
               />
               {nombre.error ? (
-                <p id={nombre.errorId} className="mt-1.5 inline-block rounded-sm bg-black/80 px-2 py-1 text-sm text-[#fa505b]">
+                <p id={nombre.errorId} className="mt-1.5 inline-block rounded-none bg-black/80 px-2 py-1 text-sm text-[#fa505b]">
                   {nombre.error}
                 </p>
               ) : null}
@@ -213,7 +213,7 @@ export function LeadForm({
                 className={cn(inputClass, "mt-2")}
               />
               {compania.error ? (
-                <p id={compania.errorId} className="mt-1.5 inline-block rounded-sm bg-black/80 px-2 py-1 text-sm text-[#fa505b]">
+                <p id={compania.errorId} className="mt-1.5 inline-block rounded-none bg-black/80 px-2 py-1 text-sm text-[#fa505b]">
                   {compania.error}
                 </p>
               ) : null}
@@ -230,7 +230,7 @@ export function LeadForm({
                 className={cn(inputClass, "mt-2")}
               />
               {correo.error ? (
-                <p id={correo.errorId} className="mt-1.5 inline-block rounded-sm bg-black/80 px-2 py-1 text-sm text-[#fa505b]">
+                <p id={correo.errorId} className="mt-1.5 inline-block rounded-none bg-black/80 px-2 py-1 text-sm text-[#fa505b]">
                   {correo.error}
                 </p>
               ) : null}
@@ -248,7 +248,7 @@ export function LeadForm({
                 className={cn(inputClass, "mt-2")}
               />
               {telefono.error ? (
-                <p id={telefono.errorId} className="mt-1.5 inline-block rounded-sm bg-black/80 px-2 py-1 text-sm text-[#fa505b]">
+                <p id={telefono.errorId} className="mt-1.5 inline-block rounded-none bg-black/80 px-2 py-1 text-sm text-[#fa505b]">
                   {telefono.error}
                 </p>
               ) : null}
@@ -264,7 +264,7 @@ export function LeadForm({
                 className={cn(inputClass, "mt-2 h-auto min-h-28 resize-none")}
               />
               {mensaje.error ? (
-                <p id={mensaje.errorId} className="mt-1.5 inline-block rounded-sm bg-black/80 px-2 py-1 text-sm text-[#fa505b]">
+                <p id={mensaje.errorId} className="mt-1.5 inline-block rounded-none bg-black/80 px-2 py-1 text-sm text-[#fa505b]">
                   {mensaje.error}
                 </p>
               ) : null}
@@ -275,7 +275,7 @@ export function LeadForm({
                 type="submit"
                 size="lg"
                 disabled={pending}
-                className="h-14 w-full rounded-sm bg-white px-10 text-sm tracking-[0.15em] text-black uppercase hover:bg-[#fffa00] sm:w-auto"
+                className="h-14 w-full rounded-none bg-white px-10 text-sm tracking-[0.15em] text-black uppercase hover:bg-[#fffa00] sm:w-auto"
               >
                 {pending ? "Enviando…" : "Enviar"}
               </Button>
@@ -303,7 +303,7 @@ export function LeadForm({
                 {state.status !== "idle" ? (
                   <span
                     className={cn(
-                      "inline-block rounded-sm bg-black/80 px-2 py-1 text-sm",
+                      "inline-block rounded-none bg-black/80 px-2 py-1 text-sm",
                       state.status === "error"
                         ? "text-[#fa505b]"
                         : "text-white",

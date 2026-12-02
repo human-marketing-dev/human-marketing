@@ -20,124 +20,116 @@ export interface VideoShowcaseProps {
   title: string;
   ctaLabel: string;
   ctaHref: string;
-  /** Numero de seccion, solo en el Home. */
+  /** Ya no se pinta; se conserva por compatibilidad. */
   numero?: string;
 }
 
-export function VideoShowcase({
-  videos,
-  title,
-  ctaLabel,
-  ctaHref,
-  numero,
-}: VideoShowcaseProps) {
+/**
+ * Videos en acordeon horizontal: tiras verticales con el titulo de lado; la
+ * que tiene el cursor (o el foco) se abre y muestra el poster completo. En
+ * movil es un riel con scroll horizontal. Clic abre el video en un modal.
+ */
+export function VideoShowcase({ videos, title, ctaLabel, ctaHref }: VideoShowcaseProps) {
   const reduceMotion = useReducedMotion();
+  const [abierto, setAbierto] = React.useState(0);
   const [active, setActive] = React.useState<FeaturedVideo | null>(null);
-
-  const item = reduceMotion
-    ? { hidden: { opacity: 1 }, visible: { opacity: 1 } }
-    : {
-        hidden: { opacity: 0, y: 20, filter: "blur(12px)" },
-        visible: {
-          opacity: 1,
-          y: 0,
-          filter: "blur(0px)",
-          transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] as const },
-        },
-      };
 
   return (
     <>
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-50px" }}
-        variants={{
-          visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.1 } },
-          hidden: {},
-        }}
-        className="md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-5"
-      >
-        <motion.div
-          variants={item}
-          className="relative flex flex-col justify-between gap-10 overflow-hidden rounded-md bg-tinta p-6 text-papel md:col-span-2 md:rounded-md lg:col-span-1"
+      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <h2 className="display text-[13vw] md:text-[8vw] lg:text-[7.5rem]">{title}</h2>
+        <Link
+          href={ctaHref}
+          className="group/cta inline-flex h-14 shrink-0 items-center gap-3 self-start border border-tinta/25 px-8 text-sm tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel md:mb-3 md:self-auto"
         >
-          {numero ? (
-            <span aria-hidden className="text-sm tracking-[0.2em] opacity-60">
-              ({numero})
-            </span>
-          ) : (
-            <span aria-hidden />
-          )}
-          <span aria-hidden className="franjas absolute top-0 right-0 h-full w-2" />
-          <div>
-          <h2 className="display text-5xl md:text-6xl lg:text-[clamp(1.9rem,2.5vw,2.6rem)]">{title}</h2>
-          <Link
-            href={ctaHref}
-            className="group/cta mt-6 inline-flex items-center gap-2 self-start text-sm tracking-[0.15em] uppercase"
-          >
-            {ctaLabel}
-            <ArrowRight className="size-4 transition-transform group-hover/cta:translate-x-1" />
-          </Link>
-          </div>
-        </motion.div>
+          {ctaLabel}
+          <ArrowRight className="size-4 transition-transform group-hover/cta:translate-x-1" />
+        </Link>
+      </div>
 
-        {/* Movil: riel horizontal. En md+ `contents` disuelve este wrapper y las
-            cards pasan a ser hijas directas del grid. */}
-        <div className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:mt-0 md:contents">
-          {videos.map((video, i) => (
-            <div
+      <motion.ul
+        initial={reduceMotion ? false : { opacity: 0, y: 40 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+        className="mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:h-[min(72vh,40rem)] md:overflow-visible md:pb-0 lg:mt-14"
+      >
+        {videos.map((video, i) => {
+          const esAbierto = i === abierto;
+          return (
+            <li
               key={video.id}
+              onPointerEnter={() => setAbierto(i)}
               className={cn(
-                "w-[70vw] shrink-0 snap-center md:w-full",
-                // offset alternado: 2a y 4a card, solo en lg
-                i % 2 === 1 && "lg:translate-y-10",
+                "relative w-[72vw] shrink-0 snap-center md:w-auto md:min-w-0",
+                "md:transition-[flex-grow] md:duration-700 md:ease-[cubic-bezier(0.16,1,0.3,1)]",
+                esAbierto ? "md:grow-[4]" : "md:grow",
               )}
+              style={{ flexBasis: 0 }}
             >
-              <motion.div variants={item}>
-                <button
-                  type="button"
-                  onClick={() => setActive(video)}
-                  aria-label={"Reproducir video: " + video.title}
-                  className="group relative block aspect-[9/16] w-full overflow-hidden rounded-md"
+              <button
+                type="button"
+                onFocus={() => setAbierto(i)}
+                onClick={() => setActive(video)}
+                aria-label={"Reproducir video: " + video.title}
+                className="group relative block aspect-[9/16] w-full overflow-hidden bg-tinta/10 md:aspect-auto md:h-full"
+              >
+                <Image
+                  src={video.poster}
+                  alt=""
+                  fill
+                  sizes="(min-width: 768px) 40vw, 72vw"
+                  loading="lazy"
+                  className={cn(
+                    "object-cover transition-[transform,filter] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                    esAbierto ? "scale-100" : "md:scale-110 md:grayscale-[0.6]",
+                  )}
+                />
+                <span
+                  className={cn(
+                    "absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent transition-opacity duration-500",
+                    !esAbierto && "md:bg-black/40",
+                  )}
+                />
+
+                {/* Titulo de lado en las tiras cerradas. */}
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute bottom-6 left-1/2 hidden origin-center -translate-x-1/2 text-sm tracking-[0.2em] whitespace-nowrap text-white uppercase transition-opacity duration-300 md:block [writing-mode:vertical-rl] rotate-180",
+                    esAbierto ? "opacity-0" : "opacity-80",
+                  )}
                 >
-                  <Image
-                    src={video.poster}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 20vw, (min-width: 768px) 50vw, 70vw"
-                    loading="lazy"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                  />
+                  {video.title}
+                </span>
 
-                  <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent transition-colors duration-300 group-hover:from-black/85" />
+                {/* Barra de color arriba: aparece al abrirse. */}
+                <span
+                  aria-hidden
+                  className={cn(
+                    "franjas-h absolute inset-x-0 top-0 h-1.5 origin-left transition-transform duration-700",
+                    esAbierto ? "scale-x-100" : "scale-x-0",
+                  )}
+                />
 
-                  <span className="absolute inset-0 flex items-center justify-center">
-                    <span
-                      className={cn(
-                        "flex size-16 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/30 backdrop-blur-md",
-                        "transition-all duration-300",
-                        // en touch el play siempre visible; solo se esconde
-                        // donde el hover existe de verdad
-                        "[@media(hover:hover)]:scale-90 [@media(hover:hover)]:opacity-0",
-                        "[@media(hover:hover)]:group-hover:scale-100 [@media(hover:hover)]:group-hover:opacity-100",
-                      )}
-                    >
-                      <Play className="size-6 fill-white text-white" />
-                    </span>
+                <span
+                  className={cn(
+                    "absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 text-left transition-all duration-500 md:p-7",
+                    esAbierto ? "opacity-100" : "md:translate-y-4 md:opacity-0",
+                  )}
+                >
+                  <span className="display max-w-[22ch] text-2xl text-white md:text-4xl">
+                    {video.title}
                   </span>
-
-                  <span className="absolute inset-x-0 bottom-0 p-4 text-left">
-                    <span className="line-clamp-2 translate-y-1 text-sm text-white transition-transform duration-300 group-hover:translate-y-0">
-                      {video.title}
-                    </span>
+                  <span className="flex size-14 shrink-0 items-center justify-center bg-white text-black transition-transform duration-300 group-hover:scale-110 md:size-16">
+                    <Play className="size-5 fill-black" />
                   </span>
-                </button>
-              </motion.div>
-            </div>
-          ))}
-        </div>
-      </motion.div>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </motion.ul>
 
       {/* El iframe solo existe mientras el modal esta abierto: al cerrar se
           desmonta y el audio se detiene de verdad. */}
@@ -153,7 +145,7 @@ export function VideoShowcase({
           className="w-[min(92vw,calc(85vh*9/16))] max-w-none border-0 bg-transparent p-0 ring-0 sm:max-w-none"
         >
           <DialogTitle className="sr-only">{active?.title ?? ""}</DialogTitle>
-          <div className="relative aspect-[9/16] w-full overflow-hidden rounded-md bg-black">
+          <div className="relative aspect-[9/16] w-full overflow-hidden rounded-none bg-black">
             {active ? (
               <iframe
                 key={active.id}

@@ -68,7 +68,7 @@ function Caja({
     <a
       href={href}
       {...(externa ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className="group/caja relative flex min-h-36 flex-col justify-between gap-6 overflow-hidden rounded-md border border-white/15 p-6 transition-colors hover:border-transparent md:p-8"
+      className="group/caja relative flex min-h-36 flex-col justify-between gap-6 overflow-hidden rounded-none border border-white/15 p-6 transition-colors hover:border-transparent md:p-8"
     >
       <span
         aria-hidden
@@ -218,7 +218,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={nombre}
-                    className="flex size-9 items-center justify-center rounded-sm bg-white/10 text-white/80 ring-1 ring-white/15 transition-colors hover:bg-white/20 hover:text-white"
+                    className="flex size-9 items-center justify-center rounded-none bg-white/10 text-white/80 ring-1 ring-white/15 transition-colors hover:bg-white/20 hover:text-white"
                   >
                     <Icono className="size-4" />
                   </a>

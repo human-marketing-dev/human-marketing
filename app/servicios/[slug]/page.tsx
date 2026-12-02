@@ -198,7 +198,7 @@ export default async function ServicioPage({ params }: PageProps<"/servicios/[sl
       <header className="relative isolate overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-24">
         <span
           aria-hidden
-          className="pointer-events-none absolute -top-40 left-1/2 -z-10 size-[40rem] -translate-x-1/2 rounded-full opacity-25 blur-3xl"
+          className="pointer-events-none absolute -top-40 left-1/2 -z-10 size-[40rem] -translate-x-1/2 rounded-none opacity-25 blur-3xl"
           style={{ backgroundColor: servicio.color }}
         />
         <Container>
@@ -234,7 +234,7 @@ export default async function ServicioPage({ params }: PageProps<"/servicios/[sl
                 {d.hero.puntos.map((p) => (
                   <li key={p} className="flex items-start gap-3 text-lg">
                     <span
-                      className="mt-1 flex size-6 shrink-0 items-center justify-center rounded-full text-white"
+                      className="mt-1 flex size-6 shrink-0 items-center justify-center rounded-none text-white"
                       style={{ backgroundColor: servicio.color }}
                     >
                       <Check aria-hidden className="size-3.5" />
@@ -264,7 +264,7 @@ export default async function ServicioPage({ params }: PageProps<"/servicios/[sl
           <ol className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {d.beneficios.items.map((b, i) => (
               <li key={b.titulo}>
-                <Revelar delay={i * 0.08} className="h-full rounded-md border border-tinta/10 p-8">
+                <Revelar delay={i * 0.08} className="h-full rounded-none border border-tinta/10 p-8">
                   <span className="text-5xl" style={{ color: servicio.color }} aria-hidden>
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -302,11 +302,11 @@ export default async function ServicioPage({ params }: PageProps<"/servicios/[sl
               <li key={it.titulo}>
                 <Revelar
                   delay={(i % 3) * 0.08}
-                  className="group relative h-full overflow-hidden rounded-md border border-white/10 p-8"
+                  className="group relative h-full overflow-hidden rounded-none border border-white/10 p-8"
                 >
                   <span
                     aria-hidden
-                    className="pointer-events-none absolute -top-24 -left-24 size-60 rounded-full opacity-30 blur-3xl transition-opacity duration-500 group-hover:opacity-60"
+                    className="pointer-events-none absolute -top-24 -left-24 size-60 rounded-none opacity-30 blur-3xl transition-opacity duration-500 group-hover:opacity-60"
                     style={{ backgroundColor: servicio.color }}
                   />
                   <h3 className="relative text-xl lg:text-2xl">{it.titulo}</h3>
@@ -349,7 +349,7 @@ export default async function ServicioPage({ params }: PageProps<"/servicios/[sl
       {/* 5. Por que impacta tus ventas */}
       <section aria-labelledby="por-que-titulo" className="pb-16 lg:pb-24">
         <Container>
-          <div className="rounded-md bg-tinta/[0.03] p-8 md:p-12 lg:p-16">
+          <div className="rounded-none bg-tinta/[0.03] p-8 md:p-12 lg:p-16">
             <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
               <Revelar className="lg:col-span-6">
                 <Eyebrow>{d.porQue.eyebrow}</Eyebrow>
@@ -434,11 +434,11 @@ export default async function ServicioPage({ params }: PageProps<"/servicios/[sl
               <li key={s.href}>
                 <Link
                   href={s.href}
-                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-md bg-surface-dark p-8 text-white"
+                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-none bg-surface-dark p-8 text-white"
                 >
                   <span
                     aria-hidden
-                    className="pointer-events-none absolute -top-20 -left-20 size-52 rounded-full opacity-40 blur-3xl transition-all duration-500 group-hover:scale-125 group-hover:opacity-70"
+                    className="pointer-events-none absolute -top-20 -left-20 size-52 rounded-none opacity-40 blur-3xl transition-all duration-500 group-hover:scale-125 group-hover:opacity-70"
                     style={{ backgroundColor: s.color }}
                   />
                   <span className="relative text-xl">{s.titulo}</span>

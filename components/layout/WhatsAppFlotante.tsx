@@ -58,10 +58,10 @@ export function WhatsAppFlotante() {
             exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.96 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             style={{ transformOrigin: "bottom right" }}
-            className="w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-md border border-tinta/10 bg-papel shadow-2xl"
+            className="w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-none border border-tinta/10 bg-papel shadow-2xl"
           >
             <div className="flex items-center gap-3 bg-surface-dark px-5 py-4 text-white">
-              <span className="relative flex size-10 shrink-0 items-center justify-center rounded-full bg-white">
+              <span className="relative flex size-10 shrink-0 items-center justify-center rounded-none bg-white">
                 <Image
                   src="/icon/human-marketing-face-icon-black.webp"
                   alt=""
@@ -88,14 +88,14 @@ export function WhatsAppFlotante() {
                   botonRef.current?.focus();
                 }}
                 aria-label="Cerrar chat"
-                className="rounded-full p-1 text-white/70 transition-colors hover:text-white"
+                className="rounded-none p-1 text-white/70 transition-colors hover:text-white"
               >
                 <X className="size-5" />
               </button>
             </div>
 
             <div className="bg-tinta/[0.03] px-5 py-6">
-              <div className="max-w-[85%] rounded-md rounded-tl-sm bg-papel px-4 py-3 text-sm leading-relaxed shadow-sm">
+              <div className="max-w-[85%] rounded-none rounded-tl-none bg-papel px-4 py-3 text-sm leading-relaxed shadow-sm">
                 ¡Hola! 👋 ¿En qué te podemos ayudar? Cuéntanos de tu proyecto y
                 te respondemos por WhatsApp.
               </div>
@@ -112,13 +112,13 @@ export function WhatsAppFlotante() {
                 onChange={(e) => setMensaje(e.target.value)}
                 rows={3}
                 maxLength={500}
-                className="w-full resize-none rounded-md border border-tinta/15 bg-papel px-4 py-3 text-base leading-relaxed outline-none md:text-sm focus-visible:border-tinta/40"
+                className="w-full resize-none rounded-none border border-tinta/15 bg-papel px-4 py-3 text-base leading-relaxed outline-none md:text-sm focus-visible:border-tinta/40"
               />
               <a
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-sm px-5 py-3 text-white transition-opacity hover:opacity-90"
+                className="inline-flex items-center justify-center gap-2 rounded-none px-5 py-3 text-white transition-opacity hover:opacity-90"
                 style={{ backgroundColor: VERDE_WHATSAPP }}
               >
                 <WhatsAppIcon className="size-5" />
@@ -137,7 +137,7 @@ export function WhatsAppFlotante() {
         aria-expanded={abierto}
         aria-controls={abierto ? panelId : undefined}
         aria-label={abierto ? "Cerrar chat de WhatsApp" : "Abrir chat de WhatsApp"}
-        className="flex size-14 items-center justify-center rounded-full text-white shadow-lg transition-transform hover:scale-105"
+        className="flex size-14 items-center justify-center rounded-none text-white shadow-lg transition-transform hover:scale-105"
         style={{ backgroundColor: VERDE_WHATSAPP }}
       >
         {abierto ? <X className="size-7" /> : <WhatsAppIcon className="size-7" />}
