@@ -1,10 +1,12 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+
+import { InterruptorTema } from "@/components/layout/InterruptorTema";
+import { LogoHuman } from "@/components/marca/Logo";
 
 import { Container } from "@/components/layout/Container";
 import {
@@ -33,30 +35,22 @@ export function Header() {
     if (open) setOpen(false);
   }
 
-  // Sin margen lateral: la barra ocupa todo el ancho del lienzo, y su padding
-  // horizontal es el mismo del Container para alinear logo y menu con el
-  // contenido de las secciones. Arriba y abajo 12px, y el mismo valor en top-3 al pegarse, asi que no hay transicion.
+  // Barra flotante tipo pastilla, con vidrio oscuro. La altura sigue saliendo
+  // de --header-height para que el scroll-padding de los anchors cuadre.
   return (
-    <header className="sticky top-3 z-50 mx-auto w-full max-w-site mt-3 mb-3">
-      <div className="bg-background border border-transparent">
-        <div className="flex h-[var(--header-height)] items-center justify-between gap-8 px-6 md:px-10 lg:px-16">
+    <header className="sticky top-3 z-50 mx-auto mt-3 mb-3 w-full max-w-site px-3 md:px-6">
+      <div className="rounded-full border border-tinta/10 bg-papel/70 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.6)] backdrop-blur-xl">
+        <div className="flex h-[var(--header-height)] items-center justify-between gap-8 pr-2 pl-5 md:pl-7">
           <Link
             href="/"
             aria-label="Human Marketing, ir al inicio"
             className="shrink-0"
           >
-            <Image
-              src="/logos/Logo_human_marketing_A.webp"
-              alt="Human Marketing"
-              width={5087}
-              height={594}
-              priority
-              className="h-6 w-auto lg:h-7"
-            />
+            <LogoHuman priority className="h-5 lg:h-6" />
           </Link>
 
           <nav aria-label="Navegación principal" className="hidden md:block">
-            <ul className="flex items-center gap-8 text-base">
+            <ul className="flex items-center gap-1 text-sm tracking-wide uppercase">
               {mainNav.map((item) => {
                 const active = isActive(pathname, item.href);
                 return (
@@ -66,8 +60,8 @@ export function Header() {
                       aria-current={active ? "page" : undefined}
                       className={
                         active
-                          ? "text-foreground underline underline-offset-8"
-                          : "text-muted-foreground hover:text-foreground transition-colors"
+                          ? "rounded-full bg-tinta/10 px-4 py-2 text-tinta"
+                          : "rounded-full px-4 py-2 text-tinta/60 transition-colors hover:bg-tinta/5 hover:text-tinta"
                       }
                     >
                       {item.label}
@@ -78,10 +72,20 @@ export function Header() {
             </ul>
           </nav>
 
+          <div className="flex items-center gap-2">
+          <InterruptorTema />
+          <Link
+            href="/#contacto"
+            className="group/cta hidden h-[calc(var(--header-height)-16px)] items-center gap-2 rounded-full bg-tinta px-5 text-sm tracking-wide text-papel uppercase transition-colors hover:bg-[#fffa00] hover:text-black lg:flex"
+          >
+            Cotizar un servicio
+            <ArrowUpRight className="size-4 transition-transform group-hover/cta:rotate-45" />
+          </Link>
+
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger
               aria-label="Abrir menú"
-              className="text-foreground md:hidden"
+              className="text-foreground mr-3 md:hidden"
             >
               <Menu className="size-6" />
             </DialogTrigger>
@@ -99,13 +103,7 @@ export function Header() {
 
               <Container>
                 <div className="flex h-[var(--header-height)] items-center justify-between">
-                  <Image
-                    src="/logos/Logo_human_marketing_A.webp"
-                    alt="Human Marketing"
-                    width={5087}
-                    height={594}
-                    className="h-6 w-auto"
-                  />
+                  <LogoHuman className="h-5" />
                   <DialogClose
                     aria-label="Cerrar menú"
                     className="text-foreground"
@@ -115,7 +113,7 @@ export function Header() {
                 </div>
 
                 <nav aria-label="Navegación principal">
-                  <ul className="flex flex-col gap-6 pt-6 text-2xl">
+                  <ul className="display flex flex-col gap-4 pt-10 text-6xl">
                     {mainNav.map((item) => (
                       <li key={item.href}>
                         <Link
@@ -134,6 +132,7 @@ export function Header() {
               </Container>
             </DialogContent>
           </Dialog>
+          </div>
         </div>
       </div>
     </header>

@@ -22,6 +22,8 @@ export interface CinematicLogoCloudProps {
   eyebrow?: string;
   variant?: "grid" | "marquee";
   rows?: number;
+  /** Numero de seccion del eyebrow, solo en el Home. */
+  numero?: string;
 }
 
 function ClientLogo({ client }: { client: LogoCloudClient }) {
@@ -34,8 +36,8 @@ function ClientLogo({ client }: { client: LogoCloudClient }) {
       loading="lazy"
       sizes="(min-width: 768px) 160px, 128px"
       className={cn(
-        "h-8 w-auto max-w-[10rem] object-contain md:h-10",
-        client.invertDark && "dark:invert",
+        // Los logos vienen en negro: sobre el fondo oscuro se invierten a blanco.
+        "h-8 w-auto max-w-[10rem] object-contain opacity-70 transition-opacity dark:invert hover:opacity-100 md:h-10",
         client.className,
       )}
     />
@@ -48,6 +50,7 @@ export function CinematicLogoCloud({
   eyebrow = "NUESTROS CLIENTES",
   variant = "marquee",
   rows = 2,
+  numero,
 }: CinematicLogoCloudProps) {
   const reduceMotion = useReducedMotion();
 
@@ -61,9 +64,15 @@ export function CinematicLogoCloud({
   }, [clients, rows]);
 
   return (
-    <div className={cn("bg-muted/40 w-full py-12 md:py-16", className)}>
-      <div className="mx-auto max-w-7xl text-center">
-        <h2 className="text-muted-foreground px-4 text-xs tracking-widest uppercase sm:px-6 lg:px-8">
+    <div className={cn("w-full border-y border-tinta/10 py-12 md:py-16", className)}>
+      <div className="mx-auto w-full">
+        <h2 className="flex items-center justify-center gap-3 px-4 text-xs tracking-[0.22em] text-tinta/60 uppercase sm:px-6 md:text-sm lg:px-8">
+          {numero ? (
+            <>
+              <span aria-hidden className="text-tinta">({numero})</span>
+              <span aria-hidden className="h-px w-8 bg-current md:w-12" />
+            </>
+          ) : null}
           {eyebrow}
         </h2>
 

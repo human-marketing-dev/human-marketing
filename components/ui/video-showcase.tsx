@@ -20,6 +20,8 @@ export interface VideoShowcaseProps {
   title: string;
   ctaLabel: string;
   ctaHref: string;
+  /** Numero de seccion, solo en el Home. */
+  numero?: string;
 }
 
 export function VideoShowcase({
@@ -27,6 +29,7 @@ export function VideoShowcase({
   title,
   ctaLabel,
   ctaHref,
+  numero,
 }: VideoShowcaseProps) {
   const reduceMotion = useReducedMotion();
   const [active, setActive] = React.useState<FeaturedVideo | null>(null);
@@ -57,16 +60,26 @@ export function VideoShowcase({
       >
         <motion.div
           variants={item}
-          className="bg-muted/40 flex flex-col justify-end rounded-3xl p-6 md:col-span-2 lg:col-span-1"
+          className="relative flex flex-col justify-between gap-10 overflow-hidden rounded-[1.5rem] bg-tinta p-6 text-papel md:col-span-2 md:rounded-[2rem] lg:col-span-1"
         >
-          <h2 className="text-3xl lg:text-4xl">{title}</h2>
+          {numero ? (
+            <span aria-hidden className="text-sm tracking-[0.2em] opacity-60">
+              ({numero})
+            </span>
+          ) : (
+            <span aria-hidden />
+          )}
+          <span aria-hidden className="franjas absolute top-0 right-0 h-full w-2" />
+          <div>
+          <h2 className="display text-5xl md:text-6xl lg:text-[clamp(1.9rem,2.5vw,2.6rem)]">{title}</h2>
           <Link
             href={ctaHref}
-            className="group/cta mt-4 inline-flex items-center gap-2 self-start"
+            className="group/cta mt-6 inline-flex items-center gap-2 self-start text-sm tracking-[0.15em] uppercase"
           >
             {ctaLabel}
             <ArrowRight className="size-4 transition-transform group-hover/cta:translate-x-1" />
           </Link>
+          </div>
         </motion.div>
 
         {/* Movil: riel horizontal. En md+ `contents` disuelve este wrapper y las
@@ -86,7 +99,7 @@ export function VideoShowcase({
                   type="button"
                   onClick={() => setActive(video)}
                   aria-label={"Reproducir video: " + video.title}
-                  className="group relative block aspect-[9/16] w-full overflow-hidden rounded-3xl"
+                  className="group relative block aspect-[9/16] w-full overflow-hidden rounded-[1.5rem] md:rounded-[2rem]"
                 >
                   <Image
                     src={video.poster}

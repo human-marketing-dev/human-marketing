@@ -99,7 +99,9 @@ export function HeroSlider({ slides = heroSlides }: HeroSliderProps) {
     >
       <div
         className={cn(
-          "relative w-full overflow-hidden",
+          "relative w-full overflow-hidden rounded-[1.75rem] md:rounded-[2.5rem]",
+          // Altura minima en movil: a 2.07:1 el hero quedaba en una tira.
+          "min-h-[52svh] md:min-h-0",
           // El viewport que CarouselContent renderiza por dentro trae
           // `overflow-hidden` hardcodeado y no acepta className, asi que sin
           // esto queda en altura automatica y las slides colapsan a 0.
@@ -135,11 +137,37 @@ export function HeroSlider({ slides = heroSlides }: HeroSliderProps) {
           ))}
         </CarouselContent>
 
+        {/* Velo inferior para que contador y controles se lean sobre
+            cualquier foto. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent"
+        />
+
+        {/* Contador gigante, decorativo: el estado real lo anuncian los
+            indicadores con aria-current. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute bottom-12 left-5 flex items-end gap-2 text-white md:bottom-16 md:left-10"
+        >
+          <span className="display text-[22vw] tabular-nums md:text-[9vw] lg:text-[8rem]">
+            {String(selected + 1).padStart(2, "0")}
+          </span>
+          <span className="mb-[0.6em] text-sm tracking-[0.2em] text-white/60 md:text-base">
+            / {String(slides.length).padStart(2, "0")}
+          </span>
+        </div>
+
+        <span
+          aria-hidden
+          className="franjas pointer-events-none absolute top-5 right-5 h-10 w-14 rounded-md md:top-8 md:right-8 md:h-14 md:w-20"
+        />
+
         <button
           type="button"
           onClick={() => api?.scrollPrev()}
           aria-label="Imagen anterior"
-          className="absolute top-1/2 left-4 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/25 backdrop-blur transition-colors hover:bg-white/20 md:flex"
+          className="absolute top-1/2 left-4 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/25 backdrop-blur transition-colors hover:bg-white hover:text-black md:flex"
         >
           <ChevronLeft className="size-5" />
         </button>
@@ -147,13 +175,13 @@ export function HeroSlider({ slides = heroSlides }: HeroSliderProps) {
           type="button"
           onClick={() => api?.scrollNext()}
           aria-label="Imagen siguiente"
-          className="absolute top-1/2 right-4 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/25 backdrop-blur transition-colors hover:bg-white/20 md:flex"
+          className="absolute top-1/2 right-4 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/25 backdrop-blur transition-colors hover:bg-white hover:text-black md:flex"
         >
           <ChevronRight className="size-5" />
         </button>
 
-        <div className="absolute inset-x-0 bottom-3 flex items-center justify-center gap-2 px-4 md:bottom-5">
-          <div className="flex max-w-[min(70%,560px)] flex-1 items-center gap-1 md:gap-1.5">
+        <div className="absolute inset-x-0 bottom-4 flex items-center justify-end gap-2 px-5 md:bottom-8 md:px-10">
+          <div className="flex max-w-[min(60%,420px)] flex-1 items-center gap-1 md:gap-1.5">
             {slides.map((slide, i) => (
               <button
                 key={slide.src}

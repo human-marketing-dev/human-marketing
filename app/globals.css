@@ -16,13 +16,12 @@
   --color-mostaza: #ffd93c;
   --color-amarillo: #fffa00;
 
-  /* Neutros base */
-  --color-tinta: #000000;
-  --color-papel: #ffffff;
+  /* Superficie oscura compartida (formulario, footer): oscura en ambos temas,
+     en el claro funciona como bloque de contraste. */
+  --color-surface-dark: #0f0c16;
 
-  /* Superficie oscura compartida: Servicios, Lead Form y lo que venga.
-     Un solo lugar para cambiar el tono de todas las zonas oscuras. */
-  --color-surface-dark: #0a0612;
+  /* Franjas del logotipo, de arriba hacia abajo. */
+  --gradient-human: linear-gradient(90deg, #1e28c8, #6e1eaa, #dc015b, #fa505b, #ffd93c, #fffa00);
 }
 
 html {
@@ -46,6 +45,12 @@ html {
 }
 
 @theme inline {
+  /* Neutros base: cambian con el tema (ver :root y .dark). "Tinta" es el
+     color del texto y "papel" el del fondo, asi que todo lo que ya usaba
+     text-tinta / bg-papel se adapta solo en cualquier pagina. */
+  --color-tinta: var(--tinta);
+  --color-papel: var(--papel);
+
   /* Human Sans es la unica familia del sitio */
   --font-sans: var(--font-human-sans), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-human-sans), ui-sans-serif, system-ui, sans-serif;
@@ -90,23 +95,25 @@ html {
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
+  --tinta: #0b0a10;
+  --papel: #f3f0ea;
+  --background: #f3f0ea;
+  --foreground: #0b0a10;
+  --card: #fbf9f5;
   --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
+  --popover: #fbf9f5;
   --popover-foreground: oklch(0.145 0 0);
   --primary: oklch(0.205 0 0);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  --muted: oklch(0.92 0.008 80);
+  --muted-foreground: oklch(0.45 0.01 300);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
+  --border: oklch(0.86 0.008 80);
+  --input: oklch(0.86 0.008 80);
   --ring: oklch(0.708 0 0);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
@@ -125,9 +132,11 @@ html {
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
+  --tinta: #f3f0ea;
+  --papel: #07060a;
+  --background: #07060a;
+  --foreground: #f3f0ea;
+  --card: #0f0c16;
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
   --popover-foreground: oklch(0.985 0 0);
@@ -135,8 +144,8 @@ html {
   --primary-foreground: oklch(0.205 0 0);
   --secondary: oklch(0.269 0 0);
   --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+  --muted: oklch(0.22 0.01 300);
+  --muted-foreground: oklch(0.72 0.01 300);
   --accent: oklch(0.269 0 0);
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
@@ -219,4 +228,108 @@ html {
    + 12px del margen inferior. Que los anchors no queden tapados. */
 html {
   scroll-padding-top: calc(var(--header-height) + 26px);
+}
+
+/* ══ Diseno disruptivo ═══════════════════════════════════════════════════ */
+
+/* Grano de pelicula sobre todo el sitio: le quita lo "plano" al negro.
+   SVG inline, sin peticion extra. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: #dc015b;
+  color: #fff;
+}
+
+/* Titulares gigantes: Human Sans en mayusculas, interlineado apretado. */
+.display {
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+}
+
+/* Texto con las franjas de la marca. */
+.text-human {
+  background-image: var(--gradient-human);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Variante animada: las franjas recorren el texto despacio. */
+@keyframes franjas-recorrido {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+.text-human-animado {
+  background-image: linear-gradient(
+    90deg,
+    var(--tinta) 0%,
+    var(--tinta) 18%,
+    #1e28c8 30%,
+    #6e1eaa 40%,
+    #dc015b 50%,
+    #fa505b 60%,
+    #ffd93c 70%,
+    var(--tinta) 82%,
+    var(--tinta) 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: franjas-recorrido 9s ease-in-out infinite alternate;
+}
+
+/* Contorno: titulares huecos que se rellenan al hover. */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px currentColor;
+}
+
+/* Las seis franjas del logotipo como elemento grafico. */
+.franjas {
+  background: linear-gradient(
+    180deg,
+    #1e28c8 0 16.66%,
+    #6e1eaa 16.66% 33.33%,
+    #dc015b 33.33% 50%,
+    #fa505b 50% 66.66%,
+    #ffd93c 66.66% 83.33%,
+    #fffa00 83.33% 100%
+  );
+}
+.franjas-h {
+  background: linear-gradient(
+    90deg,
+    #1e28c8 0 16.66%,
+    #6e1eaa 16.66% 33.33%,
+    #dc015b 33.33% 50%,
+    #fa505b 50% 66.66%,
+    #ffd93c 66.66% 83.33%,
+    #fffa00 83.33% 100%
+  );
+}
+
+@keyframes giro {
+  to { transform: rotate(360deg); }
+}
+.animate-giro {
+  animation: giro 28s linear infinite;
+}
+
+/* El cambio de tema se anima solo en fondo y texto, y solo mientras ocurre
+   (la clase la pone el interruptor). */
+html.cambiando-tema *,
+html.cambiando-tema *::before,
+html.cambiando-tema *::after {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease !important;
 }

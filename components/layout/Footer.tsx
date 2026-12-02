@@ -66,7 +66,7 @@ export function Footer() {
                 width={1080}
                 height={1080}
                 sizes="160px"
-                className="h-auto w-32 invert"
+                className="animate-giro h-auto w-32 invert"
               />
             </Link>
           </div>
@@ -169,6 +169,26 @@ export function Footer() {
               ))}
             </ul>
           </div>
+        </div>
+
+        {/* Wordmark a todo el ancho: cierre del sitio. */}
+        <div aria-hidden className="flex items-end gap-[1.5%] border-t border-white/10 pt-10 pb-6 md:pt-16">
+          <Image
+            src="/logos/Logo_human_marketing_B.webp"
+            alt=""
+            width={581}
+            height={423}
+            sizes="15vw"
+            className="h-auto w-[15.3%] shrink-0"
+          />
+          <Image
+            src="/logos/Logo_human_marketing_C.webp"
+            alt=""
+            width={4392}
+            height={594}
+            sizes="85vw"
+            className="h-auto min-w-0 flex-1 invert"
+          />
         </div>
 
         <div className="border-t border-white/10 py-6 text-sm text-white/50">

@@ -33,10 +33,21 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
+    // Se sirve en oscuro (el tema por defecto del diseno). El script corre
+    // antes del primer pintado y aplica el tema guardado por el interruptor;
+    // por eso el <html> lleva suppressHydrationWarning.
     <html
       lang="es-MX"
-      className={cn("h-full antialiased font-sans", humanSans.variable)}
+      className={cn("dark h-full antialiased font-sans", humanSans.variable)}
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("tema");if(t==="claro")document.documentElement.classList.remove("dark")}catch(e){}})()`,
+          }}
+        />
+      </head>
       <body className="min-h-full bg-papel text-tinta">
         {/* El lienzo de 1450px ya no vive aqui sino en cada componente (via
             Container o `max-w-site` explicito), para que LeadForm y Footer

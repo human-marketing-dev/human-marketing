@@ -47,10 +47,10 @@ const clientes: LogoCloudClient[] = [
   { name: "Yömms Snacks", src: "/clientes/yomms-snacks-logo-black.webp", width: 959, height: 326 },
 ];
 
-export function Clientes() {
+export function Clientes({ numero }: { numero?: string } = {}) {
   return (
     <section id="clientes" aria-label="Nuestros clientes" className="mx-auto w-full max-w-site">
-      <CinematicLogoCloud clients={clientes} />
+      <CinematicLogoCloud clients={clientes} numero={numero} />
     </section>
   );
 }

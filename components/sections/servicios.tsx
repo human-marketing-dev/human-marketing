@@ -7,99 +7,110 @@ import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 
 import { Container } from "@/components/layout/Container";
+import { Etiqueta } from "@/components/marca/Etiqueta";
 import { servicios, type Servicio } from "@/lib/servicios";
 import { cn } from "@/lib/utils";
 
-// Fila 1: dos cards de 3 columnas. Fila 2: tres de 2.
-const SPANS = [
-  "lg:col-span-3",
-  "lg:col-span-3",
-  "lg:col-span-2",
-  "lg:col-span-2",
-  "lg:col-span-2",
-];
+/** Texto oscuro sobre los acentos claros (mostaza) para no perder contraste. */
+function esClaro(hex: string) {
+  const n = parseInt(hex.slice(1), 16);
+  const r = (n >> 16) & 255;
+  const g = (n >> 8) & 255;
+  const b = n & 255;
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 150;
+}
 
-// Esquinas exteriores del bloque en grande, interiores normales: el conjunto
-// se lee como una sola pieza. Solo aplica en lg, donde existe el bento.
-const ESQUINAS = [
-  "lg:rounded-tl-3xl",
-  "lg:rounded-tr-3xl",
-  "lg:rounded-bl-3xl",
-  "",
-  "lg:rounded-br-3xl",
-];
-
-function Card({ servicio, esquina }: { servicio: Servicio; esquina: string }) {
+/**
+ * Fila de servicio: numero, titulo gigante, descripcion y flecha. Al hover el
+ * color del servicio sube desde abajo y llena la fila; la mano entra girando.
+ */
+function Fila({ servicio, indice }: { servicio: Servicio; indice: number }) {
   const uid = useId();
   const tituloId = `${uid}-titulo`;
   const ctaId = `${uid}-cta`;
+  const claro = esClaro(servicio.color);
 
   return (
     <article
       className={cn(
-        "group border-border relative flex w-full flex-col justify-between overflow-hidden rounded-3xl border bg-surface-dark p-8 lg:rounded-lg",
-        esquina,
+        "group relative isolate overflow-hidden border-t border-tinta/15 transition-colors duration-500",
+        claro
+          ? "[@media(hover:hover)]:hover:text-black"
+          : "[@media(hover:hover)]:hover:text-white",
       )}
     >
-      {/* Campo de color: orbe fuera de la esquina superior izquierda. */}
+      {/* Relleno de color: scaleY desde el piso. */}
       <span
         aria-hidden
-        className="pointer-events-none absolute -top-24 -left-24 size-72 rounded-full opacity-40 blur-3xl transition-all duration-500 group-hover:scale-125 group-hover:opacity-70"
+        className="absolute inset-0 -z-10 origin-bottom scale-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] [@media(hover:hover)]:group-hover:scale-y-100"
         style={{ backgroundColor: servicio.color }}
       />
-      {/* Icono de marca saliendo por la esquina opuesta al orbe.
-          Los offsets compensan el relleno transparente del webp (23% a la
-          derecha, 12% abajo); sin eso la mano se queda dentro de la card.
-          Opacidad mas baja que la de un icono de trazo: tiene mas masa. */}
+
       <Image
-        src={servicio.icono.src}
+        src={
+          claro
+            ? "/icon/human-marketing-hand-icon-black.webp"
+            : servicio.icono.src
+        }
         alt=""
         aria-hidden
         width={servicio.icono.width}
         height={servicio.icono.height}
-        sizes="320px"
-        className="pointer-events-none absolute -right-32 -bottom-20 h-72 w-auto opacity-[0.05] transition-opacity duration-500 group-hover:opacity-[0.09]"
+        sizes="240px"
+        className="pointer-events-none absolute top-1/2 right-[12%] hidden h-48 w-auto -translate-y-1/2 scale-50 -rotate-45 opacity-0 transition-all duration-500 lg:block [@media(hover:hover)]:group-hover:scale-100 [@media(hover:hover)]:group-hover:rotate-0 [@media(hover:hover)]:group-hover:opacity-100"
       />
 
-      <div className="relative">
-        <h3 id={tituloId} className="text-2xl text-white lg:text-3xl">
+      <div className="relative grid grid-cols-[auto_1fr_auto] items-start gap-x-4 gap-y-4 py-8 md:gap-x-8 lg:grid-cols-[6rem_minmax(0,1.3fr)_minmax(0,1fr)_auto] lg:items-center lg:py-10">
+        <span
+          aria-hidden
+          className="pt-1 text-sm tracking-[0.2em] opacity-60 lg:pt-0 lg:text-base"
+          style={{ color: "currentColor" }}
+        >
+          ({String(indice + 1).padStart(2, "0")})
+        </span>
+
+        <h3
+          id={tituloId}
+          className="display col-span-1 text-3xl md:text-5xl lg:text-[3.4rem]"
+        >
           {servicio.titulo}
         </h3>
-        <p className="mt-4 leading-relaxed text-white/70">
-          {servicio.descripcion}
-        </p>
-      </div>
 
-      <div className="relative mt-8">
-        {/* Enlace estirado: `after:inset-0` hace clicable toda la card sin
-            anidarla dentro de un <a> ni tapar el texto con una capa.
-            El nombre accesible sale del CTA visible mas el titulo, para que
-            contenga el texto visible (WCAG 2.5.3) y siga diciendo el destino. */}
-        <Link
-          href={servicio.href}
-          aria-labelledby={`${ctaId} ${tituloId}`}
-          className="group/cta inline-flex items-center gap-2 text-white after:absolute after:inset-0"
-        >
-          <span id={ctaId}>Explorar servicio</span>
-          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-        </Link>
+        <span className="row-start-1 col-start-3 flex size-12 shrink-0 items-center justify-center rounded-full border border-current/30 transition-all duration-500 lg:col-start-4 lg:size-16 [@media(hover:hover)]:group-hover:-rotate-45 [@media(hover:hover)]:group-hover:border-current">
+          <ArrowRight aria-hidden className="size-5 lg:size-6" />
+        </span>
+
+        <div className="col-span-3 col-start-1 sm:col-span-2 sm:col-start-2 lg:col-span-1 lg:col-start-3 lg:row-start-1">
+          <p className="leading-relaxed opacity-70 transition-opacity group-hover:opacity-90 lg:text-[0.95rem]">
+            {servicio.descripcion}
+          </p>
+          {/* Enlace estirado: `after:inset-0` hace clicable toda la fila sin
+              anidarla dentro de un <a>. El nombre accesible sale del CTA
+              visible mas el titulo (WCAG 2.5.3). */}
+          <Link
+            href={servicio.href}
+            aria-labelledby={`${ctaId} ${tituloId}`}
+            className="mt-4 inline-flex items-center gap-2 text-sm tracking-[0.15em] uppercase after:absolute after:inset-0"
+          >
+            <span id={ctaId}>Explorar servicio</span>
+          </Link>
+        </div>
       </div>
     </article>
   );
 }
 
-export function Servicios() {
+export function Servicios({ numero }: { numero?: string } = {}) {
   const reduceMotion = useReducedMotion();
   const uid = useId();
 
   const item = reduceMotion
     ? { hidden: { opacity: 1 }, visible: { opacity: 1 } }
     : {
-        hidden: { opacity: 0, y: 20, filter: "blur(12px)" },
+        hidden: { opacity: 0, y: 40 },
         visible: {
           opacity: 1,
           y: 0,
-          filter: "blur(0px)",
           transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] as const },
         },
       };
@@ -108,31 +119,36 @@ export function Servicios() {
     <section
       id="servicios"
       aria-labelledby={`${uid}-titulo`}
-      className="mx-auto w-full max-w-site py-16 lg:py-24"
+      className="mx-auto w-full max-w-site py-20 lg:py-32"
     >
       <Container>
-        <div className="max-w-3xl">
-          <p className="text-muted-foreground text-sm tracking-widest uppercase">
-            Nuestros Servicios
-          </p>
-          <h2 id={`${uid}-titulo`} className="mt-3 text-3xl lg:text-5xl">
-            Soluciones integrales de marketing digital
-          </h2>
-          <p className="text-muted-foreground mt-6 text-lg leading-relaxed">
-            En Human Marketing diseñamos estrategias enfocadas en generar
-            oportunidades comerciales reales: atraer prospectos, calificarlos
-            mejor y convertirlos en ventas. Nuestros servicios trabajan como un
-            sistema completo que impulsa el rendimiento de tus campañas, tu sitio
-            web y tu equipo comercial.
-          </p>
-          {/* TODO(cta): el enlace original apuntaba a `#`. Confirmar destino. */}
-          <Link
-            href="/servicios"
-            className="group/cta mt-6 inline-flex items-center gap-2"
+        <Etiqueta numero={numero}>Nuestros Servicios</Etiqueta>
+
+        <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+          <h2
+            id={`${uid}-titulo`}
+            className="display text-[13vw] lg:col-span-8 lg:text-[7.5rem]"
           >
-            Explorar Servicios
-            <ArrowRight className="size-4 transition-transform group-hover/cta:translate-x-1" />
-          </Link>
+            Soluciones integrales de{" "}
+            <span className="text-human">marketing digital</span>
+          </h2>
+          <div className="lg:col-span-4">
+            <p className="text-lg leading-relaxed text-tinta/65">
+              En Human Marketing diseñamos estrategias enfocadas en generar
+              oportunidades comerciales reales: atraer prospectos, calificarlos
+              mejor y convertirlos en ventas. Nuestros servicios trabajan como
+              un sistema completo que impulsa el rendimiento de tus campañas, tu
+              sitio web y tu equipo comercial.
+            </p>
+            {/* TODO(cta): el enlace original apuntaba a `#`. Confirmar destino. */}
+            <Link
+              href="/servicios"
+              className="group/cta mt-8 inline-flex h-14 items-center gap-3 rounded-full border border-tinta/25 px-8 text-sm tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel"
+            >
+              Explorar Servicios
+              <ArrowRight className="size-4 transition-transform group-hover/cta:translate-x-1" />
+            </Link>
+          </div>
         </div>
 
         <motion.div
@@ -140,18 +156,14 @@ export function Servicios() {
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
           variants={{
-            visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.1 } },
+            visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.08 } },
             hidden: {},
           }}
-          className="mt-12 grid grid-cols-1 gap-4 lg:grid-cols-6 lg:grid-rows-2"
+          className="mt-16 border-b border-tinta/15 lg:mt-24"
         >
           {servicios.map((servicio, i) => (
-            <motion.div
-              key={servicio.href}
-              variants={item}
-              className={cn("flex", SPANS[i])}
-            >
-              <Card servicio={servicio} esquina={ESQUINAS[i]} />
+            <motion.div key={servicio.href} variants={item}>
+              <Fila servicio={servicio} indice={i} />
             </motion.div>
           ))}
         </motion.div>

@@ -55,19 +55,22 @@ const ORDEN_CAMPOS: LeadField[] = [
 ];
 
 const inputClass =
-  "border-white/20 bg-white/10 text-white placeholder:text-white/50 focus-visible:border-white/40 focus-visible:ring-white/20";
+  "h-12 rounded-none border-0 border-b border-white/30 bg-transparent px-0 text-lg text-white shadow-none placeholder:text-white/50 focus-visible:border-white focus-visible:ring-0 dark:bg-transparent";
 
 type LeadFormProps = {
   titulo?: string;
   texto?: string;
   /** Frase final en blanco bajo el texto. */
   cierre?: string;
+  /** Numero de seccion, solo en el Home. */
+  numero?: string;
 };
 
 export function LeadForm({
   titulo = "¿Necesitas una Agencia de Marketing Digital?",
   texto = "En Human Marketing estamos listos para ayudarte a estructurar, optimizar y potenciar tu prospección digital. Contamos con la metodología, la experiencia y las herramientas necesarias para convertir tu presencia en línea en un motor real de oportunidades comerciales.",
   cierre = "Demos juntos el siguiente paso.",
+  numero,
 }: LeadFormProps = {}) {
   const [state, formAction, pending] = useActionState(
     submitLead,
@@ -123,7 +126,7 @@ export function LeadForm({
     <section
       id="contacto"
       aria-labelledby={`${uid}-titulo`}
-      className="relative overflow-hidden bg-surface-dark"
+      className="relative overflow-hidden rounded-t-[2rem] bg-surface-dark md:rounded-t-[3rem]"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0">
         {conShader ? (
@@ -141,15 +144,21 @@ export function LeadForm({
       </div>
 
       <Container>
-        <div className="relative grid grid-cols-1 gap-12 py-20 lg:grid-cols-3 lg:py-28">
-          <div className="text-white lg:col-span-1">
-            <h2 id={`${uid}-titulo`} className="text-3xl lg:text-4xl">
+        <div className="relative grid grid-cols-1 gap-12 py-20 lg:grid-cols-12 lg:gap-16 lg:py-32">
+          <div className="text-white lg:col-span-5">
+            {numero ? (
+              <p aria-hidden className="mb-8 flex items-center gap-3 text-sm tracking-[0.22em] text-white/60">
+                <span className="text-xs tracking-[0.18em] text-white/70 uppercase">({numero})</span>
+                <span className="h-px w-12 bg-current" />
+              </p>
+            ) : null}
+            <h2 id={`${uid}-titulo`} className="display text-5xl md:text-6xl xl:text-7xl">
               {titulo}
             </h2>
             <p className="mt-6 leading-relaxed text-white/70">
               {texto}
             </p>
-            <p className="mt-6 text-lg text-white">
+            <p className="text-human mt-8 inline-block text-2xl">
               {cierre}
             </p>
           </div>
@@ -161,7 +170,7 @@ export function LeadForm({
             key={state.token}
             action={formAction}
             noValidate
-            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-2"
+            className="grid grid-cols-1 gap-x-4 gap-y-6 self-end sm:grid-cols-2 lg:col-span-7"
           >
             {/* Honeypot: fuera de pantalla y fuera del orden de tabulación. */}
             <div
@@ -179,7 +188,7 @@ export function LeadForm({
             </div>
 
             <div>
-              <Label htmlFor={nombre.id} className="text-white">
+              <Label htmlFor={nombre.id} className="text-xs tracking-[0.18em] text-white/70 uppercase">
                 Nombre
               </Label>
               <Input
@@ -195,8 +204,8 @@ export function LeadForm({
             </div>
 
             <div>
-              <Label htmlFor={compania.id} className="text-white">
-                Compañía <span className="text-white/50">(opcional)</span>
+              <Label htmlFor={compania.id} className="text-xs tracking-[0.18em] text-white/70 uppercase">
+                Compañía <span className="text-white/40 normal-case tracking-normal">(opcional)</span>
               </Label>
               <Input
                 {...compania.props}
@@ -211,7 +220,7 @@ export function LeadForm({
             </div>
 
             <div>
-              <Label htmlFor={correo.id} className="text-white">
+              <Label htmlFor={correo.id} className="text-xs tracking-[0.18em] text-white/70 uppercase">
                 Correo
               </Label>
               <Input
@@ -228,8 +237,8 @@ export function LeadForm({
             </div>
 
             <div>
-              <Label htmlFor={telefono.id} className="text-white">
-                Teléfono <span className="text-white/50">(opcional)</span>
+              <Label htmlFor={telefono.id} className="text-xs tracking-[0.18em] text-white/70 uppercase">
+                Teléfono <span className="text-white/40 normal-case tracking-normal">(opcional)</span>
               </Label>
               <Input
                 {...telefono.props}
@@ -246,13 +255,13 @@ export function LeadForm({
             </div>
 
             <div className="sm:col-span-2">
-              <Label htmlFor={mensaje.id} className="text-white">
+              <Label htmlFor={mensaje.id} className="text-xs tracking-[0.18em] text-white/70 uppercase">
                 Mensaje
               </Label>
               <Textarea
                 {...mensaje.props}
-                rows={5}
-                className={cn(inputClass, "mt-2")}
+                rows={4}
+                className={cn(inputClass, "mt-2 h-auto min-h-28 resize-none")}
               />
               {mensaje.error ? (
                 <p id={mensaje.errorId} className="mt-1.5 inline-block rounded-sm bg-black/80 px-2 py-1 text-sm text-[#fa505b]">
@@ -266,7 +275,7 @@ export function LeadForm({
                 type="submit"
                 size="lg"
                 disabled={pending}
-                className="h-12 w-full bg-white px-8 text-surface-dark hover:bg-white/85 sm:w-auto"
+                className="h-14 w-full rounded-full bg-white px-10 text-sm tracking-[0.15em] text-black uppercase hover:bg-[#fffa00] sm:w-auto"
               >
                 {pending ? "Enviando…" : "Enviar"}
               </Button>

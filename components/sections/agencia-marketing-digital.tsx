@@ -2,8 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Container } from "@/components/layout/Container";
-import { Button } from "@/components/ui/button";
-import { GradientText } from "@/components/ui/gradient-text-fill";
+import { ArrowUpRight } from "lucide-react";
+
+import { Etiqueta } from "@/components/marca/Etiqueta";
 
 type Props = {
   /** Texto del eyebrow sobre el logotipo en degradado. */
@@ -13,66 +14,79 @@ type Props = {
    * hay un h1, asi que ahi se pinta como h2.
    */
   nivel?: "h1" | "h2";
+  /** Numero de seccion del eyebrow, solo en el Home. */
+  numero?: string;
 };
 
 export function AgenciaMarketingDigital({
   eyebrow = "Agencia de Marketing Digital",
   nivel = "h1",
+  numero,
 }: Props = {}) {
-  const Titulo = nivel;
   return (
     <section
       id="agencia-marketing-digital"
       aria-labelledby="agencia-marketing-digital-titulo"
-      className="py-20 lg:py-32"
+      className="relative overflow-hidden py-20 lg:py-32"
     >
       <Container>
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="flex justify-center">
+        <Etiqueta
+          as={nivel}
+          id="agencia-marketing-digital-titulo"
+          numero={numero}
+        >
+          {eyebrow}
+        </Etiqueta>
+
+        {/* El nombre de la marca a todo el ancho: es el gesto principal del
+            diseno. vw y no rem para que siempre llene la fila. */}
+        <p className="mt-8 -ml-[0.04em]">
+          <span className="display text-human-animado inline-block pt-[0.04em] pb-[0.1em] text-[14.5vw] xl:text-[12.4rem]">
+            Human Marketing&reg;
+          </span>
+        </p>
+
+        <div className="mt-12 grid grid-cols-1 items-center gap-12 lg:mt-20 lg:grid-cols-12 lg:gap-16">
+          <div className="flex justify-center lg:col-span-4 lg:justify-start">
+            <div className="relative w-full max-w-[18rem] lg:max-w-sm">
             <Image
               src="/logos/human-marketing-logo-about-us.webp"
               alt="Human Marketing"
               width={1080}
               height={1080}
-              sizes="(min-width: 1024px) 40vw, 80vw"
-              className="h-auto w-full max-w-md"
+              sizes="(min-width: 1024px) 30vw, 70vw"
+              className="animate-giro h-auto w-full dark:invert"
             />
+            </div>
           </div>
 
-          <div>
-            <Titulo
-              id="agencia-marketing-digital-titulo"
-              className="text-muted-foreground mb-0 text-sm tracking-widest uppercase md:text-base"
-            >
-              {eyebrow}
-            </Titulo>
-
-            <p className="mb-6">
-              <GradientText
-                as="span"
-                colors="#1e28c8, #6e1eaa, #dc015b, #fa505b, #ffd93c"
-                className="pt-[0.05em] pb-[0.2em] text-5xl leading-none tracking-tight md:text-7xl"
-              >
-                Human Marketing&reg;
-              </GradientText>
-            </p>
-
-            <p className="text-muted-foreground text-lg leading-relaxed">
+          <div className="lg:col-span-8">
+            <p className="text-2xl leading-[1.2] text-tinta md:text-4xl">
               Human Marketing&reg; es una agencia de marketing digital
               especializada en prospecci&oacute;n comercial para empresas B2B,
-              industriales e inmobiliarias. Desde 2017 hemos ayudado a empresas
-              a transformar sus canales digitales en sistemas reales de
-              generaci&oacute;n de leads &mdash;con enfoque en resultados
-              medibles y rentables.
+              industriales e inmobiliarias.{" "}
+              <span className="text-tinta/45">
+                Desde 2017 hemos ayudado a empresas a transformar sus canales
+                digitales en sistemas reales de generaci&oacute;n de leads
+                &mdash;con enfoque en resultados medibles y rentables.
+              </span>
             </p>
 
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-              <Button asChild variant="default" size="lg" className="h-12 px-8">
-                <Link href="/servicios">CONOCER M&Aacute;S</Link>
-              </Button>
-              <Button asChild variant="outline" size="lg" className="h-12 px-8">
-                <Link href="/#contacto">COTIZAR UN SERVICIO</Link>
-              </Button>
+            <div className="mt-10 flex flex-col gap-3 sm:flex-row">
+              <Link
+                href="/servicios"
+                className="group/cta inline-flex h-14 items-center justify-center gap-3 rounded-full bg-tinta px-8 text-sm tracking-[0.15em] text-papel uppercase transition-colors hover:bg-[#fffa00] hover:text-black"
+              >
+                CONOCER M&Aacute;S
+                <ArrowUpRight className="size-4 transition-transform group-hover/cta:rotate-45" />
+              </Link>
+              <Link
+                href="/#contacto"
+                className="group/cta inline-flex h-14 items-center justify-center gap-3 rounded-full border border-tinta/25 px-8 text-sm tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel"
+              >
+                COTIZAR UN SERVICIO
+                <ArrowUpRight className="size-4 transition-transform group-hover/cta:rotate-45" />
+              </Link>
             </div>
           </div>
         </div>

@@ -2,7 +2,7 @@ import { Container } from "@/components/layout/Container";
 import { VideoShowcase } from "@/components/ui/video-showcase";
 import { featuredVideos } from "@/lib/videos";
 
-export function VideosDestacados() {
+export function VideosDestacados({ numero }: { numero?: string } = {}) {
   return (
     <section id="videos" aria-label="Videos destacados" className="py-16 lg:py-24">
       <Container>
@@ -12,6 +12,7 @@ export function VideosDestacados() {
           ctaLabel="Explorar videos"
           // TODO(ctaHref): definir destino. Candidato: /portafolio filtrado por video.
           ctaHref="#"
+          numero={numero}
         />
       </Container>
     </section>
