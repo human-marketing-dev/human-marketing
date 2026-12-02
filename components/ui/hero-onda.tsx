@@ -75,7 +75,7 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
     () =>
       piezas.map(
         (slide) =>
-          getImageProps({ src: slide.src, alt: "", width: 1200, height: Math.round(1200 / (slide.width / slide.height)), quality: 78 }).props.src,
+          getImageProps({ src: slide.src, alt: "", width: 1200, height: Math.round(1200 / (slide.width / slide.height)), quality: 75 }).props.src,
       ),
     [piezas],
   );
