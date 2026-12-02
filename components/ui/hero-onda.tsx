@@ -5,12 +5,11 @@ import Image from "next/image";
 import { useReducedMotion } from "motion/react";
 import { Pause, Play } from "lucide-react";
 
-import { HoraLocal } from "@/components/layout/HoraLocal";
 import { HERO_ASPECT, heroSlides, type HeroSlide } from "@/lib/hero-slides";
 import { contacto } from "@/lib/site";
 
 /** Cartas en la onda a la vez. */
-const CARTAS = 11;
+const CARTAS = 9;
 /** Vueltas por segundo del recorrido completo (todas las cartas). */
 const VELOCIDAD = 0.011;
 /** Duracion de la entrada, en segundos. */
@@ -23,27 +22,41 @@ const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 
 /**
  * Coloca una carta segun su posicion u (0…1) a lo largo de la onda: una
- * sonrisa que sube en los extremos y baja al centro, con profundidad. Las
- * cartas del centro miran al frente y las de los lados giran hacia afuera.
- * `entrada` (0…1) la trae desde abajo; `realce` (0…1) la adelanta al hover.
+ * sonrisa que sube en los extremos y baja al centro. Las cartas del centro
+ * miran al frente y las de los lados giran hacia afuera.
+ *
+ * Cada carta lleva su propia perspectiva (no hay preserve-3d compartido):
+ * asi dos cartas nunca se atraviesan en 3D, solo se apilan por zIndex. La
+ * separacion al centro es mayor que el ancho de una carta, de modo que el
+ * cambio de orden ocurre cuando ya casi no se tocan y no se nota el salto.
  */
-function pose(u: number, ancho: number, alto: number, entrada: number, realce: number) {
+function pose(
+  u: number,
+  ancho: number,
+  alto: number,
+  entrada: number,
+  realce: number,
+  giro: { x: number; y: number },
+) {
   const x = (u - 0.5) * 2; // -1 … 1
   const cerca = Math.cos(x * Math.PI * 0.5); // 1 al centro, 0 en los bordes
   const pendiente = Math.sin(x * Math.PI * 0.5);
-  const px = x * ancho * 0.56;
-  const py = alto * (0.38 - 0.48 * cerca) - (1 - entrada) * alto * 0.9 + realce * 18;
-  const pz = -280 + cerca * 380 + realce * 90;
-  const ry = -x * 66 * (1 - realce * 0.6);
-  const rz = pendiente * 22 * (1 - realce * 0.7) + (1 - entrada) * x * 30;
-  const rx = 8 - Math.abs(x) * 6;
-  const escala = (0.55 + cerca * 0.58) * (1 + realce * 0.06);
-  const opacidad = Math.min(1, (1 - Math.abs(x)) * 6) * Math.min(1, entrada * 1.4);
+  // sin() abre el centro y junta los bordes, como un abanico.
+  const abrir = ancho < 768 ? 1.35 : 0.62;
+  const px = pendiente * ancho * abrir;
+  const py = alto * (0.38 - 0.48 * cerca) - (1 - entrada) * alto * 0.9 + realce * 14;
+  const ry = -x * 62 * (1 - realce * 0.6) + giro.y;
+  const rz = pendiente * 18 * (1 - realce * 0.7) + (1 - entrada) * x * 24;
+  const rx = 6 - Math.abs(x) * 4 + giro.x;
+  const escala = (0.5 + cerca * 0.52) * (1 + realce * 0.06);
+  // Aparece y se va por los extremos con un fundido largo.
+  const borde = Math.min(1, (1 - Math.abs(x)) / 0.22);
+  const opacidad = borde * borde * (3 - 2 * borde) * Math.min(1, entrada * 1.4);
   return {
-    transform: `translate3d(${px.toFixed(2)}px, ${(-py).toFixed(2)}px, ${pz.toFixed(2)}px) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) rotateZ(${rz.toFixed(3)}deg) scale(${escala.toFixed(4)})`,
-    zIndex: Math.round(cerca * 100 + realce * 50),
+    transform: `translate3d(${px.toFixed(2)}px, ${(-py).toFixed(2)}px, 0) perspective(1400px) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) rotateZ(${rz.toFixed(3)}deg) scale(${escala.toFixed(4)})`,
+    zIndex: Math.round(cerca * 1000 + realce * 500),
     opacity: opacidad,
-    brillo: 0.78 + cerca * 0.22 + realce * 0.05,
+    brillo: 0.8 + cerca * 0.2 + realce * 0.05,
   };
 }
 
@@ -57,7 +70,6 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
   const reduceMotion = useReducedMotion();
   const [pausado, setPausado] = React.useState(false);
   const escenario = React.useRef<HTMLDivElement>(null);
-  const plataforma = React.useRef<HTMLDivElement>(null);
   const cartas = React.useRef<(HTMLDivElement | null)[]>([]);
   const medidas = React.useRef({ ancho: 0, alto: 0 });
   const estado = React.useRef({
@@ -124,9 +136,6 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
         : { x: 0, y: 0 };
       e.giro.x = lerp(e.giro.x, objetivoGiro.x, suave(3, dt));
       e.giro.y = lerp(e.giro.y, objetivoGiro.y, suave(3, dt));
-      if (plataforma.current) {
-        plataforma.current.style.transform = `rotateX(${e.giro.x.toFixed(3)}deg) rotateY(${e.giro.y.toFixed(3)}deg)`;
-      }
 
       const transcurrido = reduceMotion ? ENTRADA * 2 : (ahora - e.inicio) / 1000;
       if (ancho) {
@@ -137,7 +146,7 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
           const retraso = Math.abs(u - 0.5) * 0.9;
           const entrada = easeOutExpo(Math.max(0, Math.min(1, (transcurrido - 0.15 - retraso) / ENTRADA)));
           e.realces[i] = lerp(e.realces[i], e.encima === i ? 1 : 0, suave(7, dt));
-          const p = pose(u, ancho, alto, entrada, e.realces[i]);
+          const p = pose(u, ancho, alto, entrada, e.realces[i], e.giro);
           carta.style.transform = p.transform;
           carta.style.zIndex = String(p.zIndex);
           carta.style.opacity = String(p.opacity);
@@ -218,11 +227,11 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
           estado.current.encima = -1;
           soltar();
         }}
-        className="relative flex-1 cursor-grab touch-pan-y select-none [perspective:1600px] [perspective-origin:50%_35%] active:cursor-grabbing"
+        className="relative flex-1 cursor-grab touch-pan-y select-none active:cursor-grabbing"
       >
         {/* Sombra de piso bajo la onda. */}
         <div className="pointer-events-none absolute inset-x-[12%] bottom-[6%] h-[22%] rounded-[50%] bg-tinta/15 blur-3xl dark:bg-black/60" />
-        <div ref={plataforma} className="absolute top-1/2 left-1/2 [transform-style:preserve-3d]">
+        <div className="absolute top-1/2 left-1/2">
           {piezas.map((slide, i) => (
             <div
               key={i}
@@ -233,7 +242,7 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
               onPointerLeave={() => {
                 if (estado.current.encima === i) estado.current.encima = -1;
               }}
-              className="absolute top-0 left-0 w-[50vw] -translate-x-1/2 -translate-y-1/2 will-change-transform [backface-visibility:hidden] md:w-[23vw] xl:w-[21rem]"
+              className="absolute top-0 left-0 w-[52vw] -translate-x-1/2 -translate-y-1/2 will-change-transform [backface-visibility:hidden] md:w-[22vw] xl:w-[20rem]"
               style={{ aspectRatio: HERO_ASPECT, opacity: 0 }}
             >
               <div className="hero-onda-carta relative h-full w-full overflow-hidden rounded-[4px]">
@@ -241,7 +250,7 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
                   src={slide.src}
                   alt=""
                   fill
-                  sizes="(min-width: 768px) 23vw, 50vw"
+                  sizes="(min-width: 768px) 22vw, 52vw"
                   quality={78}
                   priority={i < 4}
                   draggable={false}
@@ -260,7 +269,7 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
 
       {/* Esquinas: hora y correo. */}
       <div className="relative z-[150] mx-auto flex w-full max-w-site items-end justify-between gap-4 px-5 pt-4 pb-6 text-[0.7rem] tracking-[0.2em] text-tinta/55 uppercase md:px-10 md:pb-10 md:text-xs">
-        <HoraLocal className="[&_time]:text-tinta" />
+        <span />
         <span className="flex items-center gap-4">
           <a href={`mailto:${contacto.correo}`} className="hidden text-tinta transition-colors hover:text-rojo sm:inline">
             {contacto.correo}

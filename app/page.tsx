@@ -11,20 +11,18 @@ import { BandaMarca } from "@/components/marca/BandaMarca";
 // TODO: title absoluto y description con las keywords del Home
 // export const metadata: Metadata = { title: { absolute: "..." }, description: "..." };
 
-// Los numeros de seccion "(01)…(07)" son solo del Home: los mismos bloques
-// reusados en otras paginas no los llevan.
 export default function Home() {
   return (
     <>
       <Hero />
-      <AgenciaMarketingDigital numero="01" />
-      <Clientes numero="02" />
-      <Servicios numero="03" />
+      <AgenciaMarketingDigital />
+      <Clientes />
+      <Servicios />
       <BandaMarca />
-      <Portafolio numero="04" />
-      <VideosDestacados numero="05" />
-      <Reviews numero="06" />
-      <LeadForm numero="07" />
+      <Portafolio />
+      <VideosDestacados />
+      <Reviews />
+      <LeadForm />
     </>
   );
 }

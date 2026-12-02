@@ -25,7 +25,7 @@ const SPANS = [
   "lg:col-span-3",
 ];
 
-function Card({ proyecto, indice }: { proyecto: Proyecto; indice: number }) {
+function Card({ proyecto }: { proyecto: Proyecto }) {
   const uid = useId();
   const servicioId = `${uid}-servicio`;
   const nombreId = `${uid}-nombre`;
@@ -57,9 +57,6 @@ function Card({ proyecto, indice }: { proyecto: Proyecto; indice: number }) {
       {/* El texto va debajo de la imagen, no encima: son capturas de trabajo
           real y taparlas con un degradado desperdicia lo que se quiere enseñar. */}
       <div className="mt-5 flex items-start gap-4">
-        <span aria-hidden className="pt-1 text-sm tracking-[0.2em] text-tinta/50">
-          ({String(indice + 1).padStart(2, "0")})
-        </span>
         <div>
         <p
           id={servicioId}
@@ -115,9 +112,6 @@ export function Portafolio({ numero }: { numero?: string } = {}) {
             className="display text-[15vw] lg:text-[10.5rem] xl:text-[12rem]"
           >
             Proyectos
-            <sup className="ml-2 align-top text-[0.2em] tracking-normal text-tinta/50">
-              ({String(portafolioHome.length).padStart(2, "0")})
-            </sup>
           </h2>
           <Link
             href="/portafolio"
@@ -144,7 +138,7 @@ export function Portafolio({ numero }: { numero?: string } = {}) {
               variants={item}
               className={SPANS[i]}
             >
-              <Card proyecto={proyecto} indice={i} />
+              <Card proyecto={proyecto} />
             </motion.div>
           ))}
         </motion.div>

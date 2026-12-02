@@ -4,7 +4,6 @@ import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { Container } from "@/components/layout/Container";
-import { HoraLocal } from "@/components/layout/HoraLocal";
 import { LetrasQueCaen } from "@/components/marca/LetrasQueCaen";
 import { RuixenGradientFooter } from "@/components/ui/ruixen-gradient-footer";
 import {
@@ -235,12 +234,11 @@ export function Footer() {
           <LetrasQueCaen />
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-white/10 py-6 text-sm text-white/50 sm:flex-row sm:items-center sm:justify-between">
+        <div className="border-t border-white/10 py-6 text-sm text-white/50">
           <p>
             &copy; {new Date().getFullYear()} {site.name}. Todos los derechos
             reservados.
           </p>
-          <HoraLocal className="text-xs tracking-[0.2em] text-white/70 uppercase" />
         </div>
       </Container>
     </RuixenGradientFooter>

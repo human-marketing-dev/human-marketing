@@ -24,7 +24,7 @@ function esClaro(hex: string) {
  * Fila de servicio: numero, titulo gigante, descripcion y flecha. Al hover el
  * color del servicio sube desde abajo y llena la fila; la mano entra girando.
  */
-function Fila({ servicio, indice }: { servicio: Servicio; indice: number }) {
+function Fila({ servicio }: { servicio: Servicio }) {
   const uid = useId();
   const tituloId = `${uid}-titulo`;
   const ctaId = `${uid}-cta`;
@@ -47,13 +47,9 @@ function Fila({ servicio, indice }: { servicio: Servicio; indice: number }) {
       />
 
       <div className="relative grid grid-cols-[auto_1fr_auto] items-start gap-x-4 gap-y-4 py-8 md:gap-x-8 lg:grid-cols-[6rem_minmax(0,1.3fr)_minmax(0,1fr)_auto] lg:items-center lg:py-10">
-        {/* Columna del numero: al hover el numero se va y en su lugar entra
-            la mano girando. Vive en su propia columna, asi nunca tapa el
-            titulo ni la descripcion. */}
-        <span aria-hidden className="relative pt-1 lg:flex lg:h-full lg:items-center lg:pt-0">
-          <span className="block text-sm tracking-[0.2em] opacity-60 transition-all duration-500 lg:text-base [@media(hover:hover)]:lg:group-hover:-translate-y-3 [@media(hover:hover)]:lg:group-hover:opacity-0">
-            ({String(indice + 1).padStart(2, "0")})
-          </span>
+        {/* Columna de la mano: entra girando al hover. Vive en su propia
+            columna, asi nunca tapa el titulo ni la descripcion. */}
+        <span aria-hidden className="relative lg:flex lg:h-full lg:items-center">
           <Image
             src={
               claro
@@ -160,9 +156,9 @@ export function Servicios({ numero }: { numero?: string } = {}) {
           }}
           className="mt-16 border-b border-tinta/15 lg:mt-24"
         >
-          {servicios.map((servicio, i) => (
+          {servicios.map((servicio) => (
             <motion.div key={servicio.href} variants={item}>
-              <Fila servicio={servicio} indice={i} />
+              <Fila servicio={servicio} />
             </motion.div>
           ))}
         </motion.div>
