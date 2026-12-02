@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 
 import { Container } from "@/components/layout/Container";
 import { HoraLocal } from "@/components/layout/HoraLocal";
+import { LetrasQueCaen } from "@/components/marca/LetrasQueCaen";
 import { RuixenGradientFooter } from "@/components/ui/ruixen-gradient-footer";
 import {
   BehanceIcon,
@@ -228,24 +229,10 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Wordmark a todo el ancho: cierre del sitio. */}
-        <div aria-hidden className="flex items-end gap-[1.5%] border-t border-white/10 pt-10 pb-6 md:pt-16">
-          <Image
-            src="/logos/Logo_human_marketing_B.webp"
-            alt=""
-            width={581}
-            height={423}
-            sizes="15vw"
-            className="h-auto w-[15.3%] shrink-0"
-          />
-          <Image
-            src="/logos/Logo_human_marketing_C.webp"
-            alt=""
-            width={4392}
-            height={594}
-            sizes="85vw"
-            className="h-auto min-w-0 flex-1 invert"
-          />
+        {/* Wordmark a todo el ancho: cierre del sitio. Sus letras caen
+            dentro de la caja al llegar a esta seccion. */}
+        <div className="border-t border-white/10 pt-10 pb-6 md:pt-16">
+          <LetrasQueCaen />
         </div>
 
         <div className="flex flex-col gap-2 border-t border-white/10 py-6 text-sm text-white/50 sm:flex-row sm:items-center sm:justify-between">

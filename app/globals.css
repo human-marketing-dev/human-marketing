@@ -353,16 +353,7 @@ html.cambiando-tema *::after {
   transform: rotate(0deg) scale(1.08);
 }
 
-/* ── Hero claro con la onda de proyectos ───────────────────────────────
-   Fondo de estudio: blanco calido con halos de las franjas, muy difusos.
-   Es claro en ambos temas a proposito (bloque de contraste). */
-.hero-onda {
-  background:
-    radial-gradient(40% 30% at 18% 78%, rgb(30 40 200 / 0.10), transparent 70%),
-    radial-gradient(38% 32% at 82% 70%, rgb(220 1 91 / 0.10), transparent 70%),
-    radial-gradient(30% 24% at 50% 92%, rgb(255 217 60 / 0.16), transparent 70%),
-    radial-gradient(120% 90% at 50% 20%, #ffffff 0%, #f4f1ec 60%, #ebe7e0 100%);
-}
+/* ── Hero con la onda de proyectos (sin caja, sobre el fondo del tema) ── */
 .hero-onda-carta {
   box-shadow:
     0 0 0 1px rgb(255 255 255 / 0.6) inset,
@@ -382,4 +373,21 @@ html.cambiando-tema *::after {
   mask-composite: exclude;
   opacity: 0.85;
   pointer-events: none;
+}
+/* Barrido de luz por las cartas, espaciado y suave. */
+@keyframes hero-onda-brillo {
+  0%, 70% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+.hero-onda-brillo {
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.38) 48%, rgb(255 255 255 / 0.08) 56%, transparent 70%);
+  animation: hero-onda-brillo 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+/* Entrada del logotipo: sube y se enfoca. */
+@keyframes hero-onda-logo {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); filter: blur(14px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+.hero-onda-logo {
+  animation: hero-onda-logo 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
