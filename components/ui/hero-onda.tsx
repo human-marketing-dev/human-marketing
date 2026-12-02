@@ -1,12 +1,13 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { useReducedMotion } from "motion/react";
 import { Pause, Play } from "lucide-react";
 
 import { HERO_ASPECT, heroSlides, type HeroSlide } from "@/lib/hero-slides";
 import { contacto } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 /** Cartas en el anillo. */
 const CARTAS = 14;
@@ -14,7 +15,9 @@ const CARTAS = 14;
 const VELOCIDAD = 7;
 /** Inclinacion del anillo: lo vemos un poco desde arriba, asi el frente
  *  queda abajo y los lados suben (la "sonrisa"). */
-const INCLINACION = -11;
+const INCLINACION = -8;
+/** Tiras verticales por carta: con ellas la carta se curva con el anillo. */
+const TIRAS = 10;
 /** Duracion de la entrada, en segundos. */
 const ENTRADA = 2.2;
 
@@ -41,8 +44,10 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
   const raiz = React.useRef<HTMLDivElement>(null);
   const escenario = React.useRef<HTMLDivElement>(null);
   const anillo = React.useRef<HTMLDivElement>(null);
+  const centro = React.useRef<HTMLDivElement>(null);
   const logo = React.useRef<HTMLDivElement>(null);
-  const cartas = React.useRef<(HTMLDivElement | null)[]>([]);
+  const medida = React.useRef<HTMLDivElement>(null);
+  const tiras = React.useRef<(HTMLDivElement | null)[]>([]);
   const estado = React.useRef({
     angulo: -70,
     velocidad: 0,
@@ -65,6 +70,16 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
     [slides],
   );
 
+  // URL optimizada de cada imagen (la misma que usaria <Image>).
+  const fuentes = React.useMemo(
+    () =>
+      piezas.map(
+        (slide) =>
+          getImageProps({ src: slide.src, alt: "", width: 1200, height: Math.round(1200 / (slide.width / slide.height)), quality: 78 }).props.src,
+      ),
+    [piezas],
+  );
+
   React.useEffect(() => {
     const e = estado.current;
     let raf = 0;
@@ -75,16 +90,31 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
     const pintar = (ahora: number) => {
       const dt = Math.min(0.05, (ahora - previo) / 1000);
       previo = ahora;
-      const primera = cartas.current[0];
-      if (!primera || !anillo.current || !escenario.current) {
+      const m = medida.current;
+      if (!m || !anillo.current || !escenario.current) {
         raf = requestAnimationFrame(pintar);
         return;
       }
 
       // Geometria: el radio sale del ancho real de una carta mas el aire.
-      const ancho = primera.offsetWidth;
+      const ancho = m.offsetWidth;
+      const alto = m.offsetHeight;
       const radio = (CARTAS * ancho * 1.14) / (2 * Math.PI);
+      // Cada carta cubre este arco; sus tiras lo reparten en partes iguales.
+      const arco = (ancho / radio) * (180 / Math.PI);
+      const dTira = arco / TIRAS;
+      const anchoTira = 2 * radio * Math.tan((dTira * Math.PI) / 360) + 1;
       escenario.current.style.perspective = `${Math.max(1600, radio * 2.8).toFixed(0)}px`;
+
+      // Altura del anillo: la carta del frente queda justo bajo el logotipo
+      // (la inclinacion la baja radio*sen(inclinacion), se compensa aqui).
+      const caida = radio * Math.sin((-INCLINACION * Math.PI) / 180);
+      const arribaAnillo = Math.max(alto * 0.5 + 8, alto * 0.5 + 28 - caida + alto * 0.35);
+      if (centro.current) centro.current.style.top = `${arribaAnillo.toFixed(1)}px`;
+      // Alto del escenario: hasta el reflejo de la carta del frente y un poco
+      // de aire; asi el hero no deja huecos y el sello queda abajo, libre.
+      escenario.current.style.height = `${(arribaAnillo + caida + alto * 0.9 + 40).toFixed(0)}px`;
+      escenario.current.style.perspectiveOrigin = `50% ${(arribaAnillo - alto * 0.9).toFixed(1)}px`;
 
       // Entrada: el anillo llega girando rapido y frena.
       const t = reduceMotion ? 1 : Math.min(1, (ahora - inicio) / 1000 / ENTRADA);
@@ -120,20 +150,28 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
         `translateZ(${(-radio).toFixed(1)}px) rotateX(${(INCLINACION + e.giro.x).toFixed(3)}deg) ` +
         `rotateY(${(anguloVisible + e.giro.y).toFixed(3)}deg) scale(${escala.toFixed(4)})`;
 
-      cartas.current.forEach((carta, i) => {
-        if (!carta) return;
-        // Angulo de la carta respecto al frente: -180 … 180.
-        let a = (i * paso + anguloVisible) % 360;
-        if (a > 180) a -= 360;
-        if (a < -180) a += 360;
-        const frente = Math.cos((a * Math.PI) / 180); // 1 al frente, 0 de lado
+      for (let i = 0; i < CARTAS; i++) {
         e.realces[i] = lerp(e.realces[i], e.encima === i ? 1 : 0, suave(7, dt));
         const realce = e.realces[i];
-        carta.style.transform = `rotateY(${(i * paso).toFixed(3)}deg) translateZ(${(radio + realce * 34).toFixed(2)}px) scale(${(1 + realce * 0.05).toFixed(4)})`;
-        // Los lados se desvanecen antes de quedar de canto.
-        carta.style.opacity = String((smooth(0.08, 0.5, frente) * Math.min(1, entrada * 1.6)).toFixed(3));
-        carta.style.filter = `brightness(${(0.72 + 0.28 * Math.max(0, frente) + realce * 0.06).toFixed(3)})`;
-      });
+        for (let j = 0; j < TIRAS; j++) {
+          const tira = tiras.current[i * TIRAS + j];
+          if (!tira) continue;
+          // Cada tira es tangente al anillo en su propio angulo: juntas
+          // forman una carta curva que sigue la misma curva que todas.
+          const ang = i * paso + (j + 0.5 - TIRAS / 2) * dTira;
+          let a = (ang + anguloVisible) % 360;
+          if (a > 180) a -= 360;
+          if (a < -180) a += 360;
+          const frente = Math.cos((a * Math.PI) / 180); // 1 al frente, 0 de lado
+          tira.style.width = `${anchoTira.toFixed(2)}px`;
+          tira.style.height = `${alto.toFixed(2)}px`;
+          tira.style.transform = `translate(-50%, -50%) rotateY(${ang.toFixed(3)}deg) translateZ(${(radio + realce * 34).toFixed(2)}px) scaleY(${(1 + realce * 0.05).toFixed(4)})`;
+          // Los lados se desvanecen antes de quedar de canto.
+          tira.style.opacity = String((smooth(0.08, 0.5, frente) * Math.min(1, entrada * 1.6)).toFixed(3));
+          // Luz de cilindro: el centro brilla y los lados se apagan.
+          tira.style.filter = `brightness(${(0.62 + 0.38 * Math.max(0, frente) + realce * 0.06).toFixed(3)})`;
+        }
+      }
 
       raf = requestAnimationFrame(pintar);
     };
@@ -170,12 +208,12 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
   return (
     <div
       ref={raiz}
-      className="relative isolate flex min-h-[calc(100svh-var(--header-height)-1.5rem)] w-full flex-col overflow-hidden text-tinta md:min-h-[min(calc(100svh-var(--header-height)-1.5rem),60rem)]"
+      className="relative isolate flex w-full flex-col overflow-hidden text-tinta"
     >
       {/* Logotipo al centro, arriba del anillo. */}
       <div
         ref={logo}
-        className="hero-onda-logo relative z-10 flex flex-col items-center px-6 pt-[9vh] will-change-transform md:pt-[10vh]"
+        className="hero-onda-logo relative z-10 flex flex-col items-center px-6 pt-[6vh] will-change-transform md:pt-[7vh]"
       >
         <span className="flex h-[7.5vw] max-h-24 items-center gap-[0.35em] md:h-[6vw]">
           <Image
@@ -212,44 +250,44 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
           estado.current.encima = -1;
           soltar();
         }}
-        className="relative flex-1 cursor-grab touch-pan-y select-none [perspective-origin:50%_20%] active:cursor-grabbing"
+        className="relative h-[52vw] cursor-grab md:h-[36vw] xl:h-[32rem] touch-pan-y select-none active:cursor-grabbing"
       >
+        {/* Mide el tamano de una carta segun el viewport. */}
+        <div
+          ref={medida}
+          aria-hidden
+          className="pointer-events-none invisible absolute w-[62vw] md:w-[25vw] xl:w-[22rem]"
+          style={{ aspectRatio: HERO_ASPECT }}
+        />
         {/* Sombra de piso bajo el anillo. */}
         <div className="pointer-events-none absolute inset-x-[18%] bottom-[4%] h-[18%] rounded-[50%] bg-tinta/12 blur-3xl dark:bg-black/60" />
-        <div className="absolute top-[46%] left-1/2 [transform-style:preserve-3d]">
+        <div ref={centro} className="absolute top-[34%] left-1/2 [transform-style:preserve-3d]">
           <div ref={anillo} className="[transform-style:preserve-3d] will-change-transform">
-            {piezas.map((slide, i) => (
-              <div
-                key={i}
-                ref={(el) => {
-                  cartas.current[i] = el;
-                }}
-                onPointerEnter={() => (estado.current.encima = i)}
-                onPointerLeave={() => {
-                  if (estado.current.encima === i) estado.current.encima = -1;
-                }}
-                className="absolute top-0 left-0 w-[62vw] -translate-x-1/2 -translate-y-1/2 [backface-visibility:hidden] md:w-[25vw] xl:w-[22rem]"
-                style={{ aspectRatio: HERO_ASPECT, opacity: 0 }}
-              >
-                <div className="hero-onda-carta relative h-full w-full overflow-hidden">
-                  <Image
-                    src={slide.src}
-                    alt=""
-                    fill
-                    sizes="(min-width: 768px) 25vw, 62vw"
-                    quality={78}
-                    priority={i < 4}
-                    draggable={false}
-                    className="object-cover"
-                  />
-                  {/* Brillo de vidrio que barre la carta de vez en cuando. */}
-                  <span
-                    className="hero-onda-brillo pointer-events-none absolute inset-0"
-                    style={{ animationDelay: `${(i * 0.83).toFixed(2)}s` }}
-                  />
-                </div>
-              </div>
-            ))}
+            {piezas.map((slide, i) =>
+              Array.from({ length: TIRAS }, (_, j) => (
+                <div
+                  key={`${i}-${j}`}
+                  ref={(el) => {
+                    tiras.current[i * TIRAS + j] = el;
+                  }}
+                  onPointerEnter={() => (estado.current.encima = i)}
+                  onPointerLeave={() => {
+                    if (estado.current.encima === i) estado.current.encima = -1;
+                  }}
+                  className={cn(
+                    "hero-onda-tira absolute top-0 left-0 bg-no-repeat [backface-visibility:hidden]",
+                    j === 0 && "hero-onda-tira-izq",
+                    j === TIRAS - 1 && "hero-onda-tira-der",
+                  )}
+                  style={{
+                    opacity: 0,
+                    backgroundImage: `url(${fuentes[i]})`,
+                    backgroundSize: `${TIRAS * 100}% 100%`,
+                    backgroundPosition: `${(j / (TIRAS - 1)) * 100}% 0`,
+                  }}
+                />
+              )),
+            )}
           </div>
         </div>
       </div>

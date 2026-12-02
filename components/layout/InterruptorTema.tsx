@@ -19,15 +19,21 @@ const leer = () => document.documentElement.classList.contains("dark");
 // En el servidor se asume oscuro, igual que el html que se sirve.
 const leerServidor = () => true;
 
+/**
+ * Cambia el tema al instante, como un foco: sin transiciones de color en toda
+ * la pagina, que recalculaban cientos de elementos justo mientras el cordon
+ * rebotaba y lo hacian trabarse. Se aplica en el siguiente cuadro para que el
+ * cuadro del jalon salga limpio.
+ */
 function alternarTema() {
-  const html = document.documentElement;
-  html.classList.add("cambiando-tema");
-  const siguiente = !html.classList.contains("dark");
-  html.classList.toggle("dark", siguiente);
-  try {
-    localStorage.setItem("tema", siguiente ? "oscuro" : "claro");
-  } catch {}
-  window.setTimeout(() => html.classList.remove("cambiando-tema"), 450);
+  requestAnimationFrame(() => {
+    const html = document.documentElement;
+    const siguiente = !html.classList.contains("dark");
+    html.classList.toggle("dark", siguiente);
+    try {
+      localStorage.setItem("tema", siguiente ? "oscuro" : "claro");
+    } catch {}
+  });
 }
 
 /** Largo del cordon en reposo y cuanto hay que jalar para que haga clic. */
@@ -179,7 +185,7 @@ export function InterruptorTema({ className }: { className?: string }) {
       <span
         aria-hidden
         className={cn(
-          "relative flex size-9 items-center justify-center rounded-none border transition-[border-color,background-color,color,box-shadow] duration-500",
+          "relative flex size-9 items-center justify-center rounded-none border transition-[border-color,background-color,color,box-shadow] duration-150",
           oscuro
             ? "border-tinta/20 text-tinta/50"
             : "border-[#f3b500] bg-[#fffa00] text-black shadow-[0_0_28px_6px_rgba(255,214,0,0.55)]",

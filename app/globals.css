@@ -354,34 +354,25 @@ html.cambiando-tema *::after {
 }
 
 /* ── Hero con la onda de proyectos (sin caja, sobre el fondo del tema) ── */
-.hero-onda-carta {
+/* Tiras de las cartas curvas del hero: canto claro arriba y abajo, y las
+   franjas de la marca en las orillas de cada carta. */
+.hero-onda-tira {
   box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.6) inset,
-    0 30px 50px -24px rgb(20 10 40 / 0.45),
-    0 8px 18px -10px rgb(20 10 40 / 0.25);
+    inset 0 2px 0 rgb(255 255 255 / 0.55),
+    inset 0 -2px 0 rgb(255 255 255 / 0.3);
+  -webkit-box-reflect: below 10px linear-gradient(transparent 62%, rgb(0 0 0 / 0.22));
 }
-/* Canto iridiscente con las franjas de la marca. */
-.hero-onda-carta::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 2px;
-  background: linear-gradient(135deg, #1e28c8, #6e1eaa, #dc015b, #fa505b, #ffd93c);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0.85;
-  pointer-events: none;
+.hero-onda-tira-izq {
+  box-shadow:
+    inset 3px 0 0 #1e28c8,
+    inset 0 2px 0 rgb(255 255 255 / 0.55),
+    inset 0 -2px 0 rgb(255 255 255 / 0.3);
 }
-/* Barrido de luz por las cartas, espaciado y suave. */
-@keyframes hero-onda-brillo {
-  0%, 70% { transform: translateX(-120%); }
-  100% { transform: translateX(120%); }
-}
-.hero-onda-brillo {
-  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.38) 48%, rgb(255 255 255 / 0.08) 56%, transparent 70%);
-  animation: hero-onda-brillo 9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+.hero-onda-tira-der {
+  box-shadow:
+    inset -3px 0 0 #ffd93c,
+    inset 0 2px 0 rgb(255 255 255 / 0.55),
+    inset 0 -2px 0 rgb(255 255 255 / 0.3);
 }
 /* Entrada del logotipo: sube y se enfoca. */
 @keyframes hero-onda-logo {
@@ -391,7 +382,4 @@ html.cambiando-tema *::after {
 .hero-onda-logo {
   animation: hero-onda-logo 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
-/* Reflejo de las cartas en el piso (Chromium y Safari; en Firefox no se pinta). */
-.hero-onda-carta {
-  -webkit-box-reflect: below 10px linear-gradient(transparent 62%, rgb(0 0 0 / 0.22));
-}
+
