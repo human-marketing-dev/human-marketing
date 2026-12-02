@@ -353,19 +353,33 @@ html.cambiando-tema *::after {
   transform: rotate(0deg) scale(1.08);
 }
 
-/* ── Hero en escenario: rayos con las franjas de la marca ─────────────── */
-@keyframes rayos-giro {
-  to { transform: rotate(360deg); }
+/* ── Hero claro con la onda de proyectos ───────────────────────────────
+   Fondo de estudio: blanco calido con halos de las franjas, muy difusos.
+   Es claro en ambos temas a proposito (bloque de contraste). */
+.hero-onda {
+  background:
+    radial-gradient(40% 30% at 18% 78%, rgb(30 40 200 / 0.10), transparent 70%),
+    radial-gradient(38% 32% at 82% 70%, rgb(220 1 91 / 0.10), transparent 70%),
+    radial-gradient(30% 24% at 50% 92%, rgb(255 217 60 / 0.16), transparent 70%),
+    radial-gradient(120% 90% at 50% 20%, #ffffff 0%, #f4f1ec 60%, #ebe7e0 100%);
 }
-.hero-rayos {
-  background: repeating-conic-gradient(
-    from 0deg,
-    #1e28c8 0deg 5deg, transparent 5deg 15deg,
-    #6e1eaa 15deg 20deg, transparent 20deg 30deg,
-    #dc015b 30deg 35deg, transparent 35deg 45deg,
-    #fa505b 45deg 50deg, transparent 50deg 60deg,
-    #ffd93c 60deg 65deg, transparent 65deg 75deg,
-    #fffa00 75deg 80deg, transparent 80deg 90deg
-  );
-  animation: rayos-giro 80s linear infinite;
+.hero-onda-carta {
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 0.6) inset,
+    0 30px 50px -24px rgb(20 10 40 / 0.45),
+    0 8px 18px -10px rgb(20 10 40 / 0.25);
+}
+/* Canto iridiscente con las franjas de la marca. */
+.hero-onda-carta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, #1e28c8, #6e1eaa, #dc015b, #fa505b, #ffd93c);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.85;
+  pointer-events: none;
 }
