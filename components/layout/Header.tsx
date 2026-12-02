@@ -38,7 +38,7 @@ export function Header() {
   // Barra flotante tipo pastilla, con vidrio oscuro. La altura sigue saliendo
   // de --header-height para que el scroll-padding de los anchors cuadre.
   return (
-    <header className="sticky top-3 z-50 mx-auto mt-3 mb-3 w-full max-w-site px-3 md:px-6">
+    <header className="sticky top-3 z-50 mx-auto mt-3 mb-3 w-full max-w-site px-6 md:px-10 lg:px-16">
       <div className="rounded-none border border-tinta/10 bg-papel/70 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.6)] backdrop-blur-xl">
         <div className="flex h-[var(--header-height)] items-center justify-between gap-8 pr-2 pl-5 md:pl-7">
           <Link

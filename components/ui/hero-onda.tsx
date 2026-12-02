@@ -12,12 +12,12 @@ import { cn } from "@/lib/utils";
 /** Cartas en el anillo. */
 const CARTAS = 14;
 /** Grados por segundo del giro normal. */
-const VELOCIDAD = 7;
+const VELOCIDAD = 6;
 /** Inclinacion del anillo: lo vemos un poco desde arriba, asi el frente
  *  queda abajo y los lados suben (la "sonrisa"). */
 const INCLINACION = -8;
 /** Tiras verticales por carta: con ellas la carta se curva con el anillo. */
-const TIRAS = 10;
+const TIRAS = 8;
 /** Duracion de la entrada, en segundos. */
 const ENTRADA = 2.2;
 
@@ -122,10 +122,10 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
 
       // Velocidad: frena suave al pausar o con el cursor sobre una carta.
       const objetivo = reduceMotion || pausadoRef.current ? 0 : e.encima >= 0 ? VELOCIDAD * 0.15 : VELOCIDAD;
-      e.velocidad = lerp(e.velocidad, objetivo, suave(2.2, dt));
+      e.velocidad = lerp(e.velocidad, objetivo, suave(1.6, dt));
       if (!e.arrastre) {
         e.angulo -= (e.velocidad + e.inercia) * dt;
-        e.inercia *= Math.exp(-1.8 * dt);
+        e.inercia *= Math.exp(-1.4 * dt);
       }
       const anguloVisible = e.angulo - (1 - entrada) * 140;
 
@@ -151,7 +151,7 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
         `rotateY(${(anguloVisible + e.giro.y).toFixed(3)}deg) scale(${escala.toFixed(4)})`;
 
       for (let i = 0; i < CARTAS; i++) {
-        e.realces[i] = lerp(e.realces[i], e.encima === i ? 1 : 0, suave(7, dt));
+        e.realces[i] = lerp(e.realces[i], e.encima === i ? 1 : 0, suave(5, dt));
         const realce = e.realces[i];
         for (let j = 0; j < TIRAS; j++) {
           const tira = tiras.current[i * TIRAS + j];
@@ -163,13 +163,17 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
           if (a > 180) a -= 360;
           if (a < -180) a += 360;
           const frente = Math.cos((a * Math.PI) / 180); // 1 al frente, 0 de lado
-          tira.style.width = `${anchoTira.toFixed(2)}px`;
-          tira.style.height = `${alto.toFixed(2)}px`;
+          // Tamano solo cuando cambia: escribirlo cada cuadro obliga a
+          // recalcular layout de todas las tiras.
+          const w = `${anchoTira.toFixed(2)}px`;
+          if (tira.style.width !== w) tira.style.width = w;
+          const h = `${alto.toFixed(2)}px`;
+          if (tira.style.height !== h) tira.style.height = h;
           tira.style.transform = `translate(-50%, -50%) rotateY(${ang.toFixed(3)}deg) translateZ(${(radio + realce * 34).toFixed(2)}px) scaleY(${(1 + realce * 0.05).toFixed(4)})`;
           // Los lados se desvanecen antes de quedar de canto.
-          tira.style.opacity = String((smooth(0.08, 0.5, frente) * Math.min(1, entrada * 1.6)).toFixed(3));
-          // Luz de cilindro: el centro brilla y los lados se apagan.
-          tira.style.filter = `brightness(${(0.62 + 0.38 * Math.max(0, frente) + realce * 0.06).toFixed(3)})`;
+          // Solo opacidad y transform cambian por cuadro: las dos las resuelve
+          // la GPU sin volver a pintar (un filter por cuadro si repinta).
+          tira.style.opacity = (smooth(0.06, 0.55, frente) * Math.min(1, entrada * 1.6)).toFixed(3);
         }
       }
 
@@ -259,6 +263,8 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
           className="pointer-events-none invisible absolute w-[62vw] md:w-[25vw] xl:w-[22rem]"
           style={{ aspectRatio: HERO_ASPECT }}
         />
+        {/* Luz de cilindro fija: los lados se oscurecen hacia el fondo. */}
+        <div className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(90deg,var(--papel)_0%,transparent_22%,transparent_78%,var(--papel)_100%)] opacity-70" />
         {/* Sombra de piso bajo el anillo. */}
         <div className="pointer-events-none absolute inset-x-[18%] bottom-[4%] h-[18%] rounded-[50%] bg-tinta/12 blur-3xl dark:bg-black/60" />
         <div ref={centro} className="absolute top-[34%] left-1/2 [transform-style:preserve-3d]">
@@ -293,7 +299,7 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
       </div>
 
       {/* Pie: correo y pausa. */}
-      <div className="relative z-10 mx-auto flex w-full max-w-site items-end justify-end gap-4 px-5 pt-4 pb-6 text-[0.7rem] tracking-[0.2em] text-tinta/55 uppercase md:px-10 md:pb-10 md:text-xs">
+      <div className="relative z-10 mx-auto flex w-full max-w-site items-end justify-end gap-4 px-6 pt-4 pb-6 text-[0.7rem] tracking-[0.2em] text-tinta/55 uppercase md:px-10 md:pb-10 md:text-xs lg:px-16">
         <a href={`mailto:${contacto.correo}`} className="hidden text-tinta transition-colors hover:text-rojo sm:inline">
           {contacto.correo}
         </a>
