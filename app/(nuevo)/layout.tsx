@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
-import { WhatsAppFlotante } from "@/components/layout/WhatsAppFlotante";
+import { Footer } from "@/components/nuevo/layout/Footer";
+import { Header } from "@/components/nuevo/layout/Header";
+import { WhatsAppFlotante } from "@/components/nuevo/layout/WhatsAppFlotante";
 import { site } from "@/lib/site";
-import "./globals.css";
+import "./nuevo.css";
 import { cn } from "@/lib/utils";
 
 const humanSans = localFont({
-  src: "./fonts/HumanSans-Regular.woff2",
+  src: "../fonts/HumanSans-Regular.woff2",
   variable: "--font-human-sans",
   weight: "400",
   style: "normal",
@@ -23,6 +23,8 @@ export const metadata: Metadata = {
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  // Propuesta en revision: que Google no la indexe ni la confunda con el home.
+  robots: { index: false, follow: false },
   openGraph: {
     type: "website",
     locale: site.locale,
@@ -31,12 +33,23 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function LayoutNuevo({ children }: LayoutProps<"/">) {
   return (
+    // Se sirve en oscuro (el tema por defecto del diseno). El script corre
+    // antes del primer pintado y aplica el tema guardado por el interruptor;
+    // por eso el <html> lleva suppressHydrationWarning.
     <html
       lang="es-MX"
-      className={cn("h-full antialiased font-sans", humanSans.variable)}
+      className={cn("dark h-full antialiased font-sans", humanSans.variable)}
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("tema");if(t==="claro")document.documentElement.classList.remove("dark")}catch(e){}})()`,
+          }}
+        />
+      </head>
       <body className="min-h-full bg-papel text-tinta">
         {/* El lienzo de 1450px ya no vive aqui sino en cada componente (via
             Container o `max-w-site` explicito), para que LeadForm y Footer
