@@ -127,7 +127,7 @@ export function LeadForm({
     <section
       id="contacto"
       aria-labelledby={`${uid}-titulo`}
-      className="relative overflow-hidden rounded-t-[2rem] bg-surface-dark md:rounded-t-[3rem]"
+      className="relative overflow-hidden rounded-t-md bg-surface-dark md:rounded-t-md"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0">
         {conShader ? (
@@ -275,7 +275,7 @@ export function LeadForm({
                 type="submit"
                 size="lg"
                 disabled={pending}
-                className="h-14 w-full rounded-full bg-white px-10 text-sm tracking-[0.15em] text-black uppercase hover:bg-[#fffa00] sm:w-auto"
+                className="h-14 w-full rounded-sm bg-white px-10 text-sm tracking-[0.15em] text-black uppercase hover:bg-[#fffa00] sm:w-auto"
               >
                 {pending ? "Enviando…" : "Enviar"}
               </Button>

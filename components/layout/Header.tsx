@@ -39,7 +39,7 @@ export function Header() {
   // de --header-height para que el scroll-padding de los anchors cuadre.
   return (
     <header className="sticky top-3 z-50 mx-auto mt-3 mb-3 w-full max-w-site px-3 md:px-6">
-      <div className="rounded-full border border-tinta/10 bg-papel/70 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.6)] backdrop-blur-xl">
+      <div className="rounded-md border border-tinta/10 bg-papel/70 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.6)] backdrop-blur-xl">
         <div className="flex h-[var(--header-height)] items-center justify-between gap-8 pr-2 pl-5 md:pl-7">
           <Link
             href="/"
@@ -60,8 +60,8 @@ export function Header() {
                       aria-current={active ? "page" : undefined}
                       className={
                         active
-                          ? "rounded-full bg-tinta/10 px-4 py-2 text-tinta"
-                          : "rounded-full px-4 py-2 text-tinta/60 transition-colors hover:bg-tinta/5 hover:text-tinta"
+                          ? "rounded-sm bg-tinta/10 px-4 py-2 text-tinta"
+                          : "rounded-sm px-4 py-2 text-tinta/60 transition-colors hover:bg-tinta/5 hover:text-tinta"
                       }
                     >
                       {item.label}
@@ -76,7 +76,7 @@ export function Header() {
           <InterruptorTema />
           <Link
             href="/#contacto"
-            className="group/cta hidden h-[calc(var(--header-height)-16px)] items-center gap-2 rounded-full bg-tinta px-5 text-sm tracking-wide text-papel uppercase transition-colors hover:bg-[#fffa00] hover:text-black lg:flex"
+            className="group/cta hidden h-[calc(var(--header-height)-16px)] items-center gap-2 rounded-sm bg-tinta px-5 text-sm tracking-wide text-papel uppercase transition-colors hover:bg-[#fffa00] hover:text-black lg:flex"
           >
             Cotizar un servicio
             <ArrowUpRight className="size-4 transition-transform group-hover/cta:rotate-45" />

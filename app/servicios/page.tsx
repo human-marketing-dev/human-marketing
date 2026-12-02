@@ -127,7 +127,7 @@ export default function ServiciosPage() {
             {servicios.map((s, i) => (
               <li key={s.href}>
                 <Revelar>
-                  <article className="group relative isolate overflow-hidden rounded-3xl bg-surface-dark p-8 text-white md:p-12 lg:p-14">
+                  <article className="group relative isolate overflow-hidden rounded-md bg-surface-dark p-8 text-white md:p-12 lg:p-14">
                     <span
                       aria-hidden
                       className="pointer-events-none absolute -top-32 -left-32 -z-10 size-96 rounded-full opacity-40 blur-3xl transition-all duration-500 group-hover:scale-125 group-hover:opacity-70"

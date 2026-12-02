@@ -99,7 +99,7 @@ export function HeroSlider({ slides = heroSlides }: HeroSliderProps) {
     >
       <div
         className={cn(
-          "relative w-full overflow-hidden rounded-[1.75rem] md:rounded-[2.5rem]",
+          "relative w-full overflow-hidden rounded-md",
           // Altura minima en movil: a 2.07:1 el hero quedaba en una tira.
           "min-h-[52svh] md:min-h-0",
           // El viewport que CarouselContent renderiza por dentro trae
@@ -167,7 +167,7 @@ export function HeroSlider({ slides = heroSlides }: HeroSliderProps) {
           type="button"
           onClick={() => api?.scrollPrev()}
           aria-label="Imagen anterior"
-          className="absolute top-1/2 left-4 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/25 backdrop-blur transition-colors hover:bg-white hover:text-black md:flex"
+          className="absolute top-1/2 left-4 hidden size-12 -translate-y-1/2 items-center justify-center rounded-sm bg-white/10 text-white ring-1 ring-white/25 backdrop-blur transition-colors hover:bg-white hover:text-black md:flex"
         >
           <ChevronLeft className="size-5" />
         </button>
@@ -175,7 +175,7 @@ export function HeroSlider({ slides = heroSlides }: HeroSliderProps) {
           type="button"
           onClick={() => api?.scrollNext()}
           aria-label="Imagen siguiente"
-          className="absolute top-1/2 right-4 hidden size-12 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/25 backdrop-blur transition-colors hover:bg-white hover:text-black md:flex"
+          className="absolute top-1/2 right-4 hidden size-12 -translate-y-1/2 items-center justify-center rounded-sm bg-white/10 text-white ring-1 ring-white/25 backdrop-blur transition-colors hover:bg-white hover:text-black md:flex"
         >
           <ChevronRight className="size-5" />
         </button>
@@ -216,7 +216,7 @@ export function HeroSlider({ slides = heroSlides }: HeroSliderProps) {
             type="button"
             onClick={toggleAutoplay}
             aria-label={playing ? "Pausar presentación" : "Reproducir presentación"}
-            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/25 backdrop-blur transition-colors hover:bg-white/20"
+            className="flex size-8 shrink-0 items-center justify-center rounded-sm bg-white/10 text-white ring-1 ring-white/25 backdrop-blur transition-colors hover:bg-white/20"
           >
             {playing ? (
               <Pause className="size-3.5 fill-white" />

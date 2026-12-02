@@ -70,7 +70,7 @@ export function CardProyecto({
           setHover(true);
         }}
         onPointerLeave={() => setHover(false)}
-        className="relative overflow-hidden rounded-3xl bg-tinta/5"
+        className="relative overflow-hidden rounded-md bg-tinta/5"
         style={{ aspectRatio: PORTAFOLIO_ASPECT }}
       >
         <Image
@@ -93,7 +93,7 @@ export function CardProyecto({
               style={{ left: sx, top: sy }}
               className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2"
             >
-              <span className="flex items-center gap-2 rounded-full bg-white/90 px-5 py-3 text-sm text-tinta shadow-lg backdrop-blur">
+              <span className="flex items-center gap-2 rounded-sm bg-white/90 px-5 py-3 text-sm text-tinta shadow-lg backdrop-blur">
                 Ver caso
                 <ArrowRight className="size-4" />
               </span>
@@ -123,7 +123,7 @@ export function CardProyecto({
         </div>
         <span
           aria-hidden
-          className="mt-1 flex size-11 shrink-0 items-center justify-center rounded-full border border-tinta/15 transition-colors duration-300 group-hover:border-tinta group-hover:bg-tinta group-hover:text-papel"
+          className="mt-1 flex size-11 shrink-0 items-center justify-center rounded-sm border border-tinta/15 transition-colors duration-300 group-hover:border-tinta group-hover:bg-tinta group-hover:text-papel"
         >
           <ArrowRight className="size-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0" />
         </span>
@@ -180,7 +180,7 @@ export function GaleriaPortafolio({ proyectos }: { proyectos: Proyecto[] }) {
                 setPrevias(0);
               }}
               className={cn(
-                "relative shrink-0 rounded-full border px-5 py-2.5 text-sm transition-colors",
+                "relative shrink-0 rounded-sm border px-5 py-2.5 text-sm transition-colors",
                 activo
                   ? "border-tinta text-papel"
                   : "border-tinta/15 text-tinta hover:border-tinta/40",
@@ -249,7 +249,7 @@ export function GaleriaPortafolio({ proyectos }: { proyectos: Proyecto[] }) {
                 setPrevias(visibles.length);
                 setLotes((n) => n + 1);
               }}
-              className="group/mas inline-flex items-center gap-3 rounded-full border border-tinta/15 py-2 pr-2 pl-6 transition-colors hover:border-tinta"
+              className="group/mas inline-flex items-center gap-3 rounded-sm border border-tinta/15 py-2 pr-2 pl-6 transition-colors hover:border-tinta"
             >
               Ver más proyectos
               {/* Debajo de lg hay 2 ocultas de mas (ver ocultaEnChico). */}

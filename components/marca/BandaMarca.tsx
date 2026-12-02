@@ -29,7 +29,7 @@ function Cinta({
           {PIEZAS.map((_, i) => (
             <span
               key={i}
-              className="display flex shrink-0 items-center gap-10 text-4xl md:gap-14 md:text-7xl"
+              className="display flex shrink-0 items-center gap-10 py-[0.12em] text-4xl !leading-[1] md:gap-14 md:text-7xl"
             >
               Human Marketing®
               <IconoMarca icono={icono} contraste={oscura} className="h-10 w-auto md:h-16" />
@@ -57,7 +57,7 @@ export function BandaMarca({
   return (
     <div
       aria-hidden
-      className={cn("relative z-10 grid items-center overflow-hidden py-14 md:py-24", className)}
+      className={cn("relative z-10 grid items-center overflow-hidden py-16 md:py-28", className)}
     >
       <Cinta oscura={invertida} reversa icono="cara" className="rotate-3 opacity-90" />
       <Cinta oscura={!invertida} icono="mano" className="-rotate-2" />

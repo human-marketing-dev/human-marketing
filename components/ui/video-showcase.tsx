@@ -60,7 +60,7 @@ export function VideoShowcase({
       >
         <motion.div
           variants={item}
-          className="relative flex flex-col justify-between gap-10 overflow-hidden rounded-[1.5rem] bg-tinta p-6 text-papel md:col-span-2 md:rounded-[2rem] lg:col-span-1"
+          className="relative flex flex-col justify-between gap-10 overflow-hidden rounded-md bg-tinta p-6 text-papel md:col-span-2 md:rounded-md lg:col-span-1"
         >
           {numero ? (
             <span aria-hidden className="text-sm tracking-[0.2em] opacity-60">
@@ -99,7 +99,7 @@ export function VideoShowcase({
                   type="button"
                   onClick={() => setActive(video)}
                   aria-label={"Reproducir video: " + video.title}
-                  className="group relative block aspect-[9/16] w-full overflow-hidden rounded-[1.5rem] md:rounded-[2rem]"
+                  className="group relative block aspect-[9/16] w-full overflow-hidden rounded-md"
                 >
                   <Image
                     src={video.poster}
@@ -153,7 +153,7 @@ export function VideoShowcase({
           className="w-[min(92vw,calc(85vh*9/16))] max-w-none border-0 bg-transparent p-0 ring-0 sm:max-w-none"
         >
           <DialogTitle className="sr-only">{active?.title ?? ""}</DialogTitle>
-          <div className="relative aspect-[9/16] w-full overflow-hidden rounded-3xl bg-black">
+          <div className="relative aspect-[9/16] w-full overflow-hidden rounded-md bg-black">
             {active ? (
               <iframe
                 key={active.id}

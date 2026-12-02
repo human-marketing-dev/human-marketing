@@ -46,27 +46,26 @@ function Fila({ servicio, indice }: { servicio: Servicio; indice: number }) {
         style={{ backgroundColor: servicio.color }}
       />
 
-      <Image
-        src={
-          claro
-            ? "/icon/human-marketing-hand-icon-black.webp"
-            : servicio.icono.src
-        }
-        alt=""
-        aria-hidden
-        width={servicio.icono.width}
-        height={servicio.icono.height}
-        sizes="240px"
-        className="pointer-events-none absolute top-1/2 right-[12%] hidden h-48 w-auto -translate-y-1/2 scale-50 -rotate-45 opacity-0 transition-all duration-500 lg:block [@media(hover:hover)]:group-hover:scale-100 [@media(hover:hover)]:group-hover:rotate-0 [@media(hover:hover)]:group-hover:opacity-100"
-      />
-
       <div className="relative grid grid-cols-[auto_1fr_auto] items-start gap-x-4 gap-y-4 py-8 md:gap-x-8 lg:grid-cols-[6rem_minmax(0,1.3fr)_minmax(0,1fr)_auto] lg:items-center lg:py-10">
-        <span
-          aria-hidden
-          className="pt-1 text-sm tracking-[0.2em] opacity-60 lg:pt-0 lg:text-base"
-          style={{ color: "currentColor" }}
-        >
-          ({String(indice + 1).padStart(2, "0")})
+        {/* Columna del numero: al hover el numero se va y en su lugar entra
+            la mano girando. Vive en su propia columna, asi nunca tapa el
+            titulo ni la descripcion. */}
+        <span aria-hidden className="relative pt-1 lg:flex lg:h-full lg:items-center lg:pt-0">
+          <span className="block text-sm tracking-[0.2em] opacity-60 transition-all duration-500 lg:text-base [@media(hover:hover)]:lg:group-hover:-translate-y-3 [@media(hover:hover)]:lg:group-hover:opacity-0">
+            ({String(indice + 1).padStart(2, "0")})
+          </span>
+          <Image
+            src={
+              claro
+                ? "/icon/human-marketing-hand-icon-black.webp"
+                : servicio.icono.src
+            }
+            alt=""
+            width={servicio.icono.width}
+            height={servicio.icono.height}
+            sizes="96px"
+            className="pointer-events-none absolute top-1/2 left-0 hidden h-16 w-auto -translate-y-1/2 scale-50 -rotate-45 opacity-0 transition-all duration-500 lg:block [@media(hover:hover)]:group-hover:scale-100 [@media(hover:hover)]:group-hover:rotate-0 [@media(hover:hover)]:group-hover:opacity-100"
+          />
         </span>
 
         <h3
@@ -76,7 +75,7 @@ function Fila({ servicio, indice }: { servicio: Servicio; indice: number }) {
           {servicio.titulo}
         </h3>
 
-        <span className="row-start-1 col-start-3 flex size-12 shrink-0 items-center justify-center rounded-full border border-current/30 transition-all duration-500 lg:col-start-4 lg:size-16 [@media(hover:hover)]:group-hover:-rotate-45 [@media(hover:hover)]:group-hover:border-current">
+        <span className="row-start-1 col-start-3 flex size-12 shrink-0 items-center justify-center rounded-sm border border-current/30 transition-all duration-500 lg:col-start-4 lg:size-16 [@media(hover:hover)]:group-hover:-rotate-45 [@media(hover:hover)]:group-hover:border-current">
           <ArrowRight aria-hidden className="size-5 lg:size-6" />
         </span>
 
@@ -143,7 +142,7 @@ export function Servicios({ numero }: { numero?: string } = {}) {
             {/* TODO(cta): el enlace original apuntaba a `#`. Confirmar destino. */}
             <Link
               href="/servicios"
-              className="group/cta mt-8 inline-flex h-14 items-center gap-3 rounded-full border border-tinta/25 px-8 text-sm tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel"
+              className="group/cta mt-8 inline-flex h-14 items-center gap-3 rounded-sm border border-tinta/25 px-8 text-sm tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel"
             >
               Explorar Servicios
               <ArrowRight className="size-4 transition-transform group-hover/cta:translate-x-1" />

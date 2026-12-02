@@ -10,7 +10,7 @@ import { CardProyecto } from "@/components/portafolio/GaleriaPortafolio";
 import type { Proyecto } from "@/lib/portafolio";
 
 const flecha =
-  "flex size-11 items-center justify-center rounded-full border border-tinta/15 transition-colors hover:border-tinta hover:bg-tinta hover:text-papel disabled:pointer-events-none disabled:opacity-30";
+  "flex size-11 items-center justify-center rounded-sm border border-tinta/15 transition-colors hover:border-tinta hover:bg-tinta hover:text-papel disabled:pointer-events-none disabled:opacity-30";
 
 /** Carrusel de casos: al pie de cada proyecto y en las paginas de servicio. 1, 2 o 3 visibles. */
 export function OtrosProyectos({

@@ -53,7 +53,7 @@ export function AgenciaMarketingDigital({
             forma="estrella"
             fondo="#fffa00"
             giro={-14}
-            className="top-[-55%] right-[3%] w-[19vw] text-[2.8vw] md:top-[-6%] md:right-auto md:left-[38%] text-black uppercase md:w-[11vw] md:text-[1.5vw] xl:w-36 xl:text-xl"
+            className="top-[-20%] right-[1%] w-[18vw] text-[2.7vw] md:top-[-6%] md:right-auto md:left-[38%] text-black uppercase md:w-[11vw] md:text-[1.5vw] xl:w-36 xl:text-xl"
           >
             Desde
             <br />
@@ -110,14 +110,14 @@ export function AgenciaMarketingDigital({
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/servicios"
-                className="group/cta inline-flex h-14 items-center justify-center gap-3 rounded-full bg-tinta px-8 text-sm tracking-[0.15em] text-papel uppercase transition-colors hover:bg-[#fffa00] hover:text-black"
+                className="group/cta inline-flex h-14 items-center justify-center gap-3 rounded-sm bg-tinta px-8 text-sm tracking-[0.15em] text-papel uppercase transition-colors hover:bg-[#fffa00] hover:text-black"
               >
                 CONOCER M&Aacute;S
                 <ArrowUpRight className="size-4 transition-transform group-hover/cta:rotate-45" />
               </Link>
               <Link
                 href="/#contacto"
-                className="group/cta inline-flex h-14 items-center justify-center gap-3 rounded-full border border-tinta/25 px-8 text-sm tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel"
+                className="group/cta inline-flex h-14 items-center justify-center gap-3 rounded-sm border border-tinta/25 px-8 text-sm tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel"
               >
                 COTIZAR UN SERVICIO
                 <ArrowUpRight className="size-4 transition-transform group-hover/cta:rotate-45" />

@@ -264,7 +264,7 @@ export default async function ServicioPage({ params }: PageProps<"/servicios/[sl
           <ol className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {d.beneficios.items.map((b, i) => (
               <li key={b.titulo}>
-                <Revelar delay={i * 0.08} className="h-full rounded-3xl border border-tinta/10 p-8">
+                <Revelar delay={i * 0.08} className="h-full rounded-md border border-tinta/10 p-8">
                   <span className="text-5xl" style={{ color: servicio.color }} aria-hidden>
                     {String(i + 1).padStart(2, "0")}
                   </span>
@@ -302,7 +302,7 @@ export default async function ServicioPage({ params }: PageProps<"/servicios/[sl
               <li key={it.titulo}>
                 <Revelar
                   delay={(i % 3) * 0.08}
-                  className="group relative h-full overflow-hidden rounded-3xl border border-white/10 p-8"
+                  className="group relative h-full overflow-hidden rounded-md border border-white/10 p-8"
                 >
                   <span
                     aria-hidden
@@ -349,7 +349,7 @@ export default async function ServicioPage({ params }: PageProps<"/servicios/[sl
       {/* 5. Por que impacta tus ventas */}
       <section aria-labelledby="por-que-titulo" className="pb-16 lg:pb-24">
         <Container>
-          <div className="rounded-3xl bg-tinta/[0.03] p-8 md:p-12 lg:p-16">
+          <div className="rounded-md bg-tinta/[0.03] p-8 md:p-12 lg:p-16">
             <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
               <Revelar className="lg:col-span-6">
                 <Eyebrow>{d.porQue.eyebrow}</Eyebrow>
@@ -434,7 +434,7 @@ export default async function ServicioPage({ params }: PageProps<"/servicios/[sl
               <li key={s.href}>
                 <Link
                   href={s.href}
-                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl bg-surface-dark p-8 text-white"
+                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-md bg-surface-dark p-8 text-white"
                 >
                   <span
                     aria-hidden

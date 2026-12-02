@@ -117,7 +117,7 @@ export default async function CasoPage({ params }: PageProps<"/portafolio/[slug]
                     {p.etiquetas.map((e) => (
                       <li
                         key={e}
-                        className="rounded-full border border-tinta/15 bg-papel/60 px-4 py-2 text-sm backdrop-blur"
+                        className="rounded-sm border border-tinta/15 bg-papel/60 px-4 py-2 text-sm backdrop-blur"
                       >
                         {e}
                       </li>
@@ -189,7 +189,7 @@ export default async function CasoPage({ params }: PageProps<"/portafolio/[slug]
                   <li key={img.src} className={ancha ? "md:col-span-2" : undefined}>
                     <Revelar delay={ancha ? 0 : (i % 2) * 0.1}>
                       <div
-                        className="relative overflow-hidden rounded-3xl bg-tinta/5"
+                        className="relative overflow-hidden rounded-md bg-tinta/5"
                         style={{ aspectRatio: PORTAFOLIO_ASPECT }}
                       >
                         <Image

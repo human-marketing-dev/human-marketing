@@ -120,7 +120,7 @@ html {
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
+  --radius: 0.375rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -351,4 +351,21 @@ html.cambiando-tema *::after {
 .calcomania:hover {
   animation-play-state: paused;
   transform: rotate(0deg) scale(1.08);
+}
+
+/* ── Hero en escenario: rayos con las franjas de la marca ─────────────── */
+@keyframes rayos-giro {
+  to { transform: rotate(360deg); }
+}
+.hero-rayos {
+  background: repeating-conic-gradient(
+    from 0deg,
+    #1e28c8 0deg 5deg, transparent 5deg 15deg,
+    #6e1eaa 15deg 20deg, transparent 20deg 30deg,
+    #dc015b 30deg 35deg, transparent 35deg 45deg,
+    #fa505b 45deg 50deg, transparent 50deg 60deg,
+    #ffd93c 60deg 65deg, transparent 65deg 75deg,
+    #fffa00 75deg 80deg, transparent 80deg 90deg
+  );
+  animation: rayos-giro 80s linear infinite;
 }

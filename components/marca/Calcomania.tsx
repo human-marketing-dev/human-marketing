@@ -47,7 +47,7 @@ export function Calcomania({
       }}
       className={cn(
         "calcomania pointer-events-auto absolute z-10 flex items-center justify-center text-center leading-[1.05] tracking-tight select-none",
-        forma === "pastilla" && "rounded-full px-4 py-2 md:px-6 md:py-3",
+        forma === "pastilla" && "rounded-sm px-4 py-2 md:px-6 md:py-3",
         forma === "bandera" && "rounded-[0.6rem] px-4 py-2 [clip-path:polygon(0_0,100%_6%,96%_100%,3%_92%)] md:px-7 md:py-3",
         forma === "estrella" && "aspect-square p-4",
         className,

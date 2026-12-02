@@ -33,7 +33,7 @@ function Card({ proyecto, indice }: { proyecto: Proyecto; indice: number }) {
   return (
     <article className="group relative">
       <div
-        className="relative overflow-hidden rounded-[1.5rem] md:rounded-[2rem]"
+        className="relative overflow-hidden rounded-md"
         style={{ aspectRatio: PORTAFOLIO_ASPECT }}
       >
         <Image
@@ -121,7 +121,7 @@ export function Portafolio({ numero }: { numero?: string } = {}) {
           </h2>
           <Link
             href="/portafolio"
-            className="group/cta inline-flex h-14 shrink-0 items-center gap-3 self-start rounded-full border border-tinta/25 px-8 text-sm tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel xl:mb-6 xl:self-auto"
+            className="group/cta inline-flex h-14 shrink-0 items-center gap-3 self-start rounded-sm border border-tinta/25 px-8 text-sm tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel xl:mb-6 xl:self-auto"
           >
             Explorar Portafolio
             <ArrowRight className="size-4 transition-transform group-hover/cta:translate-x-1" />

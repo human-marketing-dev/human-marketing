@@ -46,7 +46,7 @@ function Estrellas({ valor }: { valor: number }) {
 function Card({ resena, acento }: { resena: Resena; acento: string }) {
   const fecha = new Date(`${resena.fecha}-01T00:00:00Z`);
   return (
-    <figure className="group flex h-full flex-col rounded-[1.5rem] border border-tinta/10 bg-tinta/[0.03] p-6 transition-colors hover:border-tinta/30 md:rounded-[2rem] lg:p-8">
+    <figure className="group flex h-full flex-col rounded-md border border-tinta/10 bg-tinta/[0.03] p-6 transition-colors hover:border-tinta/30 md:rounded-md lg:p-8">
       <div className="flex items-center justify-between gap-4">
         <Estrellas valor={resena.estrellas} />
         <GoogleGIcon className="size-5 shrink-0" />
@@ -100,7 +100,7 @@ export function Reviews({ numero }: { numero?: string } = {}) {
             href={contacto.google}
             target="_blank"
             rel="noopener noreferrer"
-            className="group/cta inline-flex h-14 shrink-0 items-center gap-3 self-start rounded-full border border-tinta/25 px-6 text-sm tracking-[0.1em] uppercase transition-colors hover:border-tinta lg:self-auto"
+            className="group/cta inline-flex h-14 shrink-0 items-center gap-3 self-start rounded-sm border border-tinta/25 px-6 text-sm tracking-[0.1em] uppercase transition-colors hover:border-tinta lg:self-auto"
           >
             <GoogleGIcon className="size-5" />
             Ver todas en Google

@@ -21,7 +21,7 @@ export function Etiqueta({ numero, children, className, as: Tag = "p", id }: Pro
     <Tag
       id={id}
       className={cn(
-        "inline-flex items-center gap-2.5 rounded-full border border-tinta/15 bg-tinta/[0.04] py-1.5 pr-4 pl-3 text-[0.7rem] tracking-[0.18em] text-tinta/70 uppercase md:text-xs",
+        "inline-flex items-center gap-2.5 rounded-sm border border-tinta/15 bg-tinta/[0.04] py-1.5 pr-4 pl-3 text-[0.7rem] tracking-[0.18em] text-tinta/70 uppercase md:text-xs",
         className,
       )}
     >

@@ -40,14 +40,14 @@ export function InterruptorTema({ className }: { className?: string }) {
       aria-label={oscuro ? "Cambiar a tema claro" : "Cambiar a tema oscuro"}
       aria-pressed={!oscuro}
       className={cn(
-        "relative flex h-9 w-16 shrink-0 items-center rounded-full border border-tinta/20 p-1 transition-colors hover:border-tinta/50",
+        "relative flex h-9 w-16 shrink-0 items-center rounded-sm border border-tinta/20 p-1 transition-colors hover:border-tinta/50",
         className,
       )}
     >
       <span
         aria-hidden
         className={cn(
-          "flex size-7 items-center justify-center rounded-full bg-tinta text-papel transition-transform duration-300",
+          "flex size-7 items-center justify-center rounded-[3px] bg-tinta text-papel transition-transform duration-300",
           oscuro ? "translate-x-0" : "translate-x-7",
         )}
       >

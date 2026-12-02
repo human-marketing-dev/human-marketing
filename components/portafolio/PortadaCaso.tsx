@@ -26,7 +26,7 @@ export function PortadaCaso({ imagen, nombre }: { imagen: Imagen; nombre: string
       initial={reduceMotion ? false : { opacity: 0, y: 40, filter: "blur(16px)" }}
       animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
-      className="relative overflow-hidden rounded-3xl bg-tinta/5"
+      className="relative overflow-hidden rounded-md bg-tinta/5"
       style={{ aspectRatio: PORTAFOLIO_ASPECT }}
     >
       <motion.div

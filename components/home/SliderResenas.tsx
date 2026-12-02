@@ -98,7 +98,7 @@ export function SliderResenas({ children }: { children: ReactNode }) {
               reiniciarAutoplay();
               embla?.scrollPrev();
             }}
-            className="flex size-11 items-center justify-center rounded-full border border-tinta/15 transition-colors hover:border-tinta hover:bg-tinta hover:text-papel"
+            className="flex size-11 items-center justify-center rounded-sm border border-tinta/15 transition-colors hover:border-tinta hover:bg-tinta hover:text-papel"
           >
             <ArrowLeft className="size-4" />
           </button>
@@ -109,7 +109,7 @@ export function SliderResenas({ children }: { children: ReactNode }) {
               reiniciarAutoplay();
               embla?.scrollNext();
             }}
-            className="flex size-11 items-center justify-center rounded-full border border-tinta/15 transition-colors hover:border-tinta hover:bg-tinta hover:text-papel"
+            className="flex size-11 items-center justify-center rounded-sm border border-tinta/15 transition-colors hover:border-tinta hover:bg-tinta hover:text-papel"
           >
             <ArrowRight className="size-4" />
           </button>
