@@ -137,7 +137,7 @@ export function WhatsAppFlotante() {
         aria-expanded={abierto}
         aria-controls={abierto ? panelId : undefined}
         aria-label={abierto ? "Cerrar chat de WhatsApp" : "Abrir chat de WhatsApp"}
-        className="flex size-14 items-center justify-center rounded-none text-white shadow-lg transition-transform hover:scale-105"
+        className="flex size-14 items-center justify-center rounded-full text-white shadow-lg transition-transform hover:scale-105"
         style={{ backgroundColor: VERDE_WHATSAPP }}
       >
         {abierto ? <X className="size-7" /> : <WhatsAppIcon className="size-7" />}
