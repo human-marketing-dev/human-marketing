@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 
 import { Marquee } from "@/components/ui/cinematic-logo-cloud-utils/marquee";
+import { Etiqueta } from "@/components/marca/Etiqueta";
 import { cn } from "@/lib/utils";
 
 export type LogoCloudClient = {
@@ -66,15 +67,11 @@ export function CinematicLogoCloud({
   return (
     <div className={cn("w-full border-y border-tinta/10 py-12 md:py-16", className)}>
       <div className="mx-auto w-full">
-        <h2 className="flex items-center justify-center gap-3 px-4 text-xs tracking-[0.22em] text-tinta/60 uppercase sm:px-6 md:text-sm lg:px-8">
-          {numero ? (
-            <>
-              <span aria-hidden className="text-tinta">({numero})</span>
-              <span aria-hidden className="h-px w-8 bg-current md:w-12" />
-            </>
-          ) : null}
-          {eyebrow}
-        </h2>
+        <div className="flex justify-center px-4">
+          <Etiqueta as="h2" numero={numero}>
+            {eyebrow}
+          </Etiqueta>
+        </div>
 
         {variant === "marquee" ? (
           <div className="mt-10 flex flex-col gap-y-8 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">

@@ -1,8 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { Container } from "@/components/layout/Container";
+import { HoraLocal } from "@/components/layout/HoraLocal";
 import { RuixenGradientFooter } from "@/components/ui/ruixen-gradient-footer";
 import {
   BehanceIcon,
@@ -43,6 +45,46 @@ function Titulo({ children }: { children: ReactNode }) {
   );
 }
 
+
+/** "5218144914316" -> "+52 81 4491 4316" (lada MX con el 1 de movil fuera). */
+function telefonoLegible(wa: string) {
+  const d = wa.replace(/^521/, "");
+  return `+52 ${d.slice(0, 2)} ${d.slice(2, 6)} ${d.slice(6)}`;
+}
+
+/** Caja grande de contacto, a todo lo ancho en movil y en tercios en escritorio. */
+function Caja({
+  etiqueta,
+  valor,
+  href,
+  externa = false,
+}: {
+  etiqueta: string;
+  valor: string;
+  href: string;
+  externa?: boolean;
+}) {
+  return (
+    <a
+      href={href}
+      {...(externa ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className="group/caja relative flex min-h-36 flex-col justify-between gap-6 overflow-hidden rounded-[1.5rem] border border-white/15 p-6 transition-colors hover:border-transparent md:p-8"
+    >
+      <span
+        aria-hidden
+        className="franjas-h absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-out group-hover/caja:scale-y-100"
+      />
+      <span className="relative flex items-center justify-between text-xs tracking-[0.2em] text-white/50 uppercase transition-colors group-hover/caja:text-black/70">
+        {etiqueta}
+        <ArrowUpRight className="size-5 transition-transform group-hover/caja:rotate-45" />
+      </span>
+      <span className="relative text-2xl break-all transition-colors group-hover/caja:text-black md:text-3xl">
+        {valor}
+      </span>
+    </a>
+  );
+}
+
 const enlace = "text-white/80 transition-colors hover:text-white";
 
 const REDES = [
@@ -57,6 +99,21 @@ export function Footer() {
   return (
     <RuixenGradientFooter className="bg-surface-dark w-full text-white">
       <Container>
+        <div className="grid grid-cols-1 gap-3 pt-16 md:grid-cols-3">
+          <Caja
+            etiqueta="WhatsApp"
+            valor={telefonoLegible(contacto.whatsapp)}
+            href={`https://wa.me/${contacto.whatsapp}`}
+            externa
+          />
+          <Caja
+            etiqueta="Correo Electrónico"
+            valor={contacto.correo}
+            href={`mailto:${contacto.correo}`}
+          />
+          <Caja etiqueta="Google Maps" valor="Monterrey, N.L." href={contacto.google} externa />
+        </div>
+
         <div className="grid grid-cols-1 gap-8 pt-16 pb-12 sm:grid-cols-2 lg:grid-cols-5">
           <div>
             <Link href="/" aria-label="Human Marketing, ir al inicio">
@@ -191,11 +248,12 @@ export function Footer() {
           />
         </div>
 
-        <div className="border-t border-white/10 py-6 text-sm text-white/50">
+        <div className="flex flex-col gap-2 border-t border-white/10 py-6 text-sm text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {new Date().getFullYear()} {site.name}. Todos los derechos
             reservados.
           </p>
+          <HoraLocal className="text-xs tracking-[0.2em] text-white/70 uppercase" />
         </div>
       </Container>
     </RuixenGradientFooter>

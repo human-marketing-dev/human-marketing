@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { submitLead } from "@/app/actions/lead";
 import { leadInitialState, type LeadField } from "@/lib/lead";
+import { Etiqueta } from "@/components/marca/Etiqueta";
 import { cn } from "@/lib/utils";
 
 // Constante de modulo: como literal en las props cambiaria de referencia en
@@ -147,10 +148,9 @@ export function LeadForm({
         <div className="relative grid grid-cols-1 gap-12 py-20 lg:grid-cols-12 lg:gap-16 lg:py-32">
           <div className="text-white lg:col-span-5">
             {numero ? (
-              <p aria-hidden className="mb-8 flex items-center gap-3 text-sm tracking-[0.22em] text-white/60">
-                <span className="text-xs tracking-[0.18em] text-white/70 uppercase">({numero})</span>
-                <span className="h-px w-12 bg-current" />
-              </p>
+              <Etiqueta numero={numero} className="mb-8 border-white/20 bg-white/5 text-white/70 [&>span:nth-child(2)]:text-white">
+                Contacto
+              </Etiqueta>
             ) : null}
             <h2 id={`${uid}-titulo`} className="display text-5xl md:text-6xl xl:text-7xl">
               {titulo}

@@ -333,3 +333,22 @@ html.cambiando-tema *::before,
 html.cambiando-tema *::after {
   transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease !important;
 }
+
+/* ── Calcomanias ─────────────────────────────────────────────────────────
+   Ladeadas, flotan apenas y se enderezan con rebote al pasar el cursor. */
+@keyframes calcomania-flota {
+  0%, 100% { transform: rotate(var(--giro, -8deg)) translateY(0); }
+  50% { transform: rotate(calc(var(--giro, -8deg) * 0.6)) translateY(-6px); }
+}
+.calcomania {
+  transform: rotate(var(--giro, -8deg));
+  animation: calcomania-flota 6s ease-in-out infinite;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.3));
+}
+.calcomania:nth-of-type(2n) { animation-duration: 7.5s; animation-delay: -2s; }
+.calcomania:nth-of-type(3n) { animation-duration: 5.2s; animation-delay: -1s; }
+.calcomania:hover {
+  animation-play-state: paused;
+  transform: rotate(0deg) scale(1.08);
+}
