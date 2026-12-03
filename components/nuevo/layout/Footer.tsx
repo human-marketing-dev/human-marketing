@@ -173,7 +173,7 @@ export function Footer() {
                 </Link>
               </Item>
               <Item>
-                <Link href="/portafolio" className={enlace}>
+                <Link href="/nuevo/portafolio" className={enlace}>
                   Portafolio
                 </Link>
               </Item>

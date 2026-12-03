@@ -60,7 +60,7 @@ export function OtrosProyectos({
           </div>
           <div className="flex items-center gap-4">
             <Link
-              href="/portafolio"
+              href="/nuevo/portafolio"
               className="group/cta mr-2 inline-flex items-center gap-2"
             >
               Ver todo

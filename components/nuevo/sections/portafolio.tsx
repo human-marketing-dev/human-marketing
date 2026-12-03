@@ -69,7 +69,7 @@ function Card({ proyecto }: { proyecto: Proyecto }) {
               sin anidarla en un <a>. El nombre accesible sale del eyebrow mas
               el nombre visible, asi contiene el texto visible (WCAG 2.5.3). */}
           <Link
-            href={rutaProyecto(proyecto)}
+            href={`/nuevo${rutaProyecto(proyecto)}`}
             aria-labelledby={`${servicioId} ${nombreId}`}
             className="after:absolute after:inset-0"
           >
@@ -114,7 +114,7 @@ export function Portafolio({ numero }: { numero?: string } = {}) {
             Proyectos
           </h2>
           <Link
-            href="/portafolio"
+            href="/nuevo/portafolio"
             className="group/cta inline-flex h-14 shrink-0 items-center gap-3 self-start rounded-none border border-tinta/25 px-8 text-sm tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel xl:mb-6 xl:self-auto"
           >
             Explorar Portafolio

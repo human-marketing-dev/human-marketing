@@ -113,7 +113,7 @@ export function CardProyecto({
           <Titulo className="mt-2 text-2xl">
             {/* Enlace estirado, mismo patron que Home/Portafolio. */}
             <Link
-              href={rutaProyecto(proyecto)}
+              href={`/nuevo${rutaProyecto(proyecto)}`}
               aria-labelledby={`${uid}-servicio ${uid}-nombre`}
               className="after:absolute after:inset-0"
             >
