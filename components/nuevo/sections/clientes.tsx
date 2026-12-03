@@ -49,7 +49,7 @@ const clientes: LogoCloudClient[] = [
 
 export function Clientes({ numero }: { numero?: string } = {}) {
   return (
-    <section id="clientes" aria-label="Nuestros clientes" className="mx-auto w-full max-w-site">
+    <section id="clientes" aria-label="Nuestros clientes" className="w-full">
       <CinematicLogoCloud clients={clientes} numero={numero} />
     </section>
   );
