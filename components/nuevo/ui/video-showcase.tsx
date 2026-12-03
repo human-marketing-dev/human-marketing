@@ -3,8 +3,8 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
-import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
+import { motion, useInView, useReducedMotion } from "motion/react";
+import { ArrowRight, ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
 
 import {
   Dialog,
@@ -24,181 +24,273 @@ export interface VideoShowcaseProps {
   numero?: string;
 }
 
-/** Separa "Titulo · Cliente" para pintar el cliente aparte. */
-function partes(titulo: string) {
-  const [principal, cliente] = titulo.split(" · ");
-  return { principal, cliente };
+/**
+ * Lugar de cada carta segun su distancia al centro (0, 1, 2, 3): cuanto se
+ * corre (en anchos de carta), su escala, su giro y que tanto se oscurece.
+ */
+const LUGARES = [
+  { x: 0, escala: 1, giro: 0, sombra: 0 },
+  { x: 0.78, escala: 0.8, giro: 16, sombra: 0.35 },
+  { x: 1.38, escala: 0.66, giro: 24, sombra: 0.55 },
+  { x: 1.86, escala: 0.56, giro: 30, sombra: 0.75 },
+];
+const VISIBLES = LUGARES.length - 1;
+
+/** Reproductor en silencio para la carta del centro (sin controles). */
+function urlVista({ id, hash }: FeaturedVideo) {
+  return `https://player.vimeo.com/video/${id}?h=${hash}&autoplay=1&muted=1&loop=1&controls=0&title=0&byline=0&portrait=0&playsinline=1&dnt=1`;
 }
 
-/** Segundos que se queda cada video antes de pasar al siguiente. */
-const TURNO = 7;
+/** Ordenes al reproductor de Vimeo por postMessage (su API publica). */
+function ordenar(iframe: HTMLIFrameElement | null, method: string, value?: unknown) {
+  iframe?.contentWindow?.postMessage(JSON.stringify({ method, value }), "https://player.vimeo.com");
+}
 
 /**
- * Un video grande y la lista de titulos al lado. Pasar el puntero (o el foco)
- * por un titulo cambia el video grande con un fundido; sin interaccion los
- * videos rotan solos y una linea marca el tiempo. El activo se reproduce en
- * silencio como vista previa; clic abre el video completo en un modal.
+ * Carrusel de videos en abanico 3D: el del centro se reproduce (en silencio,
+ * con boton para el sonido) y los demas se abren a los lados, mas chicos,
+ * girados y en penumbra. Flechas, puntos, arrastre y teclado. Clic en una
+ * carta lateral la trae al centro; clic en la del centro abre el video
+ * completo con controles.
  */
 export function VideoShowcase({ videos, title, ctaLabel, ctaHref }: VideoShowcaseProps) {
   const reduceMotion = useReducedMotion();
+  const total = videos.length;
+  // Con pocos videos se repite la lista para llenar los dos lados.
+  const copias = total < 2 * VISIBLES + 1 ? Math.ceil((2 * VISIBLES + 1) / total) : 1;
+  const ranuras = total * copias;
   const [actual, setActual] = React.useState(0);
-  const [pausa, setPausa] = React.useState(false);
+  const [sonido, setSonido] = React.useState(false);
   const [active, setActive] = React.useState<FeaturedVideo | null>(null);
-  const [cargado, setCargado] = React.useState<string | null>(null);
-  const marco = React.useRef<HTMLDivElement>(null);
-  const enVista = useInView(marco, { margin: "-15% 0px" });
-  const video = videos[actual];
+  const [cargado, setCargado] = React.useState<number | null>(null);
+  const escenario = React.useRef<HTMLDivElement>(null);
+  const reproductor = React.useRef<HTMLIFrameElement>(null);
+  const arrastre = React.useRef<{ x: number; id: number } | null>(null);
+  const enVista = useInView(escenario, { margin: "-10% 0px" });
 
-  // Rotacion automatica mientras nadie esta encima.
-  React.useEffect(() => {
-    if (pausa || !enVista || reduceMotion || active) return;
-    const id = window.setTimeout(() => setActual((i) => (i + 1) % videos.length), TURNO * 1000);
-    return () => window.clearTimeout(id);
-  }, [actual, pausa, enVista, reduceMotion, active, videos.length]);
+  const ir = (paso: number) => setActual((i) => (((i + paso) % ranuras) + ranuras) % ranuras);
+  const video = videos[actual % total];
+
+  const alternarSonido = () => {
+    const siguiente = !sonido;
+    setSonido(siguiente);
+    ordenar(reproductor.current, "setVolume", siguiente ? 1 : 0);
+    ordenar(reproductor.current, "setMuted", !siguiente);
+    ordenar(reproductor.current, "play");
+  };
 
   return (
     <>
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-16">
-        {/* Video grande. */}
-        <motion.div
-          ref={marco}
-          initial={reduceMotion ? false : { opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-          className="order-2 lg:order-1"
+      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <h2 className="display text-[13vw] md:text-[8vw] lg:text-[7.5rem]">{title}</h2>
+        <Link
+          href={ctaHref}
+          className="group/cta inline-flex h-14 shrink-0 items-center gap-3 self-start border border-tinta/25 px-8 text-sm tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel md:mb-3 md:self-auto"
         >
-          <button
-            type="button"
-            onClick={() => setActive(video)}
-            aria-label={"Reproducir video: " + video.title}
-            className="group relative mx-auto block aspect-[9/16] w-full max-w-[26rem] overflow-hidden bg-black lg:h-[min(80vh,46rem)] lg:w-auto lg:max-w-none"
-          >
-            <AnimatePresence initial={false}>
-              <motion.span
-                key={video.id}
-                initial={{ opacity: 0, scale: 1.06 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-                className="absolute inset-0"
+          {ctaLabel}
+          <ArrowRight className="size-4 transition-transform group-hover/cta:translate-x-1" />
+        </Link>
+      </div>
+
+      <div
+        role="region"
+        aria-roledescription="carrusel"
+        aria-label={title}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") ir(-1);
+          if (e.key === "ArrowRight") ir(1);
+        }}
+        className="relative mt-12 lg:mt-16"
+      >
+        <div
+          ref={escenario}
+          onPointerDown={(e) => {
+            arrastre.current = { x: e.clientX, id: e.pointerId };
+          }}
+          onPointerUp={(e) => {
+            const a = arrastre.current;
+            arrastre.current = null;
+            if (!a || a.id !== e.pointerId) return;
+            const dx = e.clientX - a.x;
+            if (Math.abs(dx) > 40) ir(dx < 0 ? 1 : -1);
+          }}
+          onPointerCancel={() => (arrastre.current = null)}
+          className="relative touch-pan-y select-none [perspective:1600px]"
+        >
+          {/* Da el alto al escenario: mismo tamano que la carta del centro. */}
+          <div aria-hidden className="invisible mx-auto aspect-[9/16] w-[64vw] sm:w-[42vw] md:w-[30vw] lg:w-[min(24vw,calc(min(76vh,44rem)*9/16))]" />
+
+          {Array.from({ length: ranuras }, (_, r) => {
+            const v = videos[r % total];
+            // Distancia circular mas corta al centro.
+            let d = r - actual;
+            if (d > ranuras / 2) d -= ranuras;
+            if (d < -ranuras / 2) d += ranuras;
+            const lejos = Math.abs(d);
+            const lugar = LUGARES[Math.min(lejos, VISIBLES)];
+            const lado = Math.sign(d);
+            const esCentro = d === 0;
+            const oculto = lejos > VISIBLES;
+            return (
+              <div
+                key={r}
+                className="pointer-events-none absolute inset-0 flex justify-center [transform-style:preserve-3d]"
+                style={{ zIndex: 10 - lejos }}
               >
-                <Image
-                  src={video.poster}
-                  alt=""
-                  fill
-                  sizes="(min-width: 1024px) 36vw, 90vw"
-                  className="object-cover"
-                />
-                {/* Vista previa en silencio del video activo. */}
-                {enVista && !reduceMotion && !active ? (
-                  <iframe
-                    src={`https://player.vimeo.com/video/${video.id}?h=${video.hash}&background=1&muted=1&loop=1&autopause=0&dnt=1`}
-                    title=""
-                    aria-hidden
-                    tabIndex={-1}
-                    allow="autoplay; fullscreen"
-                    onLoad={() => setCargado(video.id)}
-                    className={cn(
-                      "pointer-events-none absolute top-1/2 left-1/2 h-full w-[calc(100%*1.01)] -translate-x-1/2 -translate-y-1/2 border-0 transition-opacity duration-700",
-                      cargado === video.id ? "opacity-100" : "opacity-0",
-                    )}
-                  />
-                ) : null}
-              </motion.span>
-            </AnimatePresence>
-
-            <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
-            <span aria-hidden className="franjas-h absolute inset-x-0 top-0 h-1.5" />
-
-            <span className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 p-5 text-left text-white md:p-6">
-              <span className="text-xs tracking-[0.2em] uppercase opacity-80">Ver completo</span>
-              <span className="flex size-14 shrink-0 items-center justify-center bg-white text-black transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110">
-                <Play className="size-5 fill-black" />
-              </span>
-            </span>
-          </button>
-        </motion.div>
-
-        {/* Titulo y lista. */}
-        <div className="order-1 flex flex-col lg:order-2">
-          <h2 className="display text-[13vw] md:text-[8vw] lg:text-[6.5rem]">{title}</h2>
-
-          <ul
-            onPointerEnter={() => setPausa(true)}
-            onPointerLeave={() => setPausa(false)}
-            className="mt-10 border-b border-tinta/15 lg:mt-auto lg:pt-12"
-          >
-            {videos.map((v, i) => {
-              const esActual = i === actual;
-              const { principal, cliente } = partes(v.title);
-              return (
-                <li key={v.id} className="relative border-t border-tinta/15">
+                <motion.div
+                  initial={false}
+                  animate={{
+                    x: `${lado * lugar.x * 100}%`,
+                    scale: lugar.escala,
+                    rotateY: -lado * lugar.giro,
+                    opacity: oculto ? 0 : lejos === VISIBLES ? 0.55 : 1,
+                  }}
+                  transition={
+                    reduceMotion || oculto
+                      ? { duration: 0 }
+                      : { type: "spring", stiffness: 140, damping: 22, mass: 0.9 }
+                  }
+                  className={cn(
+                    "relative aspect-[9/16] w-[64vw] overflow-hidden bg-black shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)] sm:w-[42vw] md:w-[30vw] lg:w-[min(24vw,calc(min(76vh,44rem)*9/16))]",
+                    oculto ? "pointer-events-none" : "pointer-events-auto",
+                  )}
+                >
                   <button
                     type="button"
-                    onPointerEnter={() => setActual(i)}
-                    onFocus={() => setActual(i)}
-                    onClick={() => {
-                      setActual(i);
-                      setActive(v);
-                    }}
-                    aria-label={"Reproducir video: " + v.title}
-                    className="group flex w-full items-center gap-5 py-6 text-left md:py-7"
+                    tabIndex={esCentro || lejos === 1 ? 0 : -1}
+                    aria-hidden={oculto}
+                    onClick={() => (esCentro ? setActive(v) : ir(d))}
+                    aria-label={esCentro ? `Ver completo: ${v.title}` : `Ir al video: ${v.title}`}
+                    className="absolute inset-0 block cursor-pointer"
                   >
-                    {/* Franjas: crecen en el activo. */}
-                    <span
+                    <Image
+                      src={v.poster}
+                      alt=""
+                      fill
+                      draggable={false}
+                      sizes="(min-width: 1024px) 24vw, 64vw"
+                      className="object-cover"
+                    />
+                    {esCentro && enVista && !active ? (
+                      <iframe
+                        ref={reproductor}
+                        key={v.id}
+                        src={urlVista(v)}
+                        title=""
+                        aria-hidden
+                        tabIndex={-1}
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        onLoad={() => {
+                          setCargado(r);
+                          if (sonido) {
+                            ordenar(reproductor.current, "setMuted", false);
+                            ordenar(reproductor.current, "setVolume", 1);
+                          }
+                        }}
+                        className={cn(
+                          "pointer-events-none absolute inset-0 h-full w-full border-0 transition-opacity duration-700",
+                          cargado === r ? "opacity-100" : "opacity-0",
+                        )}
+                      />
+                    ) : null}
+                    {/* Penumbra de las cartas laterales. */}
+                    <motion.span
                       aria-hidden
-                      className={cn(
-                        "franjas h-12 w-1.5 shrink-0 origin-bottom transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] md:h-14",
-                        esActual ? "scale-y-100" : "scale-y-0",
-                      )}
+                      initial={false}
+                      animate={{ opacity: lugar.sombra }}
+                      transition={{ duration: 0.6 }}
+                      className="absolute inset-0 bg-black"
                     />
                     <span
-                      className={cn(
-                        "min-w-0 flex-1 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
-                        esActual ? "translate-x-0 opacity-100" : "-translate-x-6 opacity-40",
-                      )}
-                    >
-                      <span className="display block text-2xl md:text-4xl">{principal}</span>
-                      {cliente ? (
-                        <span className="mt-2 block text-xs tracking-[0.2em] text-tinta/60 uppercase md:text-sm">
-                          {cliente}
-                        </span>
-                      ) : null}
-                    </span>
-                    <ArrowUpRight
                       aria-hidden
                       className={cn(
-                        "size-6 shrink-0 transition-all duration-500 md:size-8",
-                        esActual ? "rotate-0 opacity-100" : "-rotate-45 opacity-0",
+                        "absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/75 to-transparent transition-opacity duration-500",
+                        esCentro ? "opacity-100" : "opacity-0",
                       )}
                     />
                   </button>
-                  {/* Linea de tiempo de la rotacion automatica. */}
-                  {esActual && !reduceMotion ? (
-                    <span
-                      key={v.id}
-                      aria-hidden
-                      className="absolute -bottom-px left-0 h-px w-full origin-left bg-tinta"
-                      style={{
-                        animation: `hero-progress ${TURNO}s linear both`,
-                        animationPlayState: pausa || !enVista ? "paused" : "running",
-                      }}
-                    />
-                  ) : null}
-                </li>
-              );
-            })}
-          </ul>
 
-          <Link
-            href={ctaHref}
-            className="group/cta mt-10 inline-flex h-14 shrink-0 items-center gap-3 self-start border border-tinta/25 px-8 text-sm tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel"
+                  {esCentro ? (
+                    <>
+                      <span aria-hidden className="franjas-h pointer-events-none absolute inset-x-0 top-0 h-1" />
+                      <p className="pointer-events-none absolute bottom-5 left-5 right-20 text-base leading-snug text-white md:bottom-6 md:left-6 md:text-lg">
+                        {v.title}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={alternarSonido}
+                        aria-pressed={sonido}
+                        aria-label={sonido ? "Silenciar video" : "Activar sonido"}
+                        className="absolute right-4 bottom-4 flex size-11 items-center justify-center bg-white/20 text-white backdrop-blur-md transition-colors hover:bg-white hover:text-black md:right-5 md:bottom-5"
+                      >
+                        {sonido ? <Volume2 className="size-5" /> : <VolumeX className="size-5" />}
+                      </button>
+                    </>
+                  ) : null}
+                </motion.div>
+              </div>
+            );
+          })}
+
+          {/* Flechas. */}
+          <button
+            type="button"
+            onClick={() => ir(-1)}
+            aria-label="Video anterior"
+            className="absolute top-1/2 left-0 z-20 flex size-12 -translate-y-1/2 items-center justify-center border border-tinta/25 bg-papel/70 text-tinta backdrop-blur-md transition-colors hover:bg-tinta hover:text-papel md:size-14"
           >
-            {ctaLabel}
-            <ArrowRight className="size-4 transition-transform group-hover/cta:translate-x-1" />
-          </Link>
+            <ChevronLeft className="size-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => ir(1)}
+            aria-label="Video siguiente"
+            className="absolute top-1/2 right-0 z-20 flex size-12 -translate-y-1/2 items-center justify-center border border-tinta/25 bg-papel/70 text-tinta backdrop-blur-md transition-colors hover:bg-tinta hover:text-papel md:size-14"
+          >
+            <ChevronRight className="size-5" />
+          </button>
         </div>
+
+        {/* Puntos: uno por video. */}
+        <div className="mt-8 flex justify-center gap-2">
+          {videos.map((v, i) => {
+            const esta = actual % total === i;
+            return (
+              <button
+                key={v.id}
+                type="button"
+                onClick={() => {
+                  // Al punto mas cercano entre las copias.
+                  let mejor = actual;
+                  let dist = Infinity;
+                  for (let r = i; r < ranuras; r += total) {
+                    let d = r - actual;
+                    if (d > ranuras / 2) d -= ranuras;
+                    if (d < -ranuras / 2) d += ranuras;
+                    if (Math.abs(d) < dist) {
+                      dist = Math.abs(d);
+                      mejor = r;
+                    }
+                  }
+                  setActual(mejor);
+                }}
+                aria-label={`Ir al video ${i + 1}: ${v.title}`}
+                aria-current={esta ? "true" : undefined}
+                className="group flex h-6 items-center"
+              >
+                <span
+                  className={cn(
+                    "block h-1.5 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                    esta ? "w-8 bg-tinta" : "w-1.5 bg-tinta/30 group-hover:bg-tinta/60",
+                  )}
+                />
+              </button>
+            );
+          })}
+        </div>
+        <p className="sr-only" aria-live="polite">
+          {video.title}
+        </p>
       </div>
 
       {/* El iframe solo existe mientras el modal esta abierto: al cerrar se

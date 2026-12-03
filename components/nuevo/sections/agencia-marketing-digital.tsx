@@ -6,6 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 
 import { Calcomania } from "@/components/nuevo/marca/Calcomania";
 import { Etiqueta } from "@/components/nuevo/marca/Etiqueta";
+import { Revelar } from "@/components/nuevo/marca/Revelar";
 import { Subrayado } from "@/components/nuevo/marca/Subrayado";
 
 type Props = {
@@ -43,9 +44,11 @@ export function AgenciaMarketingDigital({
         {/* El nombre de la marca a todo el ancho: es el gesto principal del
             diseno. vw y no rem para que siempre llene la fila. */}
         <p className="relative mt-8 -ml-[0.04em]">
-          <span className="display text-human-animado inline-block pt-[0.04em] pb-[0.1em] text-[14.5vw] xl:text-[12.4rem]">
-            Human Marketing&reg;
-          </span>
+          <Revelar>
+            <span className="display text-human-animado inline-block pt-[0.04em] pb-[0.1em] text-[14.5vw] xl:text-[12.4rem]">
+              Human Marketing&reg;
+            </span>
+          </Revelar>
 
           {/* Calcomanias pegadas al nombre: repiten datos del parrafo de
               abajo, no agregan copy nuevo. */}

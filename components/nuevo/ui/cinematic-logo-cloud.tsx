@@ -74,7 +74,7 @@ export function CinematicLogoCloud({
         </div>
 
         {variant === "marquee" ? (
-          <div className="mt-10 flex flex-col gap-y-8 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+          <div className="mt-10 flex flex-col gap-y-8">
             {lanes.map((lane, i) => (
               <Marquee
                 key={i}

@@ -1,5 +1,6 @@
 import type { ElementType, ReactNode } from "react";
 
+import { IconoMarca } from "@/components/nuevo/marca/IconoMarca";
 import { cn } from "@/lib/utils";
 
 type Props = {
@@ -12,7 +13,7 @@ type Props = {
 };
 
 /**
- * Eyebrow de seccion: texto chico en mayusculas con un punto de color.
+ * Eyebrow de seccion: texto chico en mayusculas con la carita de Human.
  * Sin caja y sin numero.
  */
 export function Etiqueta({ children, className, as: Tag = "p", id }: Props) {
@@ -24,7 +25,7 @@ export function Etiqueta({ children, className, as: Tag = "p", id }: Props) {
         className,
       )}
     >
-      <span aria-hidden className="size-1.5 rounded-full bg-rojo" />
+      <IconoMarca icono="cara" className="h-[1.15em] w-auto shrink-0" />
       <span>{children}</span>
     </Tag>
   );

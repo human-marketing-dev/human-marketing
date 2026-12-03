@@ -112,7 +112,7 @@ export function Reviews() {
           <div
             role="region"
             aria-label="Reseñas de clientes"
-            className="flex flex-col gap-3 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] lg:col-span-8"
+            className="flex flex-col gap-3 lg:col-span-8"
           >
             {filas.map((fila, f) => (
               <Marquee key={f} speed={60 + f * 12} reverse={f === 1} className="[&>div]:gap-x-3 [&>div]:pr-3 md:[&>div]:gap-x-3 md:[&>div]:pr-3">

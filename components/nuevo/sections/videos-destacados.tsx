@@ -4,7 +4,7 @@ import { featuredVideos } from "@/lib/videos";
 
 export function VideosDestacados({ numero }: { numero?: string } = {}) {
   return (
-    <section id="videos" aria-label="Videos destacados" className="py-16 lg:py-24">
+    <section id="videos" aria-label="Videos destacados" className="overflow-x-clip py-16 lg:py-24">
       <Container>
         <VideoShowcase
           videos={featuredVideos}
