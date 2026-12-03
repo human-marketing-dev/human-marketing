@@ -10,13 +10,15 @@ type Props = {
   className?: string;
   as?: ElementType;
   id?: string;
+  /** Sobre un fondo del color de la tinta (bloque invertido). */
+  contraste?: boolean;
 };
 
 /**
  * Eyebrow de seccion: texto chico en mayusculas con la carita de Human.
  * Sin caja y sin numero.
  */
-export function Etiqueta({ children, className, as: Tag = "p", id }: Props) {
+export function Etiqueta({ children, className, as: Tag = "p", id, contraste = false }: Props) {
   return (
     <Tag
       id={id}
@@ -25,7 +27,7 @@ export function Etiqueta({ children, className, as: Tag = "p", id }: Props) {
         className,
       )}
     >
-      <IconoMarca icono="cara" className="h-[1.15em] w-auto shrink-0" />
+      <IconoMarca icono="cara" contraste={contraste} className="h-[1.15em] w-auto shrink-0" />
       <span>{children}</span>
     </Tag>
   );

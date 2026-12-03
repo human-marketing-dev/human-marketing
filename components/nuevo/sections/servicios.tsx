@@ -83,7 +83,7 @@ function Fila({ servicio }: { servicio: Servicio }) {
               anidarla dentro de un <a>. El nombre accesible sale del CTA
               visible mas el titulo (WCAG 2.5.3). */}
           <Link
-            href={servicio.href}
+            href={`/nuevo${servicio.href}`}
             aria-labelledby={`${ctaId} ${tituloId}`}
             className="mt-4 inline-flex items-center gap-2 text-sm tracking-[0.15em] uppercase after:absolute after:inset-0"
           >

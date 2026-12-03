@@ -18,11 +18,12 @@ import {
 } from "@/components/nuevo/ui/dialog";
 import { mainNav } from "@/lib/site";
 
-/** En la propuesta, "Inicio" lleva a /nuevo y no al home actual. */
-const enlace = (href: string) => (href === "/" ? "/nuevo" : href);
+/** En la propuesta, Inicio y Portafolio se quedan dentro de /nuevo. */
+const enlace = (href: string) =>
+  href === "/" ? "/nuevo" : href === "/portafolio" ? "/nuevo/portafolio" : href;
 
 function isActive(pathname: string, href: string) {
-  return href === "/" ? pathname === "/nuevo" : pathname.startsWith(href);
+  return href === "/" ? pathname === "/nuevo" : pathname.startsWith(enlace(href));
 }
 
 export function Header() {
