@@ -2,6 +2,7 @@
 
 import { z } from "zod";
 
+import { enviarLead } from "@/lib/brevo";
 import type { LeadField, LeadState } from "@/lib/lead";
 
 // Formato laxo a proposito: acepta 10 digitos, con o sin +52, y con espacios,
@@ -76,8 +77,20 @@ export async function submitLead(
     };
   }
 
-  // TODO(endpoint): definir destino de los leads (correo, CRM o webhook) y
-  // enviar `parsed.data` ahí. Por ahora solo valida y responde éxito.
+  try {
+    await enviarLead(parsed.data);
+  } catch (err) {
+    console.error("[lead] no se pudo enviar", err);
+    // Se devuelven los valores para que no se pierda lo escrito.
+    return {
+      status: "error",
+      message:
+        "No pudimos enviar tu mensaje. Intenta de nuevo o escríbenos a info@humanmarketing.mx o por WhatsApp.",
+      values,
+      token,
+    };
+  }
+
   // Sin `values`: en exito el formulario se limpia.
   return {
     status: "success",
