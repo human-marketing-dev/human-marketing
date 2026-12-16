@@ -1,8 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import Link from "next/link";
-import { useActionState, useEffect, useId, useRef } from "react";
+import { useActionState, useEffect, useId, useRef, type ReactNode } from "react";
 
 import { Container } from "@/components/nuevo/layout/Container";
 import { Button } from "@/components/nuevo/ui/button";
@@ -65,6 +66,12 @@ type LeadFormProps = {
   cierre?: string;
   /** Numero de seccion, solo en el Home. */
   numero?: string;
+  /**
+   * Pagina de contacto: el titulo es el h1 y va arriba a todo lo ancho; el
+   * formulario queda a la izquierda y `lateral` (las cajas de contacto) a
+   * la derecha.
+   */
+  pagina?: { eyebrow: string; nota?: string; lateral: ReactNode };
 };
 
 export function LeadForm({
@@ -72,6 +79,7 @@ export function LeadForm({
   texto = "En Human Marketing estamos listos para ayudarte a estructurar, optimizar y potenciar tu prospección digital. Contamos con la metodología, la experiencia y las herramientas necesarias para convertir tu presencia en línea en un motor real de oportunidades comerciales.",
   cierre = "Demos juntos el siguiente paso.",
   numero,
+  pagina,
 }: LeadFormProps = {}) {
   const [state, formAction, pending] = useActionState(
     submitLead,
@@ -145,7 +153,40 @@ export function LeadForm({
       </div>
 
       <Container>
-        <div className="relative grid grid-cols-1 gap-12 py-20 lg:grid-cols-12 lg:gap-16 lg:py-32">
+        {pagina ? (
+          <div className="relative pt-16 text-white lg:pt-24">
+            {/* Eyebrow a mano: el fondo es oscuro en ambos temas, asi que la
+                carita va siempre en blanco (Etiqueta la cambia con el tema). */}
+            <p className="inline-flex items-center gap-2.5 text-xs tracking-[0.2em] text-white/70 uppercase md:text-sm">
+              <Image
+                src="/icon/human-marketing-face-icon-white.webp"
+                alt=""
+                aria-hidden
+                width={719}
+                height={594}
+                className="h-[1.15em] w-auto shrink-0"
+              />
+              <span>{pagina.eyebrow}</span>
+            </p>
+            <h1 id={`${uid}-titulo`} className="display mt-6 max-w-5xl text-[10.5vw] md:text-[7vw] lg:text-[6.5rem]">
+              {titulo}
+            </h1>
+            <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
+              <p className="leading-relaxed text-white/70 lg:col-span-7 lg:text-lg">{texto}</p>
+              {pagina.nota ? (
+                <p className="flex items-center gap-3 text-sm tracking-[0.15em] text-white uppercase lg:col-span-5 lg:justify-end">
+                  <span aria-hidden className="relative flex size-2.5">
+                    <span className="absolute inset-0 animate-ping bg-[#fffa00] opacity-70" />
+                    <span className="relative size-2.5 bg-[#fffa00]" />
+                  </span>
+                  {pagina.nota}
+                </p>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
+        <div className={cn("relative grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16", pagina ? "pt-14 pb-20 lg:pt-20 lg:pb-28" : "py-20 lg:py-32")}>
+          {pagina ? null : (
           <div className="text-white lg:col-span-5">
             {numero ? (
               <Etiqueta numero={numero} className="mb-8 border-white/20 bg-white/5 text-white/70 [&>span:nth-child(2)]:text-white">
@@ -162,6 +203,7 @@ export function LeadForm({
               {cierre}
             </p>
           </div>
+          )}
 
           <form
             ref={formRef}
@@ -170,7 +212,10 @@ export function LeadForm({
             key={state.token}
             action={formAction}
             noValidate
-            className="grid grid-cols-1 gap-x-4 gap-y-6 self-end sm:grid-cols-2 lg:col-span-7"
+            className={cn(
+              "grid grid-cols-1 gap-x-4 gap-y-6 sm:grid-cols-2 lg:col-span-7",
+              pagina ? "self-start" : "self-end",
+            )}
           >
             {/* Honeypot: fuera de pantalla y fuera del orden de tabulación. */}
             <div
@@ -315,6 +360,8 @@ export function LeadForm({
               </p>
             </div>
           </form>
+
+          {pagina ? <div className="lg:col-span-5">{pagina.lateral}</div> : null}
         </div>
       </Container>
     </section>

@@ -41,10 +41,11 @@ function Caja({
   );
 }
 
-/** Las tres cajas grandes de contacto (WhatsApp, correo y mapa). */
-export function CajasContacto() {
+/** Las tres cajas grandes de contacto (WhatsApp, correo y mapa).
+ *  `columna` las apila, para ponerlas junto al formulario. */
+export function CajasContacto({ columna = false }: { columna?: boolean } = {}) {
   return (
-    <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+    <div className={columna ? "grid grid-cols-1 gap-3 text-white" : "grid grid-cols-1 gap-3 text-white md:grid-cols-3"}>
       <Caja
         etiqueta="WhatsApp"
         valor={telefonoLegible(contacto.whatsapp)}
