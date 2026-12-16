@@ -10,7 +10,7 @@ import { CardProyecto } from "@/components/nuevo/portafolio/GaleriaPortafolio";
 import type { Proyecto } from "@/lib/portafolio";
 
 const flecha =
-  "flex size-11 items-center justify-center rounded-none border border-tinta/15 transition-colors hover:border-tinta hover:bg-tinta hover:text-papel disabled:pointer-events-none disabled:opacity-30";
+  "flex size-14 items-center justify-center rounded-none bg-black text-white transition-colors hover:bg-[#fffa00] hover:text-black disabled:pointer-events-none disabled:opacity-30";
 
 /** Carrusel de casos: al pie de cada proyecto y en las paginas de servicio. 1, 2 o 3 visibles. */
 export function OtrosProyectos({
@@ -73,7 +73,7 @@ export function OtrosProyectos({
               disabled={!puedePrev}
               className={flecha}
             >
-              <ArrowLeft className="size-4" />
+              <ArrowLeft className="size-6" />
             </button>
             <button
               type="button"
@@ -82,7 +82,7 @@ export function OtrosProyectos({
               disabled={!puedeNext}
               className={flecha}
             >
-              <ArrowRight className="size-4" />
+              <ArrowRight className="size-6" />
             </button>
           </div>
         </div>

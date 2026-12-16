@@ -44,11 +44,10 @@ function Card({ proyecto }: { proyecto: Proyecto }) {
           loading="lazy"
           className="object-cover transition duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
         />
-        {/* Circulo con flecha que entra al hover, en el color del caso. */}
+        {/* Cuadro negro con flecha que entra al hover. */}
         <span
           aria-hidden
-          className="absolute right-4 bottom-4 flex size-14 scale-0 items-center justify-center rounded-none text-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100 md:size-20"
-          style={{ backgroundColor: proyecto.color }}
+          className="absolute right-4 bottom-4 flex size-14 scale-0 items-center justify-center rounded-none bg-black text-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-100 md:size-20"
         >
           <ArrowUpRight className="size-6 md:size-8" />
         </span>

@@ -93,7 +93,7 @@ export function CardProyecto({
               style={{ left: sx, top: sy }}
               className="pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-1/2"
             >
-              <span className="flex items-center gap-2 rounded-none bg-white/90 px-5 py-3 text-sm text-tinta shadow-lg backdrop-blur">
+              <span className="flex items-center gap-2 rounded-none bg-black px-5 py-3 text-sm text-white shadow-lg">
                 Ver caso
                 <ArrowRight className="size-4" />
               </span>

@@ -27,13 +27,12 @@ function esClaro(hex: string) {
 function Fila({ servicio }: { servicio: Servicio }) {
   const uid = useId();
   const tituloId = `${uid}-titulo`;
-  const ctaId = `${uid}-cta`;
   const claro = esClaro(servicio.color);
 
   return (
     <article
       className={cn(
-        "group relative isolate overflow-hidden border-t border-tinta/15 transition-colors duration-500",
+        "group relative isolate overflow-hidden transition-colors duration-500",
         claro
           ? "[@media(hover:hover)]:hover:text-black"
           : "[@media(hover:hover)]:hover:text-white",
@@ -80,15 +79,13 @@ function Fila({ servicio }: { servicio: Servicio }) {
             {servicio.descripcion}
           </p>
           {/* Enlace estirado: `after:inset-0` hace clicable toda la fila sin
-              anidarla dentro de un <a>. El nombre accesible sale del CTA
-              visible mas el titulo (WCAG 2.5.3). */}
+              anidarla dentro de un <a>. Sin texto visible: toda la fila es el
+              boton y su nombre accesible es el titulo del servicio. */}
           <Link
             href={`/nuevo${servicio.href}`}
-            aria-labelledby={`${ctaId} ${tituloId}`}
-            className="mt-4 inline-flex items-center gap-2 text-sm tracking-[0.15em] uppercase after:absolute after:inset-0"
-          >
-            <span id={ctaId}>Explorar servicio</span>
-          </Link>
+            aria-labelledby={tituloId}
+            className="after:absolute after:inset-0"
+          />
         </div>
       </div>
     </article>
@@ -138,7 +135,7 @@ export function Servicios({ numero }: { numero?: string } = {}) {
             {/* TODO(cta): el enlace original apuntaba a `#`. Confirmar destino. */}
             <Link
               href="/servicios"
-              className="group/cta mt-8 inline-flex h-14 items-center gap-3 rounded-none border border-tinta/25 px-8 text-sm tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel"
+              className="group/cta mt-8 inline-flex h-14 items-center gap-3 rounded-none bg-tinta px-8 text-sm tracking-[0.15em] text-papel uppercase transition-colors hover:bg-[#fffa00] hover:text-black"
             >
               Explorar Servicios
               <ArrowRight className="size-4 transition-transform group-hover/cta:translate-x-1" />
@@ -154,7 +151,7 @@ export function Servicios({ numero }: { numero?: string } = {}) {
             visible: { transition: { staggerChildren: reduceMotion ? 0 : 0.08 } },
             hidden: {},
           }}
-          className="mt-16 border-b border-tinta/15 lg:mt-24"
+          className="mt-16 lg:mt-24"
         >
           {servicios.map((servicio) => (
             <motion.div key={servicio.href} variants={item}>

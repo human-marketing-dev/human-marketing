@@ -99,11 +99,11 @@ export function AgenciaMarketingDigital({
               especializada en{" "}
               <Subrayado color="#1e28c8">prospecci&oacute;n comercial</Subrayado>{" "}
               para empresas B2B, industriales e inmobiliarias.{" "}
-              <span className="text-tinta/45">
+              <span>
                 Desde 2017 hemos ayudado a empresas a transformar sus canales
                 digitales en sistemas reales de generaci&oacute;n de leads
                 &mdash;con enfoque en{" "}
-                <Subrayado color="#ffd93c" trazo="marcador" className="text-tinta">
+                <Subrayado color="#ffd93c" trazo="marcador">
                   resultados medibles
                 </Subrayado>{" "}
                 y rentables.

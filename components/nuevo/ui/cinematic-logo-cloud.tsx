@@ -37,8 +37,9 @@ function ClientLogo({ client }: { client: LogoCloudClient }) {
       loading="lazy"
       sizes="(min-width: 768px) 160px, 128px"
       className={cn(
-        // Los logos vienen en negro: sobre el fondo oscuro se invierten a blanco.
-        "h-8 w-auto max-w-[10rem] object-contain opacity-70 transition-opacity dark:invert hover:opacity-100 md:h-10",
+        // Logos en negro solido (brightness-0 tambien aplana los que traen color);
+        // en el tema oscuro se invierten a blanco para que se lean.
+        "h-8 w-auto max-w-[10rem] object-contain brightness-0 dark:invert md:h-10",
         client.className,
       )}
     />
@@ -65,7 +66,7 @@ export function CinematicLogoCloud({
   }, [clients, rows]);
 
   return (
-    <div className={cn("w-full border-y border-tinta/10 py-12 md:py-16", className)}>
+    <div className={cn("w-full py-12 md:py-16", className)}>
       <div className="mx-auto w-full">
         <div className="flex justify-center px-4">
           <Etiqueta as="h2" numero={numero}>

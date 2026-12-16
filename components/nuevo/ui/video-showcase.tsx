@@ -4,7 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useInView, useReducedMotion } from "motion/react";
-import { ArrowRight, ChevronLeft, ChevronRight, Volume2, VolumeX } from "lucide-react";
+import { ArrowLeft, ArrowRight, Volume2, VolumeX } from "lucide-react";
 
 import {
   Dialog,
@@ -212,7 +212,6 @@ export function VideoShowcase({ videos, title, ctaLabel, ctaHref }: VideoShowcas
 
                   {esCentro ? (
                     <>
-                      <span aria-hidden className="franjas-h pointer-events-none absolute inset-x-0 top-0 h-1" />
                       <p className="pointer-events-none absolute bottom-5 left-5 right-20 text-base leading-snug text-white md:bottom-6 md:left-6 md:text-lg">
                         {v.title}
                       </p>
@@ -237,17 +236,17 @@ export function VideoShowcase({ videos, title, ctaLabel, ctaHref }: VideoShowcas
             type="button"
             onClick={() => ir(-1)}
             aria-label="Video anterior"
-            className="absolute top-1/2 left-0 z-20 flex size-12 -translate-y-1/2 items-center justify-center border border-tinta/25 bg-papel/70 text-tinta backdrop-blur-md transition-colors hover:bg-tinta hover:text-papel md:size-14"
+            className="absolute top-1/2 left-0 z-20 flex size-14 -translate-y-1/2 items-center justify-center bg-black text-white transition-colors hover:bg-[#fffa00] hover:text-black md:size-20"
           >
-            <ChevronLeft className="size-5" />
+            <ArrowLeft className="size-6 md:size-8" />
           </button>
           <button
             type="button"
             onClick={() => ir(1)}
             aria-label="Video siguiente"
-            className="absolute top-1/2 right-0 z-20 flex size-12 -translate-y-1/2 items-center justify-center border border-tinta/25 bg-papel/70 text-tinta backdrop-blur-md transition-colors hover:bg-tinta hover:text-papel md:size-14"
+            className="absolute top-1/2 right-0 z-20 flex size-14 -translate-y-1/2 items-center justify-center bg-black text-white transition-colors hover:bg-[#fffa00] hover:text-black md:size-20"
           >
-            <ChevronRight className="size-5" />
+            <ArrowRight className="size-6 md:size-8" />
           </button>
         </div>
 
