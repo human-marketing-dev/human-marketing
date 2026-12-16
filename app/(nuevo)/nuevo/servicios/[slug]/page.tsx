@@ -116,7 +116,7 @@ function Encabezado({
   return (
     <div className={className}>
       <Etiqueta>{eyebrow}</Etiqueta>
-      <h2 id={id} className="display mt-6 text-[10vw] md:text-[6vw] lg:text-[5rem]">
+      <h2 id={id} className="display mt-6 text-[8.5vw] md:text-[5vw] lg:text-[4rem]">
         <RevelarTitulo>{children}</RevelarTitulo>
       </h2>
     </div>
@@ -134,7 +134,7 @@ function Provisional({ servicio }: { servicio: Servicio }) {
     <>
       <Container className="py-16 lg:py-24">
         <Migas servicio={servicio} />
-        <h1 className="display mt-10 max-w-5xl text-[11vw] lg:text-[7rem]">
+        <h1 className="display mt-10 max-w-5xl text-[9vw] lg:text-[5.5rem]">
           <RevelarTitulo>{servicio.titulo}</RevelarTitulo>
         </h1>
         <p className="mt-8 max-w-3xl text-lg leading-relaxed text-tinta/65">
@@ -168,7 +168,7 @@ export default async function ServicioNuevoPage({ params }: PageProps<"/nuevo/se
           <div className="mt-12 flex items-center gap-4">
             <Etiqueta as="p">{d.hero.eyebrow}</Etiqueta>
           </div>
-          <h1 className="display mt-6 text-[11vw] md:text-[8vw] lg:text-[7.5rem]">
+          <h1 className="display mt-6 text-[9vw] md:text-[6.4vw] lg:text-[5.75rem]">
             <RevelarTitulo>{d.hero.h1 ?? servicio.titulo}</RevelarTitulo>
           </h1>
 
@@ -240,7 +240,7 @@ export default async function ServicioNuevoPage({ params }: PageProps<"/nuevo/se
                       className="absolute inset-0 -z-10 origin-bottom scale-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] [@media(hover:hover)]:group-hover:scale-y-100"
                       style={{ backgroundColor: servicio.color }}
                     />
-                    <h3 className="display text-3xl md:text-4xl lg:col-span-6 lg:px-4 lg:text-5xl">
+                    <h3 className="display text-2xl md:text-3xl lg:col-span-6 lg:px-4 lg:text-4xl">
                       {b.titulo}
                     </h3>
                     <p className="leading-relaxed opacity-70 lg:col-span-6 lg:pr-4 lg:text-lg">{b.texto}</p>
@@ -251,7 +251,7 @@ export default async function ServicioNuevoPage({ params }: PageProps<"/nuevo/se
           </ul>
 
           <Revelar>
-            <p className="mt-14 max-w-4xl text-2xl leading-snug lg:text-4xl">{d.beneficios.cierre}</p>
+            <p className="mt-14 max-w-4xl text-xl leading-snug lg:text-3xl">{d.beneficios.cierre}</p>
           </Revelar>
         </Container>
       </section>
@@ -264,7 +264,7 @@ export default async function ServicioNuevoPage({ params }: PageProps<"/nuevo/se
       >
         <Container>
           <Etiqueta contraste className="text-papel/65">{d.incluye.eyebrow}</Etiqueta>
-          <h2 id="que-incluye-titulo" className="display mt-6 max-w-5xl text-[10vw] md:text-[6vw] lg:text-[5rem]">
+          <h2 id="que-incluye-titulo" className="display mt-6 max-w-5xl text-[8.5vw] md:text-[5vw] lg:text-[4rem]">
             <RevelarTitulo>{d.incluye.titulo}</RevelarTitulo>
           </h2>
 
@@ -347,7 +347,7 @@ export default async function ServicioNuevoPage({ params }: PageProps<"/nuevo/se
             </Revelar>
           </div>
 
-          <p className="display mt-20 max-w-6xl text-[8vw] md:text-[5vw] lg:text-[4.5rem]">
+          <p className="display mt-20 max-w-6xl text-[6.5vw] md:text-[4vw] lg:text-[3.5rem]">
             <RevelarTitulo>
               <span className="text-human-animado inline-block pt-[0.14em] pb-[0.08em]">{d.porQue.frase}</span>
             </RevelarTitulo>
@@ -410,7 +410,7 @@ export default async function ServicioNuevoPage({ params }: PageProps<"/nuevo/se
                     className="absolute inset-0 -z-10 origin-bottom scale-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] [@media(hover:hover)]:group-hover:scale-y-100"
                     style={{ backgroundColor: s.color }}
                   />
-                  <span className="display text-2xl md:text-4xl lg:px-4 lg:text-5xl">{s.titulo}</span>
+                  <span className="display text-xl md:text-3xl lg:px-4 lg:text-4xl">{s.titulo}</span>
                   <span className="mr-0 flex size-12 shrink-0 items-center justify-center border border-current/30 transition-transform duration-500 group-hover:-rotate-45 lg:mr-4 lg:size-16">
                     <ArrowRight aria-hidden className="size-5 lg:size-6" />
                   </span>

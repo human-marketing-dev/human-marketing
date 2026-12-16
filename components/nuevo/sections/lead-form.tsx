@@ -152,7 +152,7 @@ export function LeadForm({
                 Contacto
               </Etiqueta>
             ) : null}
-            <h2 id={`${uid}-titulo`} className="display text-5xl md:text-6xl xl:text-7xl">
+            <h2 id={`${uid}-titulo`} className="display text-4xl md:text-5xl xl:text-6xl">
               {titulo}
             </h2>
             <p className="mt-6 leading-relaxed text-white/70">

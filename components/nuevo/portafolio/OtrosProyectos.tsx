@@ -54,7 +54,7 @@ export function OtrosProyectos({
             <p className="text-muted-foreground text-sm tracking-widest uppercase">
               {eyebrow}
             </p>
-            <h2 id="otros-proyectos-titulo" className="mt-3 text-3xl lg:text-5xl">
+            <h2 id="otros-proyectos-titulo" className="mt-3 text-2xl lg:text-4xl">
               {titulo}
             </h2>
           </div>

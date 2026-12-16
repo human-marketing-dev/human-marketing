@@ -4,7 +4,6 @@ import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { Container } from "@/components/nuevo/layout/Container";
-import { LetrasQueCaen } from "@/components/nuevo/marca/LetrasQueCaen";
 import { RuixenGradientFooter } from "@/components/nuevo/ui/ruixen-gradient-footer";
 import {
   BehanceIcon,
@@ -226,12 +225,6 @@ export function Footer() {
               ))}
             </ul>
           </div>
-        </div>
-
-        {/* Wordmark a todo el ancho: cierre del sitio. Sus letras caen
-            dentro de la caja al llegar a esta seccion. */}
-        <div className="border-t border-white/10 pt-10 pb-6 md:pt-16">
-          <LetrasQueCaen />
         </div>
 
         <div className="border-t border-white/10 py-6 text-sm text-white/50">

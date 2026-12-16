@@ -66,7 +66,7 @@ function Fila({ servicio }: { servicio: Servicio }) {
 
         <h3
           id={tituloId}
-          className="display col-span-1 text-3xl md:text-5xl lg:text-[3.4rem]"
+          className="display col-span-1 text-2xl md:text-4xl lg:text-[2.7rem]"
         >
           {servicio.titulo}
         </h3>
@@ -122,7 +122,7 @@ export function Servicios({ numero }: { numero?: string } = {}) {
         <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
           <h2
             id={`${uid}-titulo`}
-            className="display text-[13vw] lg:col-span-8 lg:text-[7.5rem]"
+            className="display text-[10.5vw] lg:col-span-8 lg:text-[5.75rem]"
           >
             Soluciones integrales de{" "}
             <span className="text-human">marketing digital</span>

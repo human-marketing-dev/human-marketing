@@ -29,7 +29,7 @@ function Cinta({
           {PIEZAS.map((_, i) => (
             <span
               key={i}
-              className="display flex shrink-0 items-center gap-10 py-[0.12em] text-4xl !leading-[1] md:gap-14 md:text-7xl"
+              className="display flex shrink-0 items-center gap-10 py-[0.12em] text-3xl !leading-[1] md:gap-14 md:text-6xl"
             >
               Human Marketing®
               <IconoMarca icono={icono} contraste={oscura} className="h-10 w-auto md:h-16" />

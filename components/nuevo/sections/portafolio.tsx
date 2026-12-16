@@ -64,7 +64,7 @@ function Card({ proyecto }: { proyecto: Proyecto }) {
         >
           {proyecto.servicio}
         </p>
-        <h3 className="display mt-2 flex items-center gap-2 text-3xl md:text-4xl">
+        <h3 className="display mt-2 flex items-center gap-2 text-2xl md:text-3xl">
           {/* Enlace estirado, mismo patron que Servicios: toda la card clicable
               sin anidarla en un <a>. El nombre accesible sale del eyebrow mas
               el nombre visible, asi contiene el texto visible (WCAG 2.5.3). */}
@@ -109,7 +109,7 @@ export function Portafolio({ numero }: { numero?: string } = {}) {
         <div className="mt-6 flex flex-col gap-8 xl:flex-row xl:items-end xl:justify-between">
           <h2
             id={`${uid}-titulo`}
-            className="display text-[15vw] lg:text-[10.5rem] xl:text-[12rem]"
+            className="display text-[12vw] lg:text-[8rem] xl:text-[9.25rem]"
           >
             Proyectos
           </h2>

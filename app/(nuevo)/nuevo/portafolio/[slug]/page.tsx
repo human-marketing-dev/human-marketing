@@ -65,7 +65,7 @@ function Bloque({ titulo, texto }: { titulo: string; texto: string }) {
       <h2 className="lg:col-span-4">
         <Etiqueta as="span">{titulo}</Etiqueta>
       </h2>
-      <p className="text-2xl leading-snug lg:col-span-8 lg:text-4xl">{texto}</p>
+      <p className="text-xl leading-snug lg:col-span-8 lg:text-3xl">{texto}</p>
     </Revelar>
   );
 }
@@ -93,7 +93,7 @@ export default async function CasoNuevoPage({ params }: PageProps<"/nuevo/portaf
           <div className="mt-12">
             <Etiqueta>{p.servicio}</Etiqueta>
           </div>
-          <h1 className="display mt-6 text-[13vw] md:text-[10vw] lg:text-[9rem]">
+          <h1 className="display mt-6 text-[10.5vw] md:text-[8vw] lg:text-[7rem]">
             <RevelarTitulo>{p.nombre}</RevelarTitulo>
           </h1>
 
@@ -159,7 +159,7 @@ export default async function CasoNuevoPage({ params }: PageProps<"/nuevo/portaf
                       <div key={r.etiqueta} className="bg-papel p-6 lg:p-8">
                         <dt className="sr-only">{r.etiqueta}</dt>
                         <dd>
-                          <span className="display block text-5xl lg:text-7xl" style={{ color: p.color }}>
+                          <span className="display block text-4xl lg:text-6xl" style={{ color: p.color }}>
                             {r.valor}
                           </span>
                           <span className="mt-3 block text-tinta/65">{r.etiqueta}</span>

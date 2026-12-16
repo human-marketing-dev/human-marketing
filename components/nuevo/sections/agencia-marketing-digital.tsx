@@ -94,7 +94,7 @@ export function AgenciaMarketingDigital({
           </div>
 
           <div className="lg:col-span-8">
-            <p className="text-2xl leading-[1.2] text-tinta md:text-4xl">
+            <p className="text-xl leading-[1.2] text-tinta md:text-3xl">
               Human Marketing&reg; es una agencia de marketing digital
               especializada en{" "}
               <Subrayado color="#1e28c8">prospecci&oacute;n comercial</Subrayado>{" "}

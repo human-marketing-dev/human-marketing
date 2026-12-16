@@ -64,8 +64,8 @@ export function Header() {
                       aria-current={active ? "page" : undefined}
                       className={
                         active
-                          ? "rounded-none bg-tinta/10 px-4 py-2 text-tinta"
-                          : "rounded-none px-4 py-2 text-tinta/60 transition-colors hover:bg-tinta/5 hover:text-tinta"
+                          ? "rounded-none bg-amarillo px-4 py-2 text-black"
+                          : "rounded-none px-4 py-2 text-tinta/60 transition-colors hover:bg-amarillo hover:text-black"
                       }
                     >
                       {item.label}
@@ -79,7 +79,7 @@ export function Header() {
           <div className="flex items-center gap-2">
           <InterruptorTema />
           <Link
-            href="/nuevo#contacto"
+            href="/nuevo/contacto"
             className="group/cta hidden h-[calc(var(--header-height)-16px)] items-center gap-2 rounded-none bg-tinta px-5 text-sm tracking-wide text-papel uppercase transition-colors hover:bg-[#fffa00] hover:text-black lg:flex"
           >
             Cotizar un servicio
@@ -117,7 +117,7 @@ export function Header() {
                 </div>
 
                 <nav aria-label="Navegación principal">
-                  <ul className="display flex flex-col gap-4 pt-10 text-6xl">
+                  <ul className="display flex flex-col gap-4 pt-10 text-5xl">
                     {mainNav.map((item) => (
                       <li key={item.href}>
                         <Link

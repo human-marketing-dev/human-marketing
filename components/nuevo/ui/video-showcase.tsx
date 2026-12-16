@@ -82,7 +82,7 @@ export function VideoShowcase({ videos, title, ctaLabel, ctaHref }: VideoShowcas
   return (
     <>
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-        <h2 className="display text-[13vw] md:text-[8vw] lg:text-[7.5rem]">{title}</h2>
+        <h2 className="display text-[10.5vw] md:text-[6.4vw] lg:text-[5.75rem]">{title}</h2>
         <Link
           href={ctaHref}
           className="group/cta inline-flex h-14 shrink-0 items-center gap-3 self-start border border-tinta/25 px-8 text-sm tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel md:mb-3 md:self-auto"

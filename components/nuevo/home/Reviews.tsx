@@ -94,7 +94,7 @@ export function Reviews() {
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-4">
             <Etiqueta>Reseñas</Etiqueta>
-            <h2 id="resenas-titulo" className="display mt-5 text-[11vw] sm:text-6xl lg:text-[4.2rem]">
+            <h2 id="resenas-titulo" className="display mt-5 text-[9vw] sm:text-5xl lg:text-[3.4rem]">
               Lo que dicen nuestros clientes
             </h2>
             <a

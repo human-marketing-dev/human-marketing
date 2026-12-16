@@ -3,11 +3,8 @@
 import * as React from "react";
 import Image, { getImageProps } from "next/image";
 import { useReducedMotion } from "motion/react";
-import { Pause, Play } from "lucide-react";
 
 import { HERO_ASPECT, heroSlides, type HeroSlide } from "@/lib/hero-slides";
-import { contacto } from "@/lib/site";
-import { cn } from "@/lib/utils";
 
 /** Cartas en el anillo. */
 const CARTAS = 14;
@@ -40,7 +37,6 @@ const smooth = (a: number, b: number, x: number) => {
  */
 export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
   const reduceMotion = useReducedMotion();
-  const [pausado, setPausado] = React.useState(false);
   const raiz = React.useRef<HTMLDivElement>(null);
   const escenario = React.useRef<HTMLDivElement>(null);
   const anillo = React.useRef<HTMLDivElement>(null);
@@ -60,10 +56,6 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
     arrastre: null as null | { x: number; t: number; v: number },
     scroll: 0,
   });
-  const pausadoRef = React.useRef(pausado);
-  React.useEffect(() => {
-    pausadoRef.current = pausado;
-  }, [pausado]);
 
   const piezas = React.useMemo(
     () => Array.from({ length: CARTAS }, (_, i) => slides[i % slides.length]),
@@ -120,8 +112,8 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
       const t = reduceMotion ? 1 : Math.min(1, (ahora - inicio) / 1000 / ENTRADA);
       const entrada = easeOutExpo(t);
 
-      // Velocidad: frena suave al pausar o con el cursor sobre una carta.
-      const objetivo = reduceMotion || pausadoRef.current ? 0 : e.encima >= 0 ? VELOCIDAD * 0.15 : VELOCIDAD;
+      // Velocidad: frena suave con el cursor sobre una carta.
+      const objetivo = reduceMotion ? 0 : e.encima >= 0 ? VELOCIDAD * 0.15 : VELOCIDAD;
       e.velocidad = lerp(e.velocidad, objetivo, suave(1.6, dt));
       if (!e.arrastre) {
         e.angulo -= (e.velocidad + e.inercia) * dt;
@@ -280,11 +272,7 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
                   onPointerLeave={() => {
                     if (estado.current.encima === i) estado.current.encima = -1;
                   }}
-                  className={cn(
-                    "hero-onda-tira absolute top-0 left-0 bg-no-repeat [backface-visibility:hidden]",
-                    j === 0 && "hero-onda-tira-izq",
-                    j === TIRAS - 1 && "hero-onda-tira-der",
-                  )}
+                  className="hero-onda-tira absolute top-0 left-0 bg-no-repeat [backface-visibility:hidden]"
                   style={{
                     opacity: 0,
                     backgroundImage: `url(${fuentes[i]})`,
@@ -298,22 +286,8 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
         </div>
       </div>
 
-      {/* Pie: correo y pausa. */}
-      <div className="relative z-10 mx-auto flex w-full max-w-site items-end justify-end gap-4 px-6 pt-4 pb-6 text-[0.7rem] tracking-[0.2em] text-tinta/55 uppercase md:px-10 md:pb-10 md:text-xs lg:px-16">
-        <a href={`mailto:${contacto.correo}`} className="hidden text-tinta transition-colors hover:text-rojo sm:inline">
-          {contacto.correo}
-        </a>
-        {!reduceMotion ? (
-          <button
-            type="button"
-            onClick={() => setPausado((p) => !p)}
-            aria-label={pausado ? "Reanudar animación" : "Pausar animación"}
-            className="flex size-9 items-center justify-center bg-tinta/5 text-tinta ring-1 ring-tinta/15 transition-colors hover:bg-tinta hover:text-papel"
-          >
-            {pausado ? <Play className="size-3.5 fill-current" /> : <Pause className="size-3.5 fill-current" />}
-          </button>
-        ) : null}
-      </div>
+      {/* Aire bajo el anillo: ahi se apoya el sello. */}
+      <div aria-hidden className="h-19 md:h-23" />
     </div>
   );
 }

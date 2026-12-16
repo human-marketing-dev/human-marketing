@@ -370,7 +370,7 @@ export function LetrasQueCaen({ className }: { className?: string }) {
         puntero.current = null;
       }}
       className={cn(
-        "relative touch-pan-y overflow-hidden border border-white/10 bg-white/[0.02] px-[3%] pt-[3%] select-none",
+        "relative touch-pan-y overflow-hidden px-[3%] pt-[3%] select-none",
         className,
       )}
     >
