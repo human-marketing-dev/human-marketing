@@ -3,9 +3,9 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 /**
- * Logotipo para fondo oscuro: las franjas (B) a color y la palabra (C)
- * invertida a blanco. Invertir el lockup completo (A) volteaba tambien los
- * colores de las franjas.
+ * Logotipo oficial (franjas + palabra) en una sola pieza. Se pintan las dos
+ * versiones y el CSS esconde una segun el tema: palabra negra en claro y
+ * blanca en oscuro; las franjas son iguales en ambas.
  */
 export function LogoHuman({
   className,
@@ -15,23 +15,22 @@ export function LogoHuman({
   priority?: boolean;
 }) {
   return (
-    <span className={cn("flex h-6 items-center gap-[0.35em] lg:h-7", className)}>
+    <span className={cn("flex h-6 items-center lg:h-7", className)}>
       <Image
-        src="/logos/Logo_human_marketing_B.webp"
-        alt=""
-        aria-hidden
-        width={581}
-        height={423}
+        src="/logos/human-marketing-logo-negro.webp"
+        alt="Human Marketing"
+        width={2048}
+        height={239}
         priority={priority}
-        className="h-full w-auto"
+        className="h-full w-auto dark:hidden"
       />
       <Image
-        src="/logos/Logo_human_marketing_C.webp"
+        src="/logos/human-marketing-logo-blanco.webp"
         alt="Human Marketing"
-        width={4392}
-        height={594}
+        width={2048}
+        height={239}
         priority={priority}
-        className="h-full w-auto dark:invert"
+        className="hidden h-full w-auto dark:block"
       />
     </span>
   );

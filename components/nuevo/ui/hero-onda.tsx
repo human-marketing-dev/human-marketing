@@ -1,9 +1,10 @@
 "use client";
 
 import * as React from "react";
-import Image, { getImageProps } from "next/image";
+import { getImageProps } from "next/image";
 import { useReducedMotion } from "motion/react";
 
+import { LogoHuman } from "@/components/nuevo/marca/Logo";
 import { HERO_ASPECT, heroSlides, type HeroSlide } from "@/lib/hero-slides";
 
 /** Cartas en el anillo. */
@@ -211,25 +212,7 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
         ref={logo}
         className="hero-onda-logo relative z-10 flex flex-col items-center px-6 pt-[6vh] will-change-transform md:pt-[7vh]"
       >
-        <span className="flex h-[7.5vw] max-h-24 items-center gap-[0.35em] md:h-[6vw]">
-          <Image
-            src="/logos/Logo_human_marketing_B.webp"
-            alt=""
-            aria-hidden
-            width={581}
-            height={423}
-            priority
-            className="h-full w-auto"
-          />
-          <Image
-            src="/logos/Logo_human_marketing_C.webp"
-            alt="Human Marketing"
-            width={4392}
-            height={594}
-            priority
-            className="h-full w-auto dark:invert"
-          />
-        </span>
+        <LogoHuman priority className="h-[7.5vw] max-h-24 md:h-[6vw] lg:h-[6vw]" />
       </div>
 
       {/* El anillo de proyectos. */}

@@ -6,28 +6,29 @@ import { useEffect, useRef } from "react";
 
 import { cn } from "@/lib/utils";
 
-/** Ancho total del logotipo C en px de origen. */
-const ANCHO = 4392;
-const ALTO = 594;
+/** Ancho y alto de la palabra del logotipo oficial (sin franjas), en px
+ *  de origen (public/logos/human-marketing-logo-negro.webp). */
+const ANCHO = 1769;
+const ALTO = 239;
 
 /**
- * Piezas del logotipo C recortadas por los huecos entre letras (ver
+ * Piezas de la palabra del logotipo recortadas por los huecos entre letras (ver
  * public/logos/letras). Algunas letras que se tocan van juntas ("ket",
  * "ng"). Las posiciones son las del archivo original, asi el logotipo se ve
  * completo y exacto antes de caer.
  */
 const PIEZAS: [number, number][] = [
-  [0, 345], [385, 648], [687, 1122], [1147, 1443], [1466, 1729],
-  [1955, 2372], [2396, 2693], [2717, 2916], [2945, 3707], [3731, 3788], [3824, 4392],
+  [0, 140], [155, 262], [277, 453], [462, 582], [591, 697],
+  [787, 956], [965, 1085], [1094, 1175], [1186, 1493], [1503, 1526], [1540, 1769],
 ];
 /**
  * Donde termina la tinta de cada pieza, como fraccion de su alto. Todas
  * comparten el alto del logotipo (que incluye el rabito de la g), asi que las
  * letras sin descendente caen ese hueco extra para tocar el piso.
  */
-const TINTA = [0.734, 0.746, 0.734, 0.747, 0.734, 0.734, 0.747, 0.734, 0.746, 0.734, 1];
+const TINTA = [0.736, 0.749, 0.736, 0.749, 0.736, 0.736, 0.749, 0.736, 0.749, 0.736, 1];
 /** Donde empieza la tinta de cada pieza (las minusculas son mas bajas). */
-const TINTA_ARRIBA = [0, 0.194, 0.173, 0.194, 0.173, 0, 0.194, 0.173, 0, 0.037, 0.172];
+const TINTA_ARRIBA = [0, 0.192, 0.172, 0.192, 0.172, 0, 0.192, 0.172, 0, 0.033, 0.172];
 
 /** Fisica, en px y segundos. */
 const GRAVEDAD = 3200;
@@ -374,19 +375,21 @@ export function LetrasQueCaen({ className }: { className?: string }) {
         className,
       )}
     >
-      <div className="flex items-end gap-[1.5%]">
+      {/* Proporciones del logotipo oficial: franjas 235px, hueco 44px y
+          palabra 1769px de 2048px; las franjas miden 171px de alto. */}
+      <div className="flex items-end gap-[2.15%]">
         <div
           ref={(el) => {
             piezas.current[0] = el;
           }}
           data-pieza={0}
-          className="w-[15.3%] shrink-0 cursor-grab touch-none will-change-transform active:cursor-grabbing"
+          className="w-[11.5%] shrink-0 cursor-grab touch-none will-change-transform active:cursor-grabbing"
         >
           <Image
-            src="/logos/Logo_human_marketing_B.webp"
+            src="/logos/human-marketing-franjas.webp"
             alt=""
-            width={581}
-            height={423}
+            width={235}
+            height={171}
             sizes="15vw"
             draggable={false}
             className="pointer-events-none h-auto w-full"
