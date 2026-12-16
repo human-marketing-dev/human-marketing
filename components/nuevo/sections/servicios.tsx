@@ -114,16 +114,19 @@ export function Servicios({ numero }: { numero?: string } = {}) {
       className="mx-auto w-full max-w-site py-20 lg:py-32"
     >
       <Container>
-        <Etiqueta numero={numero}>Nuestros Servicios</Etiqueta>
-
-        <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
-          <h2
-            id={`${uid}-titulo`}
-            className="display text-[10.5vw] lg:col-span-8 lg:text-[5.75rem]"
-          >
-            Soluciones integrales de{" "}
-            <span className="text-human">marketing digital</span>
-          </h2>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+          {/* El eyebrow va pegado al titulo: si quedara fuera de la rejilla,
+              el texto de la derecha (mas alto) lo separaria del titulo. */}
+          <div className="lg:col-span-8">
+            <Etiqueta numero={numero}>Nuestros Servicios</Etiqueta>
+            <h2
+              id={`${uid}-titulo`}
+              className="display mt-6 text-[10.5vw] lg:text-[5.75rem]"
+            >
+              Soluciones integrales de{" "}
+              <span className="text-human">marketing digital</span>
+            </h2>
+          </div>
           <div className="lg:col-span-4">
             <p className="text-lg leading-relaxed text-tinta/65">
               En Human Marketing diseñamos estrategias enfocadas en generar

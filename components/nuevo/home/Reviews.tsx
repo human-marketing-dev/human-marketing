@@ -78,7 +78,7 @@ function Card({ resena, acento }: { resena: Resena; acento: string }) {
 /**
  * Home / Reseñas
  * Testimonios copiados del perfil de Google Business (ver lib/resenas.ts).
- * Compacto: titulo a la izquierda y dos filas de tarjetas que corren en
+ * Titulo arriba y dos filas de tarjetas a todo lo ancho que corren en
  * sentidos opuestos (se pausan con el cursor).
  */
 export function Reviews() {
@@ -88,46 +88,47 @@ export function Reviews() {
     <section
       id="resenas"
       aria-labelledby="resenas-titulo"
-      className="mx-auto w-full max-w-site py-16 lg:py-24"
+      className="w-full py-16 lg:py-24"
     >
       <Container>
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-4">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+          <div>
             <Etiqueta>Reseñas</Etiqueta>
-            <h2 id="resenas-titulo" className="display mt-5 text-[9vw] sm:text-5xl lg:text-[3.4rem]">
+            <h2 id="resenas-titulo" className="display mt-6 text-[9vw] sm:text-5xl lg:text-[3.4rem]">
               Lo que dicen nuestros clientes
             </h2>
-            <a
-              href={contacto.google}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group/cta mt-8 inline-flex h-12 items-center gap-3 border border-tinta/25 px-5 text-xs tracking-[0.15em] uppercase transition-colors hover:border-tinta hover:bg-tinta hover:text-papel"
-            >
-              <GoogleGIcon className="size-4" />
-              Ver todas en Google
-              <ArrowUpRight className="size-4 transition-transform group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
-            </a>
           </div>
-
-          <div
-            role="region"
-            aria-label="Reseñas de clientes"
-            className="flex flex-col gap-3 lg:col-span-8"
+          <a
+            href={contacto.google}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group/cta inline-flex h-12 shrink-0 items-center gap-3 self-start bg-tinta px-5 text-xs tracking-[0.15em] text-papel uppercase transition-colors hover:bg-[#fffa00] hover:text-black lg:self-auto"
           >
-            {filas.map((fila, f) => (
-              <Marquee key={f} speed={60 + f * 12} reverse={f === 1} className="[&>div]:gap-x-3 [&>div]:pr-3 md:[&>div]:gap-x-3 md:[&>div]:pr-3">
-                {fila.map((resena, i) => (
-                  <Card
-                    key={resena.autor}
-                    resena={resena}
-                    acento={ACENTOS[(i + f * 2) % ACENTOS.length]}
-                  />
-                ))}
-              </Marquee>
-            ))}
-          </div>
+            <GoogleGIcon className="size-4" />
+            Ver todas en Google
+            <ArrowUpRight className="size-4 transition-transform group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
+          </a>
         </div>
       </Container>
+
+      {/* Las tarjetas corren de borde a borde, como los logos de clientes. */}
+      <div
+        role="region"
+        aria-label="Reseñas de clientes"
+        className="mt-10 flex flex-col gap-3 lg:mt-14"
+      >
+        {filas.map((fila, f) => (
+          <Marquee key={f} speed={60 + f * 12} reverse={f === 1} className="[&>div]:gap-x-3 [&>div]:pr-3 md:[&>div]:gap-x-3 md:[&>div]:pr-3">
+            {fila.map((resena, i) => (
+              <Card
+                key={resena.autor}
+                resena={resena}
+                acento={ACENTOS[(i + f * 2) % ACENTOS.length]}
+              />
+            ))}
+          </Marquee>
+        ))}
+      </div>
     </section>
   );
 }

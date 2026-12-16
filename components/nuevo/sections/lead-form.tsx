@@ -158,7 +158,7 @@ export function LeadForm({
             <p className="mt-6 leading-relaxed text-white/70">
               {texto}
             </p>
-            <p className="text-human mt-8 inline-block text-2xl">
+            <p className="mt-8 inline-block text-2xl text-white">
               {cierre}
             </p>
           </div>

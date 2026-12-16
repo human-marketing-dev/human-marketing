@@ -33,7 +33,7 @@ export default function PortafolioNuevoPage() {
         <Container>
           <Etiqueta>Portafolio</Etiqueta>
           {/* TODO(copy): validar titulo y bajada. */}
-          <h1 className="display mt-8 max-w-6xl text-[9vw] md:text-[6.4vw] lg:text-[5.75rem]">
+          <h1 className="display mt-6 max-w-6xl text-[9vw] md:text-[6.4vw] lg:text-[5.75rem]">
             <RevelarTitulo>Marcas, sitios y campañas que hemos construido</RevelarTitulo>
           </h1>
           <Revelar delay={0.15}>
