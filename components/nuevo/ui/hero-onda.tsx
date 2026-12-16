@@ -4,11 +4,13 @@ import * as React from "react";
 import { getImageProps } from "next/image";
 import { useReducedMotion } from "motion/react";
 
-import { LogoHuman } from "@/components/nuevo/marca/Logo";
-import { HERO_ASPECT, heroSlides, type HeroSlide } from "@/lib/hero-slides";
+import { heroSlides, type HeroSlide } from "@/lib/hero-slides";
 
 /** Cartas en el anillo. */
-const CARTAS = 14;
+const CARTAS = 20;
+/** Formato de cada carta: vertical tipo stories (9:16). Las imagenes se
+ *  recortan al centro para llenarla, como object-fit: cover. */
+const ASPECTO = 9 / 16;
 /** Grados por segundo del giro normal. */
 const VELOCIDAD = 6;
 /** Inclinacion del anillo: lo vemos un poco desde arriba, asi el frente
@@ -29,8 +31,23 @@ const smooth = (a: number, b: number, x: number) => {
 };
 
 /**
+ * Fondo de una tira para que la imagen cubra la carta 9:16 recortada al
+ * centro. Las medidas van en anchos de tira: la carta mide TIRAS.
+ */
+function recorte(slide: HeroSlide, j: number) {
+  const r = slide.width / slide.height / ASPECTO;
+  const ancho = TIRAS * Math.max(r, 1);
+  const alto = Math.max(1 / r, 1) * 100;
+  const desfase = (ancho - TIRAS) / 2 + j;
+  return {
+    backgroundSize: `${(ancho * 100).toFixed(2)}% ${alto.toFixed(2)}%`,
+    backgroundPosition: `${((desfase / (ancho - 1)) * 100).toFixed(3)}% 50%`,
+  };
+}
+
+/**
  * Hero a todo lo ancho y sin caja: los proyectos giran en un anillo 3D real
- * bajo el logotipo. Cada carta es tangente al anillo y hay aire entre ellas,
+ * en formato vertical tipo stories. Cada carta es tangente al anillo y hay aire entre ellas,
  * asi que nunca se atraviesan ni saltan de orden: la profundidad la resuelve
  * el navegador pixel por pixel. Un solo requestAnimationFrame con suavizado
  * exponencial mueve todo: entrada, giro, frenado al hover, arrastre con
@@ -42,7 +59,6 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
   const escenario = React.useRef<HTMLDivElement>(null);
   const anillo = React.useRef<HTMLDivElement>(null);
   const centro = React.useRef<HTMLDivElement>(null);
-  const logo = React.useRef<HTMLDivElement>(null);
   const medida = React.useRef<HTMLDivElement>(null);
   const tiras = React.useRef<(HTMLDivElement | null)[]>([]);
   const estado = React.useRef({
@@ -68,7 +84,7 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
     () =>
       piezas.map(
         (slide) =>
-          getImageProps({ src: slide.src, alt: "", width: 1200, height: Math.round(1200 / (slide.width / slide.height)), quality: 75 }).props.src,
+          getImageProps({ src: slide.src, alt: "", width: 2048, height: Math.round(2048 / (slide.width / slide.height)), quality: 75 }).props.src,
       ),
     [piezas],
   );
@@ -99,10 +115,10 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
       const anchoTira = 2 * radio * Math.tan((dTira * Math.PI) / 360) + 1;
       escenario.current.style.perspective = `${Math.max(1600, radio * 2.8).toFixed(0)}px`;
 
-      // Altura del anillo: la carta del frente queda justo bajo el logotipo
+      // Altura del anillo: la carta del frente queda arriba, con aire
       // (la inclinacion la baja radio*sen(inclinacion), se compensa aqui).
       const caida = radio * Math.sin((-INCLINACION * Math.PI) / 180);
-      const arribaAnillo = Math.max(alto * 0.5 + 8, alto * 0.5 + 28 - caida + alto * 0.35);
+      const arribaAnillo = Math.max(alto * 0.5 + 8, alto * 0.5 + 28 - caida + alto * 0.12);
       if (centro.current) centro.current.style.top = `${arribaAnillo.toFixed(1)}px`;
       // Alto del escenario: hasta el reflejo de la carta del frente y un poco
       // de aire; asi el hero no deja huecos y el sello queda abajo, libre.
@@ -127,15 +143,11 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
       e.giro.x = lerp(e.giro.x, objetivoGiro.x, suave(3, dt));
       e.giro.y = lerp(e.giro.y, objetivoGiro.y, suave(3, dt));
 
-      // Scroll: el logotipo sube y se desvanece; el anillo se acerca.
+      // Scroll: el anillo se acerca.
       const r = raiz.current;
       if (r && !reduceMotion) {
         const avance = Math.min(1, Math.max(0, window.scrollY / (r.offsetHeight || 1)));
         e.scroll = lerp(e.scroll, avance, suave(10, dt));
-        if (logo.current) {
-          logo.current.style.transform = `translate3d(0, ${(-e.scroll * 110).toFixed(2)}px, 0)`;
-          logo.current.style.opacity = String(1 - e.scroll * 0.9);
-        }
       }
 
       const escala = (0.86 + entrada * 0.14) * (1 + e.scroll * 0.12);
@@ -205,16 +217,8 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
   return (
     <div
       ref={raiz}
-      className="relative isolate flex w-full flex-col overflow-hidden text-tinta"
+      className="relative isolate flex w-full flex-col overflow-hidden pt-[2vh] text-tinta"
     >
-      {/* Logotipo al centro, arriba del anillo. */}
-      <div
-        ref={logo}
-        className="hero-onda-logo relative z-10 flex flex-col items-center px-6 pt-[6vh] will-change-transform md:pt-[7vh]"
-      >
-        <LogoHuman priority className="h-[7.5vw] max-h-24 md:h-[6vw] lg:h-[6vw]" />
-      </div>
-
       {/* El anillo de proyectos. */}
       <div
         ref={escenario}
@@ -235,8 +239,8 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
         <div
           ref={medida}
           aria-hidden
-          className="pointer-events-none invisible absolute w-[62vw] md:w-[25vw] xl:w-[22rem]"
-          style={{ aspectRatio: HERO_ASPECT }}
+          className="pointer-events-none invisible absolute w-[36vw] md:w-[14vw] xl:w-[12.5rem]"
+          style={{ aspectRatio: "9 / 16" }}
         />
         {/* Luz de cilindro fija: los lados se oscurecen hacia el fondo. */}
         <div className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(90deg,var(--papel)_0%,transparent_22%,transparent_78%,var(--papel)_100%)] opacity-70" />
@@ -259,8 +263,7 @@ export function HeroOnda({ slides = heroSlides }: { slides?: HeroSlide[] }) {
                   style={{
                     opacity: 0,
                     backgroundImage: `url(${fuentes[i]})`,
-                    backgroundSize: `${TIRAS * 100}% 100%`,
-                    backgroundPosition: `${(j / (TIRAS - 1)) * 100}% 0`,
+                    ...recorte(piezas[i], j),
                   }}
                 />
               )),

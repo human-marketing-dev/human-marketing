@@ -6,7 +6,7 @@ export function Hero() {
   return (
     <section aria-label="Proyectos destacados" className="relative w-full">
       <HeroOnda />
-      <Sello className="absolute bottom-3 left-1/2 z-[200] size-24 -translate-x-1/2 md:bottom-5 md:size-32" />
+      <Sello className="absolute bottom-3 left-1/2 z-20 size-24 -translate-x-1/2 md:bottom-5 md:size-32" />
     </section>
   );
 }
