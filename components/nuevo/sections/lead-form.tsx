@@ -135,7 +135,13 @@ export function LeadForm({
     <section
       id="contacto"
       aria-labelledby={`${uid}-titulo`}
-      className="relative overflow-hidden rounded-t-none bg-surface-dark md:rounded-t-none"
+      className={cn(
+        "relative overflow-hidden rounded-t-none bg-surface-dark md:rounded-t-none",
+        // En la pagina de contacto el fondo sube por detras del header
+        // flotante (26px = su offset, bordes y margen): sin franja de
+        // color papel arriba, todo es fondo en movimiento.
+        pagina && "-mt-[calc(var(--header-height)+26px)]",
+      )}
     >
       <div aria-hidden className="pointer-events-none absolute inset-0">
         {conShader ? (
@@ -154,7 +160,7 @@ export function LeadForm({
 
       <Container>
         {pagina ? (
-          <div className="relative pt-16 text-white lg:pt-24">
+          <div className="relative pt-[calc(var(--header-height)+26px+4rem)] text-white lg:pt-[calc(var(--header-height)+26px+6rem)]">
             {/* Eyebrow a mano: el fondo es oscuro en ambos temas, asi que la
                 carita va siempre en blanco (Etiqueta la cambia con el tema). */}
             <p className="inline-flex items-center gap-2.5 text-xs tracking-[0.2em] text-white/70 uppercase md:text-sm">

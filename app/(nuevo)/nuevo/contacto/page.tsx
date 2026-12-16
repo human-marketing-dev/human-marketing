@@ -20,8 +20,6 @@ export default function Contacto() {
         texto="Cuéntanos qué quieres lograr. Revisamos tu caso y te proponemos cómo convertir tus canales digitales en un motor real de oportunidades comerciales."
         pagina={{
           eyebrow: "Contacto",
-          // TODO(copy): confirmar el tiempo de respuesta con el equipo.
-          nota: "Te contestamos en menos de 24 h",
           lateral: <CajasContacto columna />,
         }}
       />
